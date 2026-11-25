@@ -342,8 +342,13 @@
       const fs = g.first_source[cls], src = fs && sources[fs];
       body.append(el("h3", null, name),
         el("p", null, "Sorted by conductor. ", src ? ["First realisation credited to ", el("a", { href: "about.html#src-" + fs, title: src.cite }, src.short), srcYear(src),
-          g.first_dated[cls] === null ? "; the curves below are the smallest-conductor examples, not necessarily the curve of that source." : "."] : null),
-        curvesTable(g.classes[cls], sources));
+          g.first_dated[cls] === null ? "; the curves below are the smallest-conductor examples, not necessarily the curve of that source." : "."] : null));
+      if (key === "21" && cls === "gsplit") {
+        body.append(el("p", null,
+          "Every curve in this class whose Jacobian has a rational 21-point is ℚ-isomorphic to the modular curve X₁(18), census curve 21.b. ",
+          el("a", { href: "proofs/geometric-primary-5-7.html#uniqueness-of-the-curve-with-a-rational-21-point" }, "Read the uniqueness proof.")));
+      }
+      body.append(curvesTable(g.classes[cls], sources));
     }
     if (undecSplit.length) body.append(el("h3", null, "geometrically split, undecided over ℚ"), curvesTable(undecSplit, sources));
     if (undecAll.length) body.append(el("h3", null, "class not certified"), curvesTable(undecAll, sources));

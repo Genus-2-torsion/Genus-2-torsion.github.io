@@ -1,0 +1,10 @@
+The complete rational isogeny class is 162.c1 through 162.c4.
+p = 5 is inert in Q(zeta_9)^+ and a_p = 0.
+p = 101 is inert in Q(zeta_9)^+ and a_p = 0.
+162.c1: 3-neighbour c2, psi7 roots over L 0, sign-pair orders [], mod-2 image S3.
+162.c2: 3-neighbour c1, psi7 roots over L 0, sign-pair orders [], mod-2 image S3.
+162.c3: 3-neighbour c4, psi7 roots over L 3, sign-pair orders [ 7, 7, 7 ], mod-2 image S3.
+162.c4: 3-neighbour c3, psi7 roots over L 3, sign-pair orders [ 7, 7, 7 ], mod-2 image S3.
+X_1(18): irreducible Frobenius polynomial at 5 and 7 involutions over L.
+X_1(18): [x^2+x,-2*x-1,2] has order 21; rational torsion is [21].
+ALL_CHECKS_PASSED

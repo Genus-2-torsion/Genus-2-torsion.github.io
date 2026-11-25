@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{Uniqueness for rational 21-torsion and sharp primary bounds on geometrically split genus-2 Jacobians}
+\author{Genus-2 torsion census}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+
+Write \(G=A(\Q)_{\rm tors}\), let \(G_p\) be its \(p\)-primary subgroup, and use brackets for invariant factors. A geometrically split abelian surface is one isogenous over \(\overline{\Q}\) to a product of elliptic curves.
+
+\section*{The bounds and their equality cases}
+\textbf{Theorem 1.} Every geometrically split abelian surface over \(\Q\) satisfies
+\[
+                  |G_5|\le 25,\qquad |G_7|\le 49 .
+\]
+Both bounds are attained on genus-2 Jacobians, for example by census curves
+\href{https://genus-2-torsion.github.io/curve.html?id=25.b}{25.b} and
+\href{https://genus-2-torsion.github.io/curve.html?id=7.7.a}{7.7.a}.
+For a geometrically split genus-2 Jacobian the following restrictions hold.
+\begin{itemize}
+\item If \(49\mid |G|\), the only candidates for \(G\) are \([7,7],[49],[98]\). In the case split over \(\Q\), only \([7,7],[49]\) remain.
+\item If \(25\mid |G|\), the only candidates for \(G\) are
+\[
+ [5,5],\ [5,10],\ [5,20],\ [10,10],\quad
+ [25],\ [50],\ [100],\ [2,50],\quad [75].
+\]
+The four groups with 5-rank two require a splitting over \(\Q\). The group \([75]\) requires simplicity over \(\Q\).
+\end{itemize}
+A rational point of order \(25\) or \(49\) on a geometrically split surface requires two geometrically nonisogenous elliptic factors. In particular, a geometric square of an elliptic curve cannot realize either point order.
+
+\textbf{Theorem 2.} Let \(J\) be a genus-2 Jacobian over \(\Q\) that is simple over \(\Q\) and geometrically split. If \(7\mid |J(\Q)_{\rm tors}|\), its full torsion group belongs to
+\[
+                     [7],\quad[14],\quad[21],\quad[49],\quad[98].
+\]
+The first three are realized by census curves
+\href{https://genus-2-torsion.github.io/curve.html?id=7.c}{7.c},
+\href{https://genus-2-torsion.github.io/curve.html?id=14.c}{14.c} and
+\href{https://genus-2-torsion.github.io/curve.html?id=21.b}{21.b}.
+If \(J=\operatorname{Jac}(C)\) has a rational point of order \(21\), then \(C\) is \(\Q\)-isomorphic to the modular curve \(\boldsymbol{X_1(18)}\), census curve 21.b, with equation
+\[
+        y^2+(x^3+x+1)y=x^5+2x^4+2x^3+x^2 .
+\]
+
+\section*{Bounding the primary subgroups}
+Fix \(p=5\) or \(7\). Whenever \(A_K\) contains an elliptic curve \(E/K\), set \(F=A_K/E\). The kernel and image of the quotient map give
+\[
+ |G_p|\le |E(K)[p^\infty]|\,|F(K)[p^\infty]|.
+\]
+If equality holds with both factors of order \(p\), each elliptic curve has a \(K\)-rational point of order \(p\). The same kernel and image argument at every prime bounds all prime divisors and primary orders of \(G\) by those of the two elliptic torsion groups.
+
+For \(K=\Q\), each factor has \(p\)-primary order at most \(p\) by
+\href{https://www.numdam.org/item/PMIHES_1977__47__33_0/}{Mazur's theorem}.
+An elliptic curve with rational 7-torsion has full torsion \([7]\). One with rational 5-torsion has full torsion \([5]\) or \([10]\). Thus equality at \(7\) forces \(|G|=49\), and equality at \(5\) allows only a 2-primary cofactor of order at most four.
+
+Suppose henceforth that \(A\) is simple over \(\Q\). We use the census
+\href{https://genus-2-torsion.github.io/proofs/qsimple-rank-two-obstruction.html}{rational rank theorem}, which gives \(\dim_{\F_p}G[p]\le1\).
+If the two geometric elliptic factors are nonisogenous, there are exactly two elliptic subvarieties, since every nonzero map from either factor into the surface has the same image for that factor. Galois exchanges them, so they are defined over a quadratic field \(K\). For any such quadratic splitting, including one with isogenous factors, the quadratic elliptic torsion classification gives \(p\)-primary order at most \(p\) on each of \(E,F\). In particular neither \(25\) nor \(49\) occurs as an elliptic point order in degree two, and the Weil pairing excludes full elliptic \(p\)-torsion there. If \(p=7\), each elliptic group carrying a 7-point is \([7]\) or \([14]\). For \(p=5\), the corresponding list is \([5],[10],[15],[2,10]\).
+See \href{https://arxiv.org/abs/1103.5906}{Kamienny--Najman, Theorem 1} for the quadratic classification of Kamienny, Kenku and Momose.
+
+If \(A\) is geometrically a square of a CM elliptic curve, it has everywhere potentially good reduction. In
+\href{https://arxiv.org/abs/math/0407264}{Clark's Theorem 5} the only possible full torsion order divisible by \(25\) is \(25\), and none is divisible by \(49\) or \(21\).
+In fact, an abelian surface over \(\Q\) with potentially good reduction at 2 cannot have a rational point of order \(25\). By
+\href{https://doi.org/10.2307/1970722}{Serre--Tate, Section 2}, it acquires good reduction over a finite totally ramified extension of \(\Q_2\). Prime-to-2 torsion injects into the special fiber \(B(\F_2)\). If \(25\) divides this order, the Weil bound \((1+\sqrt2)^4<34\) gives \(\#B(\F_2)=25\).
+Write its Frobenius polynomial as \((X^2+uX+2)(X^2+vX+2)\), with \(u,v\) real of absolute value at most \(2\sqrt2\) and \(u+v\) integral. The equality \((3+u)(3+v)=25\) gives \(u+v\ge4\) by the arithmetic-geometric mean inequality, and \(u+v\le 4\sqrt2<6\). If \(u+v=5\), then \(uv=1\), whose larger root \((5+\sqrt{21})/2\) exceeds \(2\sqrt2\). Thus \(u+v=4,uv=4\), so \(u=v=2\). Frobenius is semisimple in the rational endomorphism algebra over the finite field, and consequently satisfies \(F^2+2F+2=0\). Substituting \(F=1\) on \(B(\F_2)\) shows that every point is killed by 5.
+
+It remains to consider the geometric square of a non-CM elliptic curve. If there is a rational point of order \(p\), the endomorphism field \(L\) is cyclic of degree \(2,4\) for \(p=5\), and of degree \(2,3,6\) for \(p=7\). These are precisely the hypotheses of the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-2210-obstruction.html#gamma}{5-torsion endomorphism-field proposition} and the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-63-obstruction.html#prime-7}{7-torsion proposition}.
+The matrix units in the endomorphism algebra give \(A_L\sim_L E^2\) for an elliptic curve \(E/L\). In degrees greater than two \(L\) is totally real by the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-rank-two-obstruction.html#complex-conjugation}{complex-conjugation lemma}.
+
+Here the elliptic exponent bound passes through the isogeny even over an imaginary quadratic field. Projecting a \(p\)-point to a quotient or retaining it in the kernel allows us to choose \(E\) in the common \(L\)-isogeny class with \(E(L)[p]\ne0\). Its two residual characters are \(1,\chi_p\), where \(\chi_p\) is the mod-\(p\) cyclotomic character. They are distinct because a field of degree at most two cannot contain \(\zeta_p\), and neither can a totally real field. We give the integral argument of the census
+\href{https://genus-2-torsion.github.io/proofs/qsimple-45-obstruction.html}{stable lattices lemma}.
+Write \(V_p(A)=V_p(E)\otimes W\) as a \(G_L\)-representation, with \(W=\Q_p^2\) trivial. Choose \(g\in G_L\) with \(\chi_p(g)\ne1\). Its two distinct eigenvalues modulo \(p\) lift to eigenvalues in \(\Z_p\) by Hensel's lemma. Their difference is a unit, so the eigenprojectors, integral polynomials in \(g\), preserve \(T_p(A)\). Writing \(e_+,e_-\) for eigenvectors gives
+\[
+ T_p(A)=(e_+\otimes\Lambda_+)\oplus(e_-\otimes\Lambda_-)
+\]
+for two lattices in \(W\). By elementary divisors the lattices admit a common diagonalizing basis \(w_1,w_2\). Thus \(T_p(A)\) is the direct sum of its intersections with the two \(G_L\)-stable spaces \(V_p(E)\otimes w_i\). Each intersection, identified with a lattice in \(V_p(E)\), can be scaled to contain \(T_p(E)\). Quotienting \(E\) by the corresponding finite \(G_L\)-stable subgroup of \(E[p^\infty]\) realizes this lattice on an elliptic curve \(E_i/L\). Taking \(G_L\)-invariants of \(V_p(A)/T_p(A)\) gives
+\[
+ A(L)[p^\infty]\simeq E_1(L)[p^\infty]\oplus E_2(L)[p^\infty].
+\]
+For \(p=5\), the \href{https://doi.org/10.1515/crelle-2025-0069}{quartic classification, Theorem 1.1}, excludes an elliptic point of order \(25\). For \(p=7\), the
+\href{https://arxiv.org/abs/2611.03933}{sextic classification, Theorem 1.1}, excludes an elliptic point of order \(49\), also over cubic fields by quadratic base extension. In degree two the quadratic classification suffices. In particular \(G_p\) has exponent at most \(p\). The rational rank theorem now gives \(|G_p|\le p\) in these remaining cases.
+
+For completeness, if \(A\) is split over \(\Q\) and is geometrically a non-CM square, take its two rational elliptic factors. The geometric homomorphisms between them have rank one over \(\Z\), so an isogeny between them is defined over an extension of degree at most two. Over this field the same lattice argument excludes a point of order \(p^2\). Together with the CM argument this proves the assertion about geometric squares.
+
+\section*{A rational point of order 21}
+Let \(A/\Q\) be geometrically split and simple over \(\Q\), and suppose \(A(\Q)\) contains a point of order \(21\). We extract the part of the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-63-obstruction.html}{order-63 proof} that uses only the points of orders \(3\) and \(7\).
+
+In the nonisogenous case each prime gives a point on \(E\) or on \(F=A_K/E\). The conjugate of \(F\) is \(K\)-isogenous to \(E\), so both primes occur in the same quadratic elliptic isogeny class. In the quadratic non-CM square case the same conclusion holds directly. Coprime torsion can be combined within an elliptic isogeny class: given an isogeny from a curve with a 3-point to one with a 7-point, quotient the source by the 7-primary part of the kernel. The first map preserves the 3-point and the remaining map identifies the 7-primary torsion. This would give a quadratic elliptic 21-point, excluded by the quadratic classification. Clark's theorem treats the CM square.
+
+For non-CM squares the 7-torsion proposition leaves cyclic degrees \(3\) and \(6\). The
+\href{https://genus-2-torsion.github.io/proofs/qsimple-63-obstruction.html#sextic}{cyclic sextic argument} excludes a rational 3-point in degree six.
+In degree three the same combination of coprime points gives an elliptic curve in the common \(L\)-isogeny class with an \(L\)-rational 21-point. The
+\href{https://arxiv.org/abs/2007.13929}{classification of cubic points on \(X_1(21)\)} and its
+\href{https://genus-2-torsion.github.io/proofs/qsimple-63-obstruction.html#cubic}{application to the marked elliptic curve} give
+\[
+ L=\Q(\zeta_9)^+,\qquad A_L\sim_L E_{162}^2,
+\]
+where \(E_{162}/\Q\) has Cremona label 162b1.
+
+Put \(W=\operatorname{Hom}_{L}(E_{162},A)\otimes\Q\). Both independent geometric maps are defined over \(L\) up to isogeny, since \(E_{162}\) has no CM and the displayed isogeny is over \(L\). Thus \(W\) is a two-dimensional rational representation of \(C_3=\operatorname{Gal}(L/\Q)\). An invariant vector would descend, after clearing denominators, to an elliptic subvariety over \(\Q\). Hence \(W\) is the unique nontrivial irreducible rational representation of \(C_3\). Evaluation gives \(V_\ell(A)\simeq V_\ell(E_{162})\otimes_{\Q_\ell}(W\otimes\Q_\ell)\). This identifies a single \(\Q\)-isogeny class by Faltings' isogeny theorem, and 21.b realizes it.
+
+The representation is unramified at 5, where \(a_5(E_{162})=0\) and Frobenius generates \(C_3\). Its characteristic polynomial is
+\[
+        (X^2+5\zeta_3)(X^2+5\zeta_3^2)=X^4-5X^2+25 .
+\]
+Good reduction and evaluation at \(X=1\) bound the prime-to-5 torsion by \(21\). A rational 5-point would combine with the 7-point to contradict the census
+\href{https://genus-2-torsion.github.io/proofs/qsimple-35-obstruction.html}{order-35 obstruction}. Hence \(G=[21]\).
+
+\section*{Uniqueness of the curve with a rational 21-point}
+Fix the preceding \(L,E_{162},W\), and suppose \(A=\operatorname{Jac}(C)\). Write \(R\) for the action of a generator of \(\operatorname{Gal}(L/\Q)\) on \(W\), transported by evaluation to \(\operatorname{End}^0_{\Q}(A)\). Indeed, evaluation identifies the geometric endomorphism algebra with \(\operatorname{End}_{\Q}(W)=M_2(\Q)\) over \(L\), with Galois acting by conjugation through \(C_3\). Its fixed algebra is \(\Q[R]\), and \(R^2+R+1=0\).
+
+\textbf{Integrality.} Both \(p=5\) and \(p=101\) are \(2\bmod9\), and \(a_p(E_{162})=0\) in each case. For every \(\ell\ne p\), Frobenius on \(V_\ell(A)\) acts on \(W\) as \(R\) or \(R^{-1}\), and its square on \(V_\ell(E_{162})\) is \(-p\). Thus its square on \(V_\ell(A)\) is \(-pR\) or \(-pR^{-1}\). Since Frobenius preserves \(T_\ell(A)\) and \(p\) is an \(\ell\)-adic unit, \(R\) preserves that lattice. The two choices of \(p\) cover every \(\ell\). This proves \(R\in\operatorname{End}_{\Q}(A)\): if \(mR\) is integral, these local inclusions show that \(mR\) kills \(A[m]\), hence factors through multiplication by \(m\). The Rosati involution on the imaginary quadratic field \(\Q[R]\) is complex conjugation by positivity. Therefore \(R^\dagger R=1\) and \(R\) is a polarized automorphism of order three.
+
+\textbf{Untwisting.} For a genus-2 curve the Jacobian functor identifies curve automorphisms with automorphisms of its principally polarized Jacobian, including the hyperelliptic involution corresponding to \(-1\). Twist \(C\) by the inverse of the character \(\operatorname{Gal}(L/\Q)\to\langle R\rangle\) giving the action on \(W\). For the resulting curve \(C_0/\Q\), its Jacobian \(A_0\) has \(V_\ell(A_0)\simeq V_\ell(E_{162})^{\oplus2}\) over \(\Q\), and \(C_{0,L}\simeq C_L\). By the isogeny theorem \(A_0\sim_{\Q} E_{162}^2\), so all its geometric endomorphisms are defined over \(\Q\). Indeed the rational and geometric endomorphism algebras coincide, and the integral endomorphism ring has no additive torsion. In particular all automorphisms of \(C_0\) are rational and \(C_0\) has the automorphism \(R\).
+
+\textbf{The two elliptic curves.} On the hyperelliptic line over \(\overline{\Q}\), \(R\) acts as \(x\mapsto\zeta_3x\) in suitable coordinates. Among the six branch points, the number fixed is divisible by three and at most two, so they form two free orbits. There is a model \(y^2=(x^3-a)(x^3-b)\), with \(ab(a-b)\ne0\). Choose \(c,d\) with \(c^3=d^2=ab\). The map
+\[
+             I(x,y)=(c/x,\,dy/x^3)
+\]
+is a nonhyperelliptic involution satisfying \(IRI=R^{-1}\). It is rational on \(C_0\) by the preceding descent of all automorphisms.
+
+The quotients by \(I\) and by its product with the hyperelliptic involution are genus-one curves. Their Jacobians give the complementary elliptic subvarieties \(E_+,E_-\) in \(A_0\). Both quotient maps have degree two and are ramified, so pullback embeds the elliptic Jacobians, with the principal polarization on \(A_0\) restricting to twice the canonical polarization on each. The addition map \(E_+\times E_-\to A_0\) realizes the familiar polarized \((2,2)\)-gluing: its degree is four by pullback of the polarization, and its kernel is the graph of an isomorphism \(E_+[2]\simeq E_-[2]\), since it meets neither factor. The kernel is killed by 2 because \(I\) acts on the two factors by opposite signs.
+
+Set \(S=R-R^{-1}\). Then \(IS=-SI\), \(S^\dagger=-S\), and \(S^\dagger S=3\). Thus \(S\) maps \(E_+\) to \(E_-\). Pulling back the restriction of the polarization by \(S|_{E_+}\) gives six times the canonical polarization on \(E_+\), so this map has degree three. The curves \(E_+,E_-\) are distinct up to isomorphism since a non-CM elliptic curve has no endomorphism of degree three. They both belong to the rational isogeny class of \(E_{162}\). Since \(A_0(L)\) contains a 7-point, the degree-four addition isogeny ensures that at least one elliptic curve has an \(L\)-rational 7-point. The degree-three isogeny transfers such a point to the other curve.
+
+The complete \(\Q\)-isogeny class of \(E_{162}\) and the roots in \(L\) of the 7-division polynomials are as follows. The displayed coefficients are \((a_4,a_6)\), with \((a_1,a_2,a_3)=(1,-1,1)\) throughout.
+\[
+\begin{array}{c|r|r|c}
+ \text{LMFDB label}&a_4&a_6&\#\{x\in L:\psi_7(x)=0\}\\ \hline
+ 162.{\rm c1}&-9695&-364985&0\\
+ 162.{\rm c2}&-95&-697&0\\
+ 162.{\rm c3}&-5&5&3\\
+ 162.{\rm c4}&25&1&3
+\end{array}
+\]
+The last two curves each have points of order seven above the listed roots. Hence the unordered pair is 162.c3 and 162.c4. Each has irreducible 2-division polynomial of nonsquare discriminant, so its mod-2 Galois image is \(\mathrm{GL}_2(\F_2)\). Its equivariant automorphism group on 2-torsion is trivial, being the center of that group. There is therefore at most one equivariant isomorphism \(E_+[2]\to E_-[2]\). The graph determines the quotient over \(\Q\), and the descended principal polarization is unique since its pullback under the addition isogeny is prescribed. Rational Torelli gives at most one \(\Q\)-isomorphism class of \(C_0\).
+
+\textbf{Twisting back.} The finite group \(\operatorname{Aut}(C_0)\) embeds in \(M_2(\Q)^\times\), hence preserves a positive definite real quadratic form by averaging. Its order-three elements lie in the rotation subgroup of an orthogonal group in two dimensions. The finite rotation subgroup is cyclic, so it has a unique subgroup of order three. The rational involution \(I\) conjugates its two generators. Consequently the nontrivial homomorphisms from the fixed group \(\operatorname{Gal}(L/\Q)\) into this subgroup yield isomorphic twists over \(\Q\). This proves uniqueness. The certified census curve 21.b gives existence. Its identification with \(X_1(18)\) and its endomorphism algebras are recorded in \href{https://www.lmfdb.org/Genus2Curve/Q/324/a/648/1}{LMFDB 324.a.648.1}.
+
+The accompanying \href{https://genus-2-torsion.github.io/data/knowledge/sources/qsimple_21_unique_checks.m}{Magma certificate} reproduces the elliptic isogeny class using the exhaustive \href{https://magma.maths.usyd.edu.au/magma/handbook/text/1567}{IsogenousCurves} intrinsic. It verifies the division-polynomial tests, the Frobenius traces and the exact rational torsion of 21.b. The irreducible Frobenius polynomial at 5 certifies simplicity over \(\Q\), and a nonhyperelliptic involution over \(L\) certifies geometric splitting.
+
+\section*{Determining the possible cofactors}
+Suppose \(J\) is simple over \(\Q\) with a rational 7-point. The
+\href{https://genus-2-torsion.github.io/proofs/geometric-large-primes-19.html}{geometric torsion-prime list} is \(2,3,5,7,11,19\). The order-35 obstruction excludes \(5\). The
+\href{https://genus-2-torsion.github.io/proofs/geometric-11-mixed-obstruction.html}{11-torsion theorem} and the
+\href{https://genus-2-torsion.github.io/proofs/geometric-large-primes-19.html}{19-torsion theorem} exclude \(11,19\) in the presence of a 7-point. A 3-point gives exact \([21]\) as above. Otherwise \(G\) is supported on \(2,7\). The census
+\href{https://genus-2-torsion.github.io/proofs/qsimple-28-obstruction.html}{7-torsion theorem for principally polarized surfaces} gives \(|G_2|\le2\). The cyclic 7-part has order \(7\) or \(49\). This proves Theorem 2 and the equality statement at 7 in Theorem 1.
+
+Finally suppose \(|G_5|=25\). We already treated surfaces split over \(\Q\). For \(J\) simple over \(\Q\), the rank theorem gives \(G_5=[25]\), and the cases above show that any nontrivial cofactor requires a splitting over a quadratic field. There, both elliptic groups carry a 5-point, so the quadratic list permits only the primes \(2,3,5\). The
+\href{https://genus-2-torsion.github.io/proofs/qsimple-40-obstruction.html}{5-torsion theorem} gives \(|G_2|\le4\). A 3-point excludes a 2-point by the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-30-obstruction.html}{order-30 obstruction}. It excludes a 9-point by the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-45-obstruction.html}{order-45 obstruction}, and two independent 3-points by the
+\href{https://genus-2-torsion.github.io/proofs/geometric-3-15-obstruction.html}{rank-two 3-torsion obstruction}. Thus the only possible nontrivial 3-primary cofactor is exactly \([3]\) with trivial 2-part. Taking invariant factors gives the displayed list.
+\end{document}

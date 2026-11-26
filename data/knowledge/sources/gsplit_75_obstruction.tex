@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\title{A geometrically split genus-two Jacobian has no rational point of order 75}
+\author{Genus-two torsion census}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $C/\Q$ be a smooth curve of genus two. If $\operatorname{Jac}(C)$
+has a rational point of order $75$, then its Jacobian is geometrically simple.
+\end{theorem}
+
+\begin{proof}
+Suppose that $A=\operatorname{Jac}(C)$ is geometrically split.
+By Theorem~1 of the census
+\href{https://genus-2-torsion.github.io/proofs/geometric-primary-5-7.html}{primary bounds at 5 and 7},
+$A$ is simple over $\Q$ and its two geometric elliptic subvarieties are
+nonisogenous. Thus they are exchanged by Galois and defined over a
+quadratic field $K$ with nontrivial automorphism $\sigma$. Write them
+as $E$ and $F=E^\sigma$. They are complementary with respect to the
+principal polarization. In particular $A_K/F=E$ and $A_K/E=F$
+using the canonical principal polarizations of the elliptic curves.
+For details on the gluing and its descent see Section~4 of the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-45-obstruction.html}{order-45 proof}.
+
+\smallskip\noindent\emph{The two elliptic curves.}
+Take a rational point $R$ of order $25$ on $A$. The kernel and image
+of the projection of $\langle R\rangle$ onto either elliptic quotient
+have order at most $5$, by the quadratic elliptic torsion classification.
+Each therefore has order $5$. In particular $\langle5R\rangle$ is
+contained in both elliptic subvarieties and equals both $E(K)[5]$ and
+$F(K)[5]$, viewed inside $A_K$. The projection of a rational
+3-point gives a 3-point in the quotient or in the kernel. Conjugation
+then supplies a 3-point on both elliptic curves. The quadratic
+classification gives $E(K)_{\rm tors}\simeq\mathbb Z/15\mathbb Z$.
+
+\smallskip\noindent\emph{The self Tate pairing.}
+Write $f:E\times F\to A_K$ for addition. Its kernel is the graph of
+an anti-isometry $\psi_n:E[n]\to F[n]$. Its polarized adjoint
+$h:A_K\to E\times F$ satisfies $fh=[n]$, and its components are the
+elliptic quotient maps. Both $f$ and $h$ descend using the exchange
+of factors. Thus $h(R)=(P,\sigma P)$ with $P$ of order 5. Inside $A$,
+$P\in\langle5R\rangle$ and $\sigma P=P$, so $nR=2P$ and
+$v_5(n)=1$. We also have $\psi_n(P)=-\sigma P$.
+
+Let $B$ be the quotient of $E\times F$ by the graph of
+$\psi=\psi_n|_{E[5]}$. This graph descends to $\Q$ and $\psi$ is an
+anti-isometry for the 5-Weil pairing. Indeed, writing $n=5m$, the
+restriction of the $n$-pairing to $E[5]$ is the $m$th power
+of the 5-pairing and $5\nmid m$. Since $B\to A$ has degree prime
+to 5, $R$ lifts uniquely to a rational 5-primary point $R'$ on $B$.
+The map $B\to E\times F$ induced by $[5]$ on the product has kernel
+killed by 5. It sends $R'$ to $(Q,\sigma Q)$ with $Q$ of order 5,
+since the 5-primary torsion on each elliptic factor has exponent 5.
+As $Q$ is a nonzero multiple of $P$, one has $\psi(Q)=-\sigma Q$.
+
+For clarity, choose a geometric lift $(U,V)$ of $R'$ to $E\times F$.
+Then $5U=Q$ and $5V=\sigma Q$, and for every $\tau\in G_K$,
+\[
+                  \tau V-V=\psi(\tau U-U).
+\]
+Pair the two sides with $\sigma Q$ by the 5-Weil pairing. Since $\psi$
+is anti-symplectic and $\psi(Q)=-\sigma Q$, the two signs cancel. This
+identifies the Kummer class of $Q$ paired with $Q$ with the class of
+$\sigma Q$ paired with $\sigma Q$. In other words the self Tate pairing
+of $Q$ is $\sigma$-invariant in $K^\times/K^{\times5}$.
+
+Use the Tate normal form for $(E,Q)$,
+\[
+ E_d:\ y^2+(1-d)xy-dy=x^3-dx^2,\qquad Q=(0,0).
+\]
+The function $f_5=y-x^2+xy$ has divisor $5(Q)-5(O)$, as follows from
+its pole order at $O$ and its expansion at $Q$. One has
+$2Q=(d,d^2)$ and $3Q=(d,0)$. Evaluating $f_5$ on
+$(3Q)-(2Q)$ gives $-1/d$. Hence $d/\sigma(d)=v^5$ for some $v\in K^\times$.
+The norm of $v$ is a rational fifth root of unity and thus equals one.
+Put $D_3(X)=X^3-3X$ and $D_5(X)=X^5-5X^3+5X$. With
+$r=v+v^{-1}\in\Q$ we obtain the necessary condition
+\[
+              D_5(r)=s:=\frac{\operatorname{Tr}_{K/\Q}(d)^2}
+                                {N_{K/\Q}(d)}-2.                 \tag{1}
+\]
+
+\smallskip\noindent\emph{The four families on $X_1(15)$.}
+An additional choice of a $K$-rational point of order three gives a
+noncuspidal quadratic point $z$ on the modular curve
+$W=X_1(15): y^2+xy+y=x^3+x^2$. Section~7 of the order-45 proof gives
+\[
+ d=\frac{x^3(1-x^2+(x+2)y)}{(x+1)^2(x^2+x+1)},\qquad
+ W(\Q)\simeq\mathbb Z/4\mathbb Z.
+\]
+The four values of $z+z^\sigma$ give four degree-two quotient functions
+\[
+ t_1=\frac{y}{x+y+1},\qquad t_2=x+1,\qquad
+ t_3=\frac{y}{x},\qquad t_4=-\frac{x+y+1}{x}.
+\]
+One of these takes a rational value $t$ at $z$. Above $0$ and $\infty$
+there are only cusps in each family. Thus $u=t+t^{-1}$ is defined.
+Computing the trace and norm in the respective quadratic function
+fields and specializing at $z$ yields
+\[
+\begin{array}{c|c}
+ \text{families}&\text{identity}\\ \hline
+ 1,\,2 &(s+2)(u-1)^2=-9(u-2)\\
+ 3,\,4 &s=D_3(u^2+u-4).
+\end{array}                                                       \tag{2}
+\]
+These identities are verified in the accompanying Magma certificate.
+The noncuspidal point $z$ has degree two, so the trace and norm are the
+ones at an unramified fibre and commute with specialization. Both
+$d(z)$ and $d(z^\sigma)$ are finite and nonzero.
+
+\smallskip\noindent\emph{The common genus-two curve.}
+Let $H$ be the smooth projective curve
+\[
+                  Y^2=4D_5(q)+17=4q^5-20q^3+20q+17.
+\]
+Its rational points are
+\[
+ H(\Q)=\{\infty,(-2,3),(-2,-3),(2,5),(2,-5)\}.                \tag{3}
+\]
+For the computation, Magma's unconditional two-descent gives upper and
+lower rank bounds both equal to one for $\operatorname{Jac}(H)(\Q)$.
+Good reduction bounds its rational torsion order by one. The nonzero
+Mumford class $(q+2,3)$ therefore has infinite order. Applying
+\href{https://magma.maths.usyd.edu.au/magma/handbook/text/1620}{rank-one Chabauty with the Mordell--Weil sieve}
+to this class returns precisely the five points in (3). This version
+of Chabauty computes the points in the saturation of the subgroup
+generated by the input class, which here is the entire Jacobian group.
+
+In families 1 and 2, the first identity of (2) gives
+\[
+       \big(2(s+2)(u-1)+9\big)^2=9(4s+17).
+\]
+By (1) this supplies a rational point of $H$ over $q=r$, and thus
+$s=\pm2$.
+
+In families 3 and 4 put $b=u^2+u-4$. The plane curve
+$D_5(r)=D_3(b)$ has normalization
+\[
+                       (r,b)=(D_3(q),D_5(q)).
+\]
+Indeed the two Dickson polynomials commute. The subfield they generate
+in $\Q(q)$ has index dividing both three and five, so is $\Q(q)$.
+The image has degree three over the $r$-line, exhausting the cubic
+equation in $b$. The polynomial parametrization is finite since $q$
+is integral over $\Q[r]$. Every affine point with
+$s\ne\pm2$ is smooth, since the only finite critical values of either
+Dickson polynomial are $\pm2$. A rational point there therefore lifts
+to a rational $q$. Then
+\[
+                  (2u+1)^2=4b+17=4D_5(q)+17.
+\]
+By (3) we have $q=\pm2$, whence $s=\pm2$, a contradiction. Thus
+$s=\pm2$ in these families as well.
+
+Factoring the two numerators of $s-2$ and $s+2$ in $\Q[t]$ shows that
+all possible parameters are among $0,1,-1,\infty$. In each family
+exactly one of the four fibres is noncuspidal. The four values of $d$
+on these exceptional fibres are, respectively,
+\[
+                       -1/8,\qquad 8,\qquad 1/2,\qquad -2 .
+\]
+These fibre computations from Section~7 of the order-45 proof are also
+repeated in our certificate. In every case $d\in\Q$, so $E_d$ itself
+is defined over $\Q$ and its conjugate is isomorphic to it over $K$.
+This contradicts the geometric nonisogeny of $E$ and $F$.
+\end{proof}
+
+\begin{corollary}
+Let $J/\Q$ be a geometrically split genus-two Jacobian and write
+$G=J(\Q)_{\rm tors}$. If $25$ divides $|G|$, then $|G|$ divides $100$.
+If $J$ is simple over $\Q$ and $15$ divides $|G|$, then $G$ is cyclic
+of order $15$.
+\end{corollary}
+\begin{proof}
+In the 5-primary theorem cited above, the single candidate with
+$25\mid |J(\Q)_{\rm tors}|$ whose order fails to divide $100$ was $[75]$.
+For the second assertion, the
+\href{https://genus-2-torsion.github.io/proofs/qsimple-30-obstruction.html}{order-30}
+and \href{https://genus-2-torsion.github.io/proofs/qsimple-45-obstruction.html}{order-45}
+obstructions exclude a 2-point and a 9-point. The
+\href{https://genus-2-torsion.github.io/proofs/geometric-3-15-obstruction.html}{$[3,15]$ obstruction}
+excludes two independent 3-points. The 5-primary theorem excludes two
+independent 5-points and the present theorem excludes a 25-point. The
+remaining possibilities $7,11,19$ on the
+\href{https://genus-2-torsion.github.io/proofs/geometric-large-primes-19.html}{prime list}
+are excluded by the
+\href{https://genus-2-torsion.github.io/proofs/geometric-primary-5-7.html}{7-primary},
+\href{https://genus-2-torsion.github.io/proofs/geometric-11-mixed-obstruction.html}{11-primary}
+and \href{https://genus-2-torsion.github.io/proofs/geometric-large-primes-19.html#torsion-at-19}{19-primary}
+results, respectively.
+\end{proof}
+\end{document}

@@ -343,6 +343,16 @@
       body.append(el("h3", null, name),
         el("p", null, "Sorted by conductor. ", src ? ["First realisation credited to ", el("a", { href: "about.html#src-" + fs, title: src.cite }, src.short), srcYear(src),
           g.first_dated[cls] === null ? "; the curves below are the smallest-conductor examples, not necessarily the curve of that source." : "."] : null));
+      if (key === "11" && cls === "gsplit") {
+        body.append(el("p", null,
+          "Census curve 11.b is the unique geometrically bielliptic curve over ℚ with a rational 11-point on its Jacobian. Any further geometrically split example must have odd optimal elliptic covering degree. ",
+          el("a", { href: "proofs/geometric-11-gluing.html" }, "Read the proof.")));
+      }
+      if (key === "15" && cls === "gsplit") {
+        body.append(el("p", null,
+          "In the geometrically split, ℚ-simple class, every rational point of order 15 forces the full rational torsion group to be [15]. ",
+          el("a", { href: "proofs/geometric-75-obstruction.html#consequences" }, "Read the proof.")));
+      }
       if (key === "21" && cls === "gsplit") {
         body.append(el("p", null,
           "Every curve in this class whose Jacobian has a rational 21-point is ℚ-isomorphic to the modular curve X₁(18), census curve 21.b. ",

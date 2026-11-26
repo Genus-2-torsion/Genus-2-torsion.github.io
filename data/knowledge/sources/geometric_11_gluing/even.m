@@ -1,0 +1,48 @@
+SetColumns(0); SetSeed(82);
+Q:=Rationals(); R<x>:=PolynomialRing(Q);
+f:=x^5+13*x^4-27*x^3+9*x^2+4*x-1;
+C:=HyperellipticCurve(f);
+H,dm:=TwoCoverDescent(C:PrimeBound:=30);
+assert H eq {dm(Domain(dm)!1)};
+print "Two-cover Selmer set is contained in the trivial squareclass.";
+K<z>:=NumberField(x^5+x^4-4*x^3-3*x^2+3*x+1);
+KX<X>:=PolynomialRing(K);
+rs:=[q[1]:q in Roots(f,K)]; assert #rs eq 5;
+h:=&*[X-rs[i]:i in [1,2,3]]; print "Chosen cubic over K:",h;
+E:=EllipticCurve(h);
+ok,G,m:=PseudoMordellWeilGroup(E); assert ok;
+assert Invariants(G) eq [2,2,0,0];
+print "Finite odd index subgroup:",Invariants(G);
+B:=[m(G.3),m(G.4)];
+lines:=[[1,0],[0,1],[1,1],[1,2]];
+O:=Integers(K);
+no3:=false;
+for p in PrimesInInterval(5,300) do
+ if p eq 11 then continue; end if;
+ for u in Factorization(p*O) do
+  prime:=u[1];
+  if Norm(prime) ne p then continue; end if;
+  Ep,red:=Reduction(E,prime);
+  n:=#Ep;
+  if n mod 3 ne 0 then
+   if not no3 then print "No 3-torsion: a prime above",p,"has reduction order",n; end if;
+   no3:=true; continue;
+  end if;
+  old:=lines;
+  lines:=[v:v in old|(n div 3)*(v[1]*red(B[1])+v[2]*red(B[2])) eq Ep!0];
+  if #lines lt #old then print "3-saturation witness prime and excluded lines:",prime, [v:v in old|v notin lines]; end if;
+  if #lines eq 0 and no3 then break; end if;
+ end for;
+ if #lines eq 0 and no3 then break; end if;
+end for;
+assert #lines eq 0 and no3;
+print "Subgroup is 3-saturated.";
+P1:=ProjectiveSpace(Q,1); pi:=map<E->P1|[E.1,E.3]>;
+N,V,S,L:=Chabauty(m,pi,23:Aux:={23,43,67},Precision:=5);
+assert N eq 3 and #V eq 3 and S eq 3;
+xs:={Extend(pi)(m(v)):v in V};
+assert xs eq {P1(K)![5/4,1],P1(K)![1,0]};
+print "Elliptic Chabauty at 23: upper bound",N,", found",#V,", required saturation",S;
+print "Rational x-coordinates:",xs;
+assert Evaluate(f,5/4) eq (11/32)^2;
+print "Verified all rational parameters.";

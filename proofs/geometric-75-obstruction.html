@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A geometrically split genus-2 Jacobian has no rational point of order 75 — Genus-2 torsion census</title>
+  <meta name="description" content="A proof excluding rational points of order 75 on geometrically split genus-2 Jacobians, with an exact Magma certificate.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    main.proof { max-width: 1000px; }
+    .proof p { max-width: none; }
+    .proof .equation { overflow-x: auto; padding: 0.25rem 0; }
+    .proof .theorem { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .proof .theorem p { color: var(--fg); }
+    .proof .theorem p:first-child { margin-top: 0; }
+    .proof .theorem p:last-child { margin-bottom: 0; }
+    .proof .downloads, .proof .contents { padding-left: 1.4rem; }
+    .proof .downloads li, .proof .contents li { margin: 0.25rem 0; }
+    .proof section { scroll-margin-top: 1rem; }
+    .proof h4 { scroll-margin-top: 1rem; }
+    .proof mjx-container { color: var(--fg); }
+    .proof mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    @media print {
+      header.site, footer.site, .page-nav, .contents { display: none; }
+      main.proof { max-width: none; padding: 0; }
+      .proof .equation { overflow: visible; }
+      .proof a { color: inherit; }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          Q: '\\mathbb{Q}', Z: '\\mathbb{Z}', F: '\\mathbb{F}', sd: '\\mathbin{\\rtimes}',
+          End: '\\operatorname{End}', Gal: '\\operatorname{Gal}',
+          GL: '\\operatorname{GL}', PGL: '\\operatorname{PGL}',
+          Hom: '\\operatorname{Hom}', Res: '\\operatorname{Res}',
+          Norm: '\\operatorname{N}', Ad: '\\operatorname{Ad}',
+          tr: '\\operatorname{tr}', Tr: '\\operatorname{Tr}'
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-page="proof">
+<header class="site">
+  <div class="inner">
+    <h1><a href="../index.html">Torsion of genus 2 Jacobians over ℚ</a></h1>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">groups</a>
+      <a href="../submit.html">submit a curve</a>
+      <a href="../about.html">about &amp; sources</a>
+      <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+<main class="proof">
+  <div class="page-nav"><a href="../index.html">groups</a><span class="sep">›</span><a href="../exclusions.html#geometric-75">exclusions beyond the census</a></div>
+<h2>A geometrically split genus-2 Jacobian has no rational point of order 75</h2>
+<p class="src">26 November 2026</p>
+<p><a href="../data/knowledge/sources/gsplit_75_obstruction.pdf">Proof (PDF)</a> · <a href="../data/knowledge/sources/gsplit_75_obstruction.tex">LaTeX source</a> · <a href="../data/knowledge/sources/gsplit_75_checks.m">Magma certificate</a> · <a href="../data/knowledge/sources/gsplit_75_checks.log">Verification log</a></p>
+<div class="theorem">
+<p><strong>Theorem 1</strong>.  <em>Let <span class="math inline">\(C/\mathbb Q\)</span> be a smooth curve of genus two. If <span class="math inline">\(\operatorname{Jac}(C)\)</span> has a rational point of order <span class="math inline">\(75\)</span>, then its Jacobian is geometrically simple.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Suppose that <span class="math inline">\(A=\operatorname{Jac}(C)\)</span> is geometrically split. By Theorem 1 of the census <a href="geometric-primary-5-7.html">primary bounds at 5 and 7</a>, <span class="math inline">\(A\)</span> is simple over <span class="math inline">\(\mathbb Q\)</span> and its two geometric elliptic subvarieties are nonisogenous. Thus they are exchanged by Galois and defined over a quadratic field <span class="math inline">\(K\)</span> with nontrivial automorphism <span class="math inline">\(\sigma\)</span>. Write them as <span class="math inline">\(E\)</span> and <span class="math inline">\(F=E^\sigma\)</span>. They are complementary with respect to the principal polarization. In particular <span class="math inline">\(A_K/F=E\)</span> and <span class="math inline">\(A_K/E=F\)</span> using the canonical principal polarizations of the elliptic curves. For details on the gluing and its descent see Section 4 of the <a href="qsimple-45-obstruction.html">order-45 proof</a>.</p>
+<p><em>The two elliptic curves.</em> Take a rational point <span class="math inline">\(R\)</span> of order <span class="math inline">\(25\)</span> on <span class="math inline">\(A\)</span>. The kernel and image of the projection of <span class="math inline">\(\langle R\rangle\)</span> onto either elliptic quotient have order at most <span class="math inline">\(5\)</span>, by the quadratic elliptic torsion classification. Each therefore has order <span class="math inline">\(5\)</span>. In particular <span class="math inline">\(\langle5R\rangle\)</span> is contained in both elliptic subvarieties and equals both <span class="math inline">\(E(K)[5]\)</span> and <span class="math inline">\(F(K)[5]\)</span>, viewed inside <span class="math inline">\(A_K\)</span>. The projection of a rational 3-point gives a 3-point in the quotient or in the kernel. Conjugation then supplies a 3-point on both elliptic curves. The quadratic classification gives <span class="math inline">\(E(K)_{\rm tors}\simeq\mathbb Z/15\mathbb Z\)</span>.</p>
+<p><em>The self Tate pairing.</em> Write <span class="math inline">\(f:E\times F\to A_K\)</span> for addition. Its kernel is the graph of an anti-isometry <span class="math inline">\(\psi_n:E[n]\to F[n]\)</span>. Its polarized adjoint <span class="math inline">\(h:A_K\to E\times F\)</span> satisfies <span class="math inline">\(fh=[n]\)</span>, and its components are the elliptic quotient maps. Both <span class="math inline">\(f\)</span> and <span class="math inline">\(h\)</span> descend using the exchange of factors. Thus <span class="math inline">\(h(R)=(P,\sigma P)\)</span> with <span class="math inline">\(P\)</span> of order 5. Inside <span class="math inline">\(A\)</span>, <span class="math inline">\(P\in\langle5R\rangle\)</span> and <span class="math inline">\(\sigma P=P\)</span>, so <span class="math inline">\(nR=2P\)</span> and <span class="math inline">\(v_5(n)=1\)</span>. We also have <span class="math inline">\(\psi_n(P)=-\sigma P\)</span>.</p>
+<p>Let <span class="math inline">\(B\)</span> be the quotient of <span class="math inline">\(E\times F\)</span> by the graph of <span class="math inline">\(\psi=\psi_n|_{E[5]}\)</span>. This graph descends to <span class="math inline">\(\mathbb Q\)</span> and <span class="math inline">\(\psi\)</span> is an anti-isometry for the 5-Weil pairing. Indeed, writing <span class="math inline">\(n=5m\)</span>, the restriction of the <span class="math inline">\(n\)</span>-pairing to <span class="math inline">\(E[5]\)</span> is the <span class="math inline">\(m\)</span>th power of the 5-pairing and <span class="math inline">\(5\nmid m\)</span>. Since <span class="math inline">\(B\to A\)</span> has degree prime to 5, <span class="math inline">\(R\)</span> lifts uniquely to a rational 5-primary point <span class="math inline">\(R&#39;\)</span> on <span class="math inline">\(B\)</span>. The map <span class="math inline">\(B\to E\times F\)</span> induced by <span class="math inline">\([5]\)</span> on the product has kernel killed by 5. It sends <span class="math inline">\(R&#39;\)</span> to <span class="math inline">\((Q,\sigma Q)\)</span> with <span class="math inline">\(Q\)</span> of order 5, since the 5-primary torsion on each elliptic factor has exponent 5. As <span class="math inline">\(Q\)</span> is a nonzero multiple of <span class="math inline">\(P\)</span>, one has <span class="math inline">\(\psi(Q)=-\sigma Q\)</span>.</p>
+<p>For clarity, choose a geometric lift <span class="math inline">\((U,V)\)</span> of <span class="math inline">\(R&#39;\)</span> to <span class="math inline">\(E\times F\)</span>. Then <span class="math inline">\(5U=Q\)</span> and <span class="math inline">\(5V=\sigma Q\)</span>, and for every <span class="math inline">\(\tau\in G_K\)</span>, <span class="math display">\[\tau V-V=\psi(\tau U-U).\]</span> Pair the two sides with <span class="math inline">\(\sigma Q\)</span> by the 5-Weil pairing. Since <span class="math inline">\(\psi\)</span> is anti-symplectic and <span class="math inline">\(\psi(Q)=-\sigma Q\)</span>, the two signs cancel. This identifies the Kummer class of <span class="math inline">\(Q\)</span> paired with <span class="math inline">\(Q\)</span> with the class of <span class="math inline">\(\sigma Q\)</span> paired with <span class="math inline">\(\sigma Q\)</span>. In other words the self Tate pairing of <span class="math inline">\(Q\)</span> is <span class="math inline">\(\sigma\)</span>-invariant in <span class="math inline">\(K^\times/K^{\times5}\)</span>.</p>
+<p>Use the Tate normal form for <span class="math inline">\((E,Q)\)</span>, <span class="math display">\[E_d:\ y^2+(1-d)xy-dy=x^3-dx^2,\qquad Q=(0,0).\]</span> The function <span class="math inline">\(f_5=y-x^2+xy\)</span> has divisor <span class="math inline">\(5(Q)-5(O)\)</span>, as follows from its pole order at <span class="math inline">\(O\)</span> and its expansion at <span class="math inline">\(Q\)</span>. One has <span class="math inline">\(2Q=(d,d^2)\)</span> and <span class="math inline">\(3Q=(d,0)\)</span>. Evaluating <span class="math inline">\(f_5\)</span> on <span class="math inline">\((3Q)-(2Q)\)</span> gives <span class="math inline">\(-1/d\)</span>. Hence <span class="math inline">\(d/\sigma(d)=v^5\)</span> for some <span class="math inline">\(v\in K^\times\)</span>. The norm of <span class="math inline">\(v\)</span> is a rational fifth root of unity and thus equals one. Put <span class="math inline">\(D_3(X)=X^3-3X\)</span> and <span class="math inline">\(D_5(X)=X^5-5X^3+5X\)</span>. With <span class="math inline">\(r=v+v^{-1}\in\mathbb Q\)</span> we obtain the necessary condition <span class="math display">\[D_5(r)=s:=\frac{\operatorname{Tr}_{K/\mathbb Q}(d)^2}
+                                {N_{K/\mathbb Q}(d)}-2.                 \tag{1}\]</span></p>
+<p><em>The four families on <span class="math inline">\(X_1(15)\)</span>.</em> An additional choice of a <span class="math inline">\(K\)</span>-rational point of order three gives a noncuspidal quadratic point <span class="math inline">\(z\)</span> on the modular curve <span class="math inline">\(W=X_1(15): y^2+xy+y=x^3+x^2\)</span>. Section 7 of the order-45 proof gives <span class="math display">\[d=\frac{x^3(1-x^2+(x+2)y)}{(x+1)^2(x^2+x+1)},\qquad
+ W(\mathbb Q)\simeq\mathbb Z/4\mathbb Z.\]</span> The four values of <span class="math inline">\(z+z^\sigma\)</span> give four degree-two quotient functions <span class="math display">\[t_1=\frac{y}{x+y+1},\qquad t_2=x+1,\qquad
+ t_3=\frac{y}{x},\qquad t_4=-\frac{x+y+1}{x}.\]</span> One of these takes a rational value <span class="math inline">\(t\)</span> at <span class="math inline">\(z\)</span>. Above <span class="math inline">\(0\)</span> and <span class="math inline">\(\infty\)</span> there are only cusps in each family. Thus <span class="math inline">\(u=t+t^{-1}\)</span> is defined. Computing the trace and norm in the respective quadratic function fields and specializing at <span class="math inline">\(z\)</span> yields <span class="math display">\[\begin{array}{c|c}
+ \text{families}&amp;\text{identity}\\ \hline
+ 1,\,2 &amp;(s+2)(u-1)^2=-9(u-2)\\
+ 3,\,4 &amp;s=D_3(u^2+u-4).
+\end{array}                                                       \tag{2}\]</span> These identities are verified in the accompanying Magma certificate. The noncuspidal point <span class="math inline">\(z\)</span> has degree two, so the trace and norm are the ones at an unramified fibre and commute with specialization. Both <span class="math inline">\(d(z)\)</span> and <span class="math inline">\(d(z^\sigma)\)</span> are finite and nonzero.</p>
+<p><em>The common genus-two curve.</em> Let <span class="math inline">\(H\)</span> be the smooth projective curve <span class="math display">\[Y^2=4D_5(q)+17=4q^5-20q^3+20q+17.\]</span> Its rational points are <span class="math display">\[H(\mathbb Q)=\{\infty,(-2,3),(-2,-3),(2,5),(2,-5)\}.                \tag{3}\]</span> For the computation, Magma’s unconditional two-descent gives upper and lower rank bounds both equal to one for <span class="math inline">\(\operatorname{Jac}(H)(\mathbb Q)\)</span>. Good reduction bounds its rational torsion order by one. The nonzero Mumford class <span class="math inline">\((q+2,3)\)</span> therefore has infinite order. Applying <a href="https://magma.maths.usyd.edu.au/magma/handbook/text/1620">rank-one Chabauty with the Mordell–Weil sieve</a> to this class returns precisely the five points in (3). This version of Chabauty computes the points in the saturation of the subgroup generated by the input class, which here is the entire Jacobian group.</p>
+<p>In families 1 and 2, the first identity of (2) gives <span class="math display">\[\big(2(s+2)(u-1)+9\big)^2=9(4s+17).\]</span> By (1) this supplies a rational point of <span class="math inline">\(H\)</span> over <span class="math inline">\(q=r\)</span>, and thus <span class="math inline">\(s=\pm2\)</span>.</p>
+<p>In families 3 and 4 put <span class="math inline">\(b=u^2+u-4\)</span>. The plane curve <span class="math inline">\(D_5(r)=D_3(b)\)</span> has normalization <span class="math display">\[(r,b)=(D_3(q),D_5(q)).\]</span> Indeed the two Dickson polynomials commute. The subfield they generate in <span class="math inline">\(\mathbb Q(q)\)</span> has index dividing both three and five, so is <span class="math inline">\(\mathbb Q(q)\)</span>. The image has degree three over the <span class="math inline">\(r\)</span>-line, exhausting the cubic equation in <span class="math inline">\(b\)</span>. The polynomial parametrization is finite since <span class="math inline">\(q\)</span> is integral over <span class="math inline">\(\mathbb Q[r]\)</span>. Every affine point with <span class="math inline">\(s\ne\pm2\)</span> is smooth, since the only finite critical values of either Dickson polynomial are <span class="math inline">\(\pm2\)</span>. A rational point there therefore lifts to a rational <span class="math inline">\(q\)</span>. Then <span class="math display">\[(2u+1)^2=4b+17=4D_5(q)+17.\]</span> By (3) we have <span class="math inline">\(q=\pm2\)</span>, whence <span class="math inline">\(s=\pm2\)</span>, a contradiction. Thus <span class="math inline">\(s=\pm2\)</span> in these families as well.</p>
+<p>Factoring the two numerators of <span class="math inline">\(s-2\)</span> and <span class="math inline">\(s+2\)</span> in <span class="math inline">\(\mathbb Q[t]\)</span> shows that all possible parameters are among <span class="math inline">\(0,1,-1,\infty\)</span>. In each family exactly one of the four fibres is noncuspidal. The four values of <span class="math inline">\(d\)</span> on these exceptional fibres are, respectively, <span class="math display">\[-1/8,\qquad 8,\qquad 1/2,\qquad -2 .\]</span> These fibre computations from Section 7 of the order-45 proof are also repeated in our certificate. In every case <span class="math inline">\(d\in\mathbb Q\)</span>, so <span class="math inline">\(E_d\)</span> itself is defined over <span class="math inline">\(\mathbb Q\)</span> and its conjugate is isomorphic to it over <span class="math inline">\(K\)</span>. This contradicts the geometric nonisogeny of <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span>. ◻</p>
+</div>
+<div class="corollary" id="consequences">
+<p><strong>Corollary 1</strong>.  <em>Let <span class="math inline">\(J/\mathbb Q\)</span> be a geometrically split genus-two Jacobian and write <span class="math inline">\(G=J(\mathbb Q)_{\rm tors}\)</span>. If <span class="math inline">\(25\)</span> divides <span class="math inline">\(|G|\)</span>, then <span class="math inline">\(|G|\)</span> divides <span class="math inline">\(100\)</span>. If <span class="math inline">\(J\)</span> is simple over <span class="math inline">\(\mathbb Q\)</span> and <span class="math inline">\(15\)</span> divides <span class="math inline">\(|G|\)</span>, then <span class="math inline">\(G\)</span> is cyclic of order <span class="math inline">\(15\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In the 5-primary theorem cited above, the single candidate with <span class="math inline">\(25\mid |J(\mathbb Q)_{\rm tors}|\)</span> whose order fails to divide <span class="math inline">\(100\)</span> was <span class="math inline">\([75]\)</span>. For the second assertion, the <a href="qsimple-30-obstruction.html">order-30</a> and <a href="qsimple-45-obstruction.html">order-45</a> obstructions exclude a 2-point and a 9-point. The <a href="geometric-3-15-obstruction.html"><span class="math inline">\([3,15]\)</span> obstruction</a> excludes two independent 3-points. The 5-primary theorem excludes two independent 5-points and the present theorem excludes a 25-point. The remaining possibilities <span class="math inline">\(7,11,19\)</span> on the <a href="geometric-large-primes-19.html">prime list</a> are excluded by the <a href="geometric-primary-5-7.html">7-primary</a>, <a href="geometric-11-mixed-obstruction.html">11-primary</a> and <a href="geometric-large-primes-19.html#torsion-at-19">19-primary</a> results, respectively. ◻</p>
+</div>
+</main>
+<footer class="site">
+  <div class="links">
+    <a href="../index.html">groups</a><span class="sep">·</span>
+    <a href="../about.html">about &amp; sources</a><span class="sep">·</span>
+    <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/main/proofs/geometric-75-obstruction.html">proof source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -12,9 +12,28 @@
 <main>
   <div class="page-nav"><a href="index.html">groups</a><span class="sep">›</span>exclusions beyond the census</div>
   <h2>Exclusions beyond the census</h2>
-  <p class="src">25 November 2026</p>
+  <p class="src">26 November 2026</p>
   <p>The census lists groups with recorded curves. This page collects restrictions on rational torsion
     that also apply to groups beyond the census.</p>
+  <h3 id="geometric-11-gluing">The unique bielliptic genus-2 curve with rational 11-torsion</h3>
+  <p>Up to ℚ-isomorphism, <a href="curve.html?id=11.b">11.b</a> is the only genus-2 curve over ℚ
+    that admits a degree-two elliptic cover over ℚ̄ and whose Jacobian has a rational point of order 11.
+    More generally it is the only geometrically split example with even optimal elliptic covering degree.
+    With odd optimal degree, existence of another example remains open. Each fixed prime divides the
+    optimal degree of only finitely many examples.</p>
+  <p>The rational isogeny class of the Jacobian of 11.b contains Jacobians of exactly two genus-2 curves
+    up to ℚ-isomorphism. One has torsion [11] and the other has trivial rational torsion.
+    <a href="proofs/geometric-11-gluing.html">Read the proof and verification certificates</a>.</p>
+  <h3 id="geometric-75">Rational 75-torsion forces geometric simplicity</h3>
+  <p>A genus-2 Jacobian over ℚ with a rational point of order 75 is geometrically simple.
+    Thus if 25 divides the full rational torsion order of a geometrically split Jacobian, that order is 25, 50 or 100.
+    The remaining candidates for the full group are [5,5], [5,10], [5,20], [10,10], [25], [50], [100] and [2,50].</p>
+  <p>If the Jacobian is geometrically split and simple over ℚ, a rational point of order 15
+    determines its full torsion group to be [15]. Census curve <a href="curve.html?id=15.c">15.c</a> realizes this case.</p>
+  <p>The proof determines all rational points on an auxiliary genus-2 curve by rank-one Chabauty.
+    <a href="proofs/geometric-75-obstruction.html">Read the proof</a> or download the
+    <a href="data/knowledge/sources/gsplit_75_obstruction.pdf">PDF</a> and
+    <a href="data/knowledge/sources/gsplit_75_checks.m">Magma certificate</a>.</p>
   <h3 id="geometric-primary-5-7">Sharp bounds at 5 and 7 and the unique [21] curve in the ℚ-simple split class</h3>
   <p>If a geometrically split genus-2 Jacobian is simple over ℚ and has a rational point of order 21,
     the curve is <strong>ℚ-isomorphic to the modular curve X₁(18)</strong> and its full torsion is [21].
@@ -27,7 +46,7 @@
     Among geometrically split Jacobians, divisibility by 49 leaves only [7,7], [49] and [98].
     A genus-2 Jacobian with a rational point of order 125, 147, 150 or 343 must therefore be geometrically simple,
     by the primary bounds and the cofactor restrictions in the proof.</p>
-  <p><a href="proofs/geometric-primary-5-7.html">Read the proof and the complete candidate list at 25</a>,
+  <p><a href="proofs/geometric-primary-5-7.html">Read the primary bounds and the [21] uniqueness proof</a>,
     or download the <a href="data/knowledge/sources/geometric_primary_5_7.pdf">PDF</a> and
     <a href="data/knowledge/sources/geometric_primary_5_7.tex">LaTeX source</a>.
     The <a href="data/knowledge/sources/qsimple_21_unique_checks.m">Magma certificate</a> and

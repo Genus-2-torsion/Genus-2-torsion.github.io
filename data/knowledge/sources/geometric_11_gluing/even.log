@@ -1,0 +1,24 @@
+Two-cover Selmer set is contained in the trivial squareclass.
+Chosen cubic over K: X^3 + (7*z^4 + 4*z^3 - 22*z^2 - 8*z + 14)*X^2 + (-3*z^4 - 5*z^3 + 7*z^2 + 7*z - 5)*X - z^4 + 5*z^2 + z - 4
+Finite odd index subgroup: [ 2, 2, 0, 0 ]
+No 3-torsion: a prime above 23 has reduction order 20
+3-saturation witness prime and excluded lines: Prime Ideal of O
+Two element generators:
+    [23, 0, 0, 0, 0]
+    [13, 1, 0, 0, 0]
+[
+    [ 1, 0 ],
+    [ 0, 1 ],
+    [ 1, 1 ]
+]
+3-saturation witness prime and excluded lines: Prime Ideal of O
+Two element generators:
+    [43, 0, 0, 0, 0]
+    [7, 1, 0, 0, 0]
+[
+    [ 1, 2 ]
+]
+Subgroup is 3-saturated.
+Elliptic Chabauty at 23: upper bound 3 , found 3 , required saturation 3
+Rational x-coordinates: { (5/4 : 1), (1 : 0) }
+Verified all rational parameters.

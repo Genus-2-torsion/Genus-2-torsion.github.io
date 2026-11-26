@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\title{Uniqueness at even gluing levels for rational 11-torsion}
+\author{}\date{26 November 2026}
+\begin{document}
+\maketitle
+Let $C/\Q$ be a curve of genus two with geometrically split Jacobian $J$
+and a rational point of order $11$. By the
+\href{https://genus-2-torsion.github.io/proofs/geometric-11-mixed-obstruction.html}{geometric 11-torsion theorem},
+$J$ is simple over $\Q$, and its two geometric elliptic subvarieties $E,E^\sigma$ are nonisogenous and exchanged by a quadratic field $K/\Q$. Let $n$ denote the degree of the principal polarization restricted to $E$ as a line bundle, so the induced polarization homomorphism on $E$ is multiplication by $n$.
+
+\paragraph{Theorem.} For each prime $\ell$ there are only finitely many $\Q$-isomorphism classes of such $C$ for which $\ell\mid n$. Consequently an infinite sequence of distinct curves with these properties would have least prime divisor of $n$ tending to infinity. In particular each fixed elliptic subcover degree accounts for only finitely many curves. If $n$ is even, the unique curve is census curve 11.b and $n=2$.
+
+\paragraph{The elliptic pair.} Write $B=E^\sigma$. The principal polarization identifies $J_K/E$ with $B^\vee\simeq B$. Indeed $B$ is the connected orthogonal complement of $E$, since $E$ and $B$ are nonisogenous. Dualizing $B\hookrightarrow J_K$ gives a surjective map to $B^\vee$ with connected kernel $E$. Addition $E\times B\to J_K$ has kernel the graph of a $K$-defined anti-isometry $E[n]\to B[n]$. To see this, the intersection $E\cap B$ is the kernel of the polarization induced on either elliptic curve. The graph identifies the two copies of this intersection up to sign, and is isotropic because the product polarization multiplied by $n$ is pulled back from $J$. We have $n>1$ by indecomposability of the canonical polarization. A rational point of order $11$ either lies in $E(K)$ or maps to a point of that order on $B(K)$, whose conjugate lies on $E(K)$. Thus $E$ represents a quadratic point on $Y_1(11)$, and $E[\ell]\simeq B[\ell]$ as $G_K$-modules whenever $\ell\mid n$.
+
+\paragraph{A rational parameter.} In Tate normal form
+\[
+ y^2+(1-c)xy-by=x^3-bx^2,\quad c=s(r-1),\quad b=rc,
+\]
+the generic marked point $(0,0)$ has order $11$ on
+\[
+ H(r,s)=r^2-A(s)r+s=0,\quad A=s^3-3s^2+4s.
+\]
+The Tate parameters recover $r=b/c$ and $s=c/(r-1)$, so this is birational to $X_1(11)$. On the elliptic model $Y^2+Y=X^3-X^2$ one has $X=1-1/s$ and $2Y+1=(2r-A)/(s^2(s-1))$. Its rational points are the five cusps, a cyclic group of order five. The diamond group acts faithfully and has order five, so it consists of the translations by the five rational points. Indeed the automorphisms fixing the origin in this elliptic model are $\{\pm1\}$. For the quadratic point $z$ associated with a choice of the marking, $z+\sigma z$ is rational. Translating by the unique rational point $T$ satisfying $2T=-(z+\sigma z)$ changes only the marking and gives $\sigma(z+T)=-(z+T)$. We now have $s\in\Q$, with conjugation exchanging $r$ and $A-r$. The finitely many points outside the affine chart contribute finitely many isogeny classes by the argument below.
+
+\paragraph{The quintic.} Put $F(s)=s^5-4s^4-9s^3+27s^2-13s-1$. Write $\Delta(r,s)$ and $c_4(r,s)$ for the invariants of the Tate equation, and put
+\[
+ r_0=(2s^4-2s^3-13s^2+26s-3)/11.
+\]
+Direct polynomial arithmetic gives
+\begin{align*}
+ \operatorname{Res}_r(H,\Delta)&=-s^{11}(s-1)^{22}F(s),&
+ \operatorname{disc}(F)&=11^8,\\
+ H(r_0,s)&\equiv\Delta(r_0,s)\equiv0\pmod F,&
+ \operatorname{Res}(F,A^2-4s)&=11^4,\\
+ \operatorname{Res}(F,c_4(r_0,s))&=11^2,&
+ \left|\operatorname{Res}(F,\Delta(A-r_0,s))\right|&=11^4.
+\end{align*}
+The accompanying \texttt{verify.m} checks these identities. Write $s=a/b$ in lowest terms and put $F_h(a,b)=b^5F(a/b)$. If a rational prime $q\ne11$ divides $F_h(a,b)$, then $b$, $s$, and $s-1$ are $q$-adic units, because $F$ is monic and $F(0)=-1,F(1)=1$. The prime $2$ never occurs, as direct substitution of the three primitive pairs modulo $2$ shows. Modulo $q$ the polynomial $H$ has distinct roots $r_0$ and $A-r_0$. Hensel's lemma gives the two roots over $\Q_q$ and $q$ splits in $K$. In one embedding $c_4$ is a unit and $\Delta$ vanishes modulo $q$. In the other $\Delta$ is a unit. The norm formula and integrality of the model therefore give
+\[
+ v_q(\Delta_{\min}(E))=v_q(F_h(a,b))
+\]
+at the multiplicative member of the pair, and the other member has good reduction at the same place. The minimality assertion follows from the unit $c_4$.
+
+Suppose $q\ne\ell$. The good member has unramified $\ell$-torsion and hence so does the multiplicative member. After an unramified extension of degree at most two the latter is a Tate curve. The Kummer cocycle of its Tate parameter acts trivially on inertia modulo $\ell$ only if the valuation of that parameter is divisible by $\ell$. This follows by passing to the maximal unramified extension, whose value group is $\mathbf Z$. The valuation of the parameter equals that of the minimal discriminant. Thus
+\[
+ F_h(a,b)=u z^\ell,\qquad
+ u\in\{\pm11^i\ell^j:0\le i,j<\ell\},\quad z\in\mathbf Z .
+\]
+When $\ell=11$, a single power of $11$ suffices. For each of the finitely many $u$ apply
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf}{Darmon--Granville, Proposition 2.1},
+to the integral equation $(uz)^\ell=u^{\ell-1}F_h(a,b)$, whose binary form has five simple roots. The inequality $2/5+1/\ell<1$ gives finitely many ratios $a/b$ in coprime integers. Each resulting noncuspidal marked point determines $(E,P)$ over its own quadratic field since $Y_1(11)$ is a fine moduli scheme. The natural map $\operatorname{Res}_{K/\Q}E\to J$ is defined over $\Q$ by addition. Thus $J$ belongs to one of finitely many $\Q$-isogeny classes, each with good reduction outside a fixed finite set. Faltings' finiteness theorem for principally polarized abelian varieties and Torelli over $\Q$ finish the proof.
+
+In particular a family of smooth genus-two curves over an integral algebraic curve over $\Q$, with geometrically split generic Jacobian, yields only finitely many distinct rational fibres up to $\Q$-isomorphism carrying rational $11$-torsion. Indeed a polarization-compatible elliptic splitting of some fixed degree $n$ on the generic fibre spreads out after a finite base change over a nonempty open subset. Its elliptic inclusions and their restricted polarization degrees specialize there; the finitely many omitted base points can be treated separately.
+
+\paragraph{Determination at every even level.} Suppose $2\mid n$. Let $\psi:E[2]\longrightarrow B[2]$ be the restriction of the graph isomorphism, and list the three nonzero points of $E[2]$ as $P_1,P_2,P_3$. List those of $B[2]$ as $Q_i=\psi(P_i)$. Use conjugate Tate equations for $E$ and $B$. Form the two Vandermonde products $v_E,v_B$ of the three $x$-coordinates in these orderings. For any $g\in G_K$ the two triples undergo the same permutation. For $g$ outside $G_K$, descent of the kernel graph under the swap of the factors gives $g\psi g^{-1}=\psi^{-1}$. Thus $g$ sends the ordered triples to the opposite triples with matching permutations. In either case $v_Ev_B$ is rational. Completing the square gives $\Delta_E=16v_E^2$ and $\Delta_B=16v_B^2$, so $N_{K/\Q}(\Delta_E)$ is a square in $\Q$.
+
+Removing squares in the norm formula gives $y^2=-sF(s)$. At any noncuspidal point $s$ is finite and nonzero. On putting $x=1/s$, $v=y/s^3$, we obtain
+\[
+ D:\quad v^2=f(x),\qquad f=x^5+13x^4-27x^3+9x^2+4x-1.
+\]
+We show that $D(\Q)=\{\infty,(5/4,\pm11/32)\}$. Let $L$ be the quintic field generated by a root of $f$. In the fake two-cover descent the image of a finite point is represented by $x-\theta$, where $f(\theta)=0$. The Magma call \texttt{TwoCoverDescent} with prime bound 30 gives the singleton represented by $1$. Restricting this bound enlarges the set of allowed classes, which suffices. Thus $x-\theta$ is a square up to a rational scalar. Its norm is $f(x)=v^2$, hence the scalar is a square because $[L:\Q]=5$. The quintic is irreducible, so no rational root has to be considered separately.
+
+Write $L=\Q(z)$ with $z^5+z^4-4z^3-3z^2+3z+1=0$. All five roots of $f$ belong to $L$, and $x-\theta_i$ is a square in $L$ for every root $\theta_i$. Choosing three of the roots gives an elliptic curve $B_0:v_0^2=h(x)$ over $L$ to which every finite rational parameter lifts. Here
+\begin{align*}
+ h(X)={}&X^3+(7z^4+4z^3-22z^2-8z+14)X^2\\
+        &+(-3z^4-5z^3+7z^2+7z-5)X-z^4+5z^2+z-4.
+\end{align*}
+The script \texttt{even.m} proves that a group $G\simeq(\mathbf Z/2)^2\oplus\mathbf Z^2$ has finite odd index in $B_0(L)$. It also proves that $3$ does not divide this index. For free generators $U,V$, the four lines of $G/3G$ are represented by $U,V,U+V,U+2V$. At a degree-one prime above $23$, the first three classes have nonzero reduction after multiplication by $\#B_0(\mathbf F_{23})/3$, which kills all triples in the reduction. A degree-one prime above $43$ does the same for $U+2V$. This proves injectivity of $G/3G\to B_0(L)/3B_0(L)$. At a second prime above $23$, the reduction order is $20$, so $B_0(L)[3]=0$. These checks prove $3$-saturation. Elliptic Chabauty at $23$ with auxiliary primes $23,43,67$ gives an upper bound of three and three attained points with rational $x$-coordinate, conditional only on $3$-saturation. Their images are $\infty$ and $5/4$. Substitution into $f$ gives the claimed set. The local computations and intrinsic return values are recorded in \texttt{even.log}. See the
+\href{https://magma.maths.usyd.edu.au/magma/handbook/text/1619}{two-cover descent} and
+\href{https://magma.maths.usyd.edu.au/magma/handbook/text/1568}{elliptic Chabauty} documentation for the certificates used here.
+
+The values $s=0,1,\infty$ all have cuspidal fibres: the elliptic model has respectively $X=\infty,0,1$, giving the five rational points. Thus $x=\infty$ contributes no curve and the only noncuspidal parameter is $s=4/5$. The choice of marking above uses only diamond translations, and a marked elliptic curve has trivial automorphism group, so there is no unaccounted quadratic twist. The following identification finishes the even-level classification.
+
+\paragraph{The quadratic elliptic pair of census curve 11.b.} For this pair $s=4/5$ and $K=\Q(\sqrt{11})$. The verifier directly compares the Tate model with the \texttt{weil\_restriction.ainvs} in the curve record. Inserting the two roots of its field polynomial $w^2=11/9$ identifies this pair up to conjugacy by a $K$-isomorphism test. The group orders of the two reductions are $55,33$ at $43$ and $66,44$ at $53$. For every prime power dividing $n$, use a prime of different residue characteristic from this list. Congruence of Frobenius traces gives $n\mid22$. At $1409$ the two reductions have groups $\mathbf Z/22\times\mathbf Z/66$ and $\mathbf Z/2\times\mathbf Z/682$. Their $11$-ranks differ, giving $11\nmid n$ and hence $n=2$. The two-division polynomial is irreducible over $K$ with nonsquare discriminant, so its Galois group is $S_3$. The centralizer on $E[2]$ is trivial. Since a gluing exists, it is the unique equivariant graph. The quotient of $\operatorname{Res}_{K/\Q}E$ by that graph and the principal polarization whose pullback is twice the product polarization are both uniquely determined. Thus the marked elliptic pair underlying \href{https://genus-2-torsion.github.io/curve.html?id=11.b}{11.b} gives 11.b alone, up to $\Q$-isomorphism.
+\paragraph{The isogeny class of 11.b.} There are exactly two $\Q$-isomorphism classes of genus-two curves whose Jacobians are $\Q$-isogenous to the Jacobian of 11.b. Their rational torsion groups are $[11]$ and the trivial group.
+
+The script \texttt{isogeny\_class.sage} computes the complete $K$-isogeny class of $E$, using SageMath's Billerey algorithm with arithmetic proofs enabled. It consists of $E$ and one other vertex $E'$, connected by a $K$-rational $11$-isogeny $f:E\to E'$. Their torsion groups over $K$ have orders $11$ and $1$, respectively. For any $J'$ in the rational surface isogeny class the images of the elliptic factors of $J$ under a rational isogeny are its two elliptic subvarieties over $K$ and are exchanged by conjugation. They must therefore be either the original pair or $E',(E')^\sigma$. The first pair has already been treated. For the second pair the trace differences at $43,53$ again give $n\mid22$, as isogeny preserves local traces. At $881$ its two group structures are $\mathbf Z/891$ and $\mathbf Z/11\times\mathbf Z/77$. Hence $11\nmid n$, giving $n=2$. The $11$-isogeny identifies the two-torsion representations of $E$ and $E'$, so the same centralizer argument gives at most one gluing.
+
+To obtain this gluing, transport the graph for $E,E^\sigma$ to $E',(E')^\sigma$ by $f$ and $f^\sigma$ on two-torsion. The induced map on two-torsion respects the pairing since $11$ is odd. The transported graph descends to $\Q$ under exchange of the factors, and $\operatorname{Res}_{K/\Q} f$ induces a rational isogeny of the quotient surfaces. Its principally polarized target is geometrically indecomposable: the complementary nonisogenous elliptic subvarieties have restricted polarization of degree two, whereas the two elliptic subvarieties of a decomposed principally polarized product of nonisogenous factors have restriction degree one. An indecomposable principally polarized surface over $\Q$ is the Jacobian of a genus-two curve over $\Q$, unique by Torelli (all genus-two curves are hyperelliptic, so the geometric Torelli isomorphism descends). The elliptic subvariety and the complementary quotient have trivial $K$-rational torsion. The same holds on the resulting Jacobian, giving the second asserted group. The script \texttt{companion.m} verifies both degree-two elliptic quotients on the explicit model
+\begin{align*}
+ y^2={}&-4868750078x^6-53581031242x^5-93053413754x^4\\
+       &+326120321016x^3-4191120904x^2-157651149400x-43836317320.
+\end{align*}
+
+\end{document}

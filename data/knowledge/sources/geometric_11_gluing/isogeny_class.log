@@ -1,0 +1,8 @@
+SageMath 10.7
+Billerey reducible primes: [11]
+Isogeny degree matrix:
+[ 1 11]
+[11  1]
+a-invariants: (1, w + 1, 0, -1915530*w - 7015780, -9092165486*w - 30362484896) torsion: []
+a-invariants: (1, w + 1, 0, -165180*w - 547780, 66297184*w + 219882304) torsion: [11]
+ALL_CHECKS_PASSED

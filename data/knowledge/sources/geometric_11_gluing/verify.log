@@ -1,0 +1,21 @@
+Resultant(F, Delta at conjugate root): [ <11, 4> ]
+Discriminant and reduction identities verified, including primitive pairs mod 2.
+Generic 11-point, X1(11) elliptic model and rational subgroup verified.
+p, r, E(Fp) invariants: 43 [ 4, 26 ]
+[
+    [ 55 ],
+    [ 33 ]
+]
+p, r, E(Fp) invariants: 53 [ 19, 43 ]
+[
+    [ 66 ],
+    [ 44 ]
+]
+p, r, E(Fp) invariants: 1409 [ 101, 904 ]
+[
+    [ 22, 66 ],
+    [ 2, 682 ]
+]
+K-isomorphism with JSON a-invariants, w=+sqrt(11)/3 and -sqrt(11)/3: [ false, true ]
+The mod-2 image of the known pair is S3.
+All checks passed.

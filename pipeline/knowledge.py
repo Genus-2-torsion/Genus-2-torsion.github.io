@@ -193,6 +193,13 @@ SOURCES = {
         "url": "proofs/geometric-11-mixed-obstruction.html",
         "used_for": "a geometrically split abelian surface over ℚ with rational 11-torsion has exact torsion [11] or [121], excluding [55] and [77] at every splitting degree",
     },
+    "Geometric19Unique": {
+        "short": "uniqueness of X₁(13) for rational 19-torsion (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "The unique geometrically split genus-two Jacobian over Q with a rational point of order 19, census proof of 27 November 2026. A geometrically split abelian surface over Q with a rational point of order 19 is Q-isogenous to J_1(13), and a genus-2 curve over Q whose Jacobian is such a surface is Q-isomorphic to X_1(13). Local point counts at 2 and 3 exclude CM squares; for non-CM squares a real quadratic point on X_0(57), Box's determination of the quadratic points on X_0(57), the residual 19-adic representation and an automorphism of order three determine the isogeny class and the curve; Magma checks in qsimple_19_unique_checks.log.",
+        "url": "proofs/geometric-19-unique.html",
+        "used_for": "the note on the geometrically split side of [19]: with Mazur's theorem in the split-over-ℚ class, the side consists of exactly one curve, 19.b = X₁(13)",
+    },
     "Geometric2639Obstruction": {
         "short": "geometric [26] and [39] exclusion proof (2026)", "year": 2026,
         "kind": "proof",
@@ -861,6 +868,8 @@ _SPLIT_OPEN_NOTES = {
     "2.28": "necessary condition, not an exclusion: if a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,28], its complementary elliptic curves have torsion ℤ/7 and ℤ/2×ℤ/4 and are glued in degree prime to 14. Both have split multiplicative reduction at 3 and 5, so 225 divides the conductor of J. This uses that J is a Jacobian (gluing degree at least 2): the product 26b1 × 15a1 with the product polarization has torsion [2,28] but conductor 390, and 26b1 has good reduction at 3 and 5",
     "2.2.20": "no example or exclusion is known. If a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,2,20], its complementary elliptic curves have torsion ℤ/10 and ℤ/2×ℤ/4 and are glued in odd degree prime to 5 (hence at least 3). No further restriction is proved",
     "2.2.2.12": "necessary condition, not an exclusion: if a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,2,2,12], its complementary elliptic curves have torsion ℤ/2×ℤ/6 and ℤ/2×ℤ/4 and are glued in degree prime to 6. Both have multiplicative reduction at 2, 3, 5, 7, 11 and 13, so 30030² = 901800900 divides the conductor of J. For a product with the product polarization this fails: 30a2 × 15a1 has torsion [2,2,2,12] and conductor 450",
+    # geometrically split [19] (2026-11-27, proofs/geometric-19-unique.html): a finite class, so not infinitely many
+    "19": "settled, not open: the geometrically split side of [19] consists of exactly one curve up to ℚ-isomorphism, census curve 19.b, the modular curve X₁(13). So there are not infinitely many. A genus-2 Jacobian split over ℚ has no rational point of order 19, by Mazur's theorem applied to an elliptic subvariety and its elliptic quotient (proofs/qsplit-prime-obstruction.html). A genus-2 curve over ℚ whose Jacobian is geometrically split and has a rational point of order 19 is ℚ-isomorphic to X₁(13) (proofs/geometric-19-unique.html). The census has no grade for a finite class, so the label stays ?",
     "7.7": "HLP 2000, Table 1: a single curve (parameter space ℙ⁰)",
     "63": "HLP 2000, Table 1: a single curve (parameter space ℙ⁰)",
 }
@@ -963,6 +972,8 @@ def infinite_record(side: str, key: str) -> dict:
     if key in notes:
         if side == "split" and key == "11":
             src = ["BNSS2026", "ThisSite"]
+        elif side == "split" and key == "19":
+            src = ["Geometric19Unique", "QSplitPrimeObstruction"]
         elif side == "split" and key in QSPLIT_CONDITION_KEYS:
             src = ["QSplitConditions"]
         elif side == "simple" and key == "2.22":

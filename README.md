@@ -131,6 +131,10 @@ The five groups with neither an example nor an exclusion in the **split over ℚ
 [2,28], [2,2,20] and [2,2,2,12], carry notes with proved necessary conditions for a genus-2 Jacobian
 split over ℚ with that torsion (`proofs/qsplit-necessary-conditions.html`, with PDF/LaTeX and a Magma
 certificate). These are not exclusions and do not change any grade.
+The geometrically split side of [19] carries a note rather than a new grade: by the uniqueness theorem
+for rational 19-torsion (`proofs/geometric-19-unique.html`, with PDF/LaTeX and a Magma certificate) and
+Mazur's theorem in the **split over ℚ** class, it consists of exactly one curve, 19.b, the modular curve
+X₁(13). The census has no grade for a finite class, so the grade stays `?`.
 The groups [30], [35], [60], [63], [70], [2,30], [5,5], [5,10], and [7,7] are excluded only in
 the **geometrically split, simple over ℚ** class, by `proofs/qsimple-30-obstruction.html`,
 `proofs/qsimple-35-obstruction.html`, `proofs/qsimple-63-obstruction.html`, and

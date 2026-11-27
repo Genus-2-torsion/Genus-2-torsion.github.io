@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19 06:59 UTC",
+  "generated": "2026-11-27 19:46 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -3921,8 +3921,11 @@
         },
         "split": {
           "grade": "open",
-          "sources": [],
-          "note": "",
+          "sources": [
+            "Geometric19Unique",
+            "QSplitPrimeObstruction"
+          ],
+          "note": "settled, not open: the geometrically split side of [19] consists of exactly one curve up to ℚ-isomorphism, census curve 19.b, the modular curve X₁(13). So there are not infinitely many. A genus-2 Jacobian split over ℚ has no rational point of order 19, by Mazur's theorem applied to an elliptic subvariety and its elliptic quotient (proofs/qsplit-prime-obstruction.html). A genus-2 curve over ℚ whose Jacobian is geometrically split and has a rational point of order 19 is ℚ-isomorphic to X₁(13) (proofs/geometric-19-unique.html). The census has no grade for a finite class, so the label stays ?",
           "inherited_from": null
         }
       }

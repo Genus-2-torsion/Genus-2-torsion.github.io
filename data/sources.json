@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19 06:59 UTC",
+  "generated": "2026-11-27 19:46 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -190,6 +190,14 @@
       "cite": "Rational 11-torsion on geometrically split abelian surfaces, census proof of 19 November 2026.",
       "url": "proofs/geometric-11-mixed-obstruction.html",
       "used_for": "a geometrically split abelian surface over ℚ with rational 11-torsion has exact torsion [11] or [121], excluding [55] and [77] at every splitting degree"
+    },
+    "Geometric19Unique": {
+      "short": "uniqueness of X₁(13) for rational 19-torsion (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "The unique geometrically split genus-two Jacobian over Q with a rational point of order 19, census proof of 27 November 2026. A geometrically split abelian surface over Q with a rational point of order 19 is Q-isogenous to J_1(13), and a genus-2 curve over Q whose Jacobian is such a surface is Q-isomorphic to X_1(13). Local point counts at 2 and 3 exclude CM squares; for non-CM squares a real quadratic point on X_0(57), Box's determination of the quadratic points on X_0(57), the residual 19-adic representation and an automorphism of order three determine the isogeny class and the curve; Magma checks in qsimple_19_unique_checks.log.",
+      "url": "proofs/geometric-19-unique.html",
+      "used_for": "the note on the geometrically split side of [19]: with Mazur's theorem in the split-over-ℚ class, the side consists of exactly one curve, 19.b = X₁(13)"
     },
     "Geometric2639Obstruction": {
       "short": "geometric [26] and [39] exclusion proof (2026)",

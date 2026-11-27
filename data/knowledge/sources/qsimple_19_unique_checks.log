@@ -1,0 +1,15 @@
+At residues 2 and 3 the Weil coefficient pairs are [ <3, 5> ]
+[ <1, 5>, <2, 1> ]
+At 2 the sixth power has polynomial (T^2+11T+64)^2 and CM field Q(sqrt(-15)).
+The displayed X1(13) model carries a rational divisor of order 19 and is Q-simple.
+The census model is Q-isomorphic to the LMFDB model y^2+(x^3+x+1)y=x^5+x^4.
+Trace-zero primes 7 and 11 both give 1+p*T^2+p^2*T^4.
+Automorphism group over Q(zeta13)^+ has order 12
+The automorphism group over Q(zeta13)^+ is SmallGroup(12,4), dihedral of order 12.
+starting j 1/2*(3387888351672962316333*v - 12215205167504087643323)
+factorDegrees over K [ 9, 57, 57, 57 ]
+number of 19-division roots over L 0
+starting j 1/2*(-17787*v - 61763)
+factorDegrees over K [ 3, 3, 3, 171 ]
+number of 19-division roots over L 9
+ALL_CHECKS_PASSED

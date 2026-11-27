@@ -353,6 +353,11 @@
           "In the geometrically split, ℚ-simple class, every rational point of order 15 forces the full rational torsion group to be [15]. ",
           el("a", { href: "proofs/geometric-75-obstruction.html#consequences" }, "Read the proof.")));
       }
+      if (key === "19" && cls === "gsplit") {
+        body.append(el("p", null,
+          "Every curve in this class whose Jacobian has a rational 19-point is ℚ-isomorphic to the modular curve X₁(13), census curve 19.b. ",
+          el("a", { href: "proofs/geometric-19-unique.html" }, "Read the uniqueness proof.")));
+      }
       if (key === "21" && cls === "gsplit") {
         body.append(el("p", null,
           "Every curve in this class whose Jacobian has a rational 21-point is ℚ-isomorphic to the modular curve X₁(18), census curve 21.b. ",

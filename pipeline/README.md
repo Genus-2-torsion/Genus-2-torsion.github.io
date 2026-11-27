@@ -122,6 +122,12 @@ certificate and the validation scripts under `data/knowledge/sources/qsimple_96_
 conditions for a genus-2 Jacobian split over ℚ with that torsion, citing `QSplitConditions`
 (`proofs/qsplit-necessary-conditions.html`, with PDF/LaTeX and the Magma certificate under
 `data/knowledge/sources/qsplit_*`). They are notes on the open split grade, not exclusions.
+`_SPLIT_OPEN_NOTES["19"]` (27 November 2026) records that the geometrically split side of [19] is finite:
+a genus-2 Jacobian split over ℚ has no rational point of order 19 (`QSplitPrimeObstruction`), and a genus-2
+curve over ℚ whose Jacobian is geometrically split with a rational point of order 19 is ℚ-isomorphic to
+X₁(13), census curve 19.b (`Geometric19Unique`: `proofs/geometric-19-unique.html`, with PDF/LaTeX and the
+Magma certificate under `data/knowledge/sources/qsimple_19_unique*`). There is no grade for a finite class,
+so the split grade stays open and the note says that the class is one curve.
 
 `QSPLIT_ORDER256_EXCLUSIONS` records six exact groups excluded only in `qsplit`, even though
 they have no census entries: [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16].

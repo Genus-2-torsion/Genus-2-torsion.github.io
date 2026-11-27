@@ -195,7 +195,7 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(len(t2), 77)
         self.assertTrue(set(knowledge._SPLIT_FAMILY) <= set(t2))
         self.assertEqual(len(knowledge._SPLIT_FAMILY) + len([k for k in knowledge._SPLIT_OPEN_NOTES
-                                                             if k != "11" and k not in knowledge.QSPLIT_CONDITION_KEYS]), 20)   # HLP Table 1
+                                                             if k not in ("11", "19") and k not in knowledge.QSPLIT_CONDITION_KEYS]), 20)   # HLP Table 1
         # split [11] (2026-10-20): open, with a remark on why the construction of 11.b gives no family
         rec = knowledge.infinite_record("split", "11")
         self.assertEqual((rec["grade"], rec["sources"]), ("open", ["BNSS2026", "ThisSite"]))
@@ -432,6 +432,30 @@ class KnowledgeTests(unittest.TestCase):
             self.assertNotIn(bad, log)
         for suffix in ("tex", "pdf"):
             self.assertTrue((KNOWLEDGE_DIR / "sources" / f"qsplit_necessary_conditions.{suffix}").exists())
+
+    def test_geometric_nineteen_unique(self):
+        """The geometrically split side of [19] is one curve, 19.b = X_1(13) (2026-11-27). The census has no grade
+        for a finite class, so the split grade stays open with a note saying so."""
+        rec = knowledge.infinite_record("split", "19")
+        self.assertEqual(rec["grade"], "open")
+        self.assertEqual(rec["sources"], ["Geometric19Unique", "QSplitPrimeObstruction"])
+        for phrase in ("exactly one curve", "19.b", "X₁(13)", "not infinitely many", "proofs/geometric-19-unique.html",
+                       "proofs/qsplit-prime-obstruction.html"):
+            self.assertIn(phrase, rec["note"])
+        self.assertEqual(knowledge.exclusions_record("19")["qsplit"]["sources"][0], "QSplitPrimeObstruction")
+        self.assertNotIn("gsplit", knowledge.exclusions_record("19"))
+        group = next(g for g in read_json(ROOT / "data" / "groups.json")["groups"] if g["key"] == "19")
+        self.assertEqual(group["infinite"]["split"]["note"], rec["note"])
+        self.assertFalse(group["known"]["qsplit"])
+        self.assertEqual([c["id"] for c in group["classes"]["gsplit"]], ["19.b"])
+        self.assertEqual([c["id"] for c in group["classes"]["undecided"]], [])
+        self.assertTrue((ROOT / knowledge.SOURCES["Geometric19Unique"]["url"]).exists())
+        log = (KNOWLEDGE_DIR / "sources" / "qsimple_19_unique_checks.log").read_text()
+        self.assertTrue(log.rstrip().endswith("ALL_CHECKS_PASSED"))
+        for bad in ("Runtime error", "Assertion failed", "User error", "Internal error", "error"):
+            self.assertNotIn(bad, log)
+        for name in ("qsimple_19_unique.tex", "qsimple_19_unique.pdf", "qsimple_19_unique_checks.m"):
+            self.assertTrue((KNOWLEDGE_DIR / "sources" / name).exists(), name)
 
     def test_qsimple_five_two_rank(self):
         """Rational 5-torsion forces 2-rank at most 2 on Q-simple, geometrically split Jacobians (2026-11-11)."""

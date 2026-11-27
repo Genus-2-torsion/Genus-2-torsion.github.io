@@ -1021,3 +1021,32 @@ SHA-256 of the publication artifacts:
 | `data/knowledge/sources/family_2_18_simple_certificate.log` | `069450afc469754009a3dae993a84c2880563044a84268c8760aa61dc140c0ee` |
 | `data/knowledge/sources/family_2_18_independent_check.py` | `fdb3e343b0e69a782c240c210daad0e02dd987b9b9124598b8cab55314de6dbf` |
 | `data/knowledge/sources/family_2_18_independent_check.log` | `f2fd411a1ade363ae727a706719bb70f8ae1353c1ac72f9fac33caa01bece8f0` |
+
+## Geometrically split [19]: uniqueness of X₁(13) (27 November 2026)
+
+[`geometric-19-unique.html`](../../../proofs/geometric-19-unique.html), with [PDF](qsimple_19_unique.pdf) and
+[LaTeX](qsimple_19_unique.tex), proves that a geometrically split abelian surface over ℚ with a rational point
+of order 19 is ℚ-isogenous to J₁(13), and that a genus-2 curve over ℚ whose Jacobian is such a surface is
+ℚ-isomorphic to X₁(13), census curve 19.b. With the split-over-ℚ exclusion (Mazur's theorem), the
+geometrically split side of [19] consists of exactly one curve. The census has no grade for a finite class,
+so the split grade of [19] stays `open`; `_SPLIT_OPEN_NOTES["19"]` states the finiteness, with the source key
+`Geometric19Unique`. No exclusion, curve or grade changes.
+
+CM squares are excluded by point counts at 2 and 3 after good reduction over a totally ramified extension.
+For non-CM squares the endomorphism field is cyclic of degree 6 and totally real, and the proof produces a
+real quadratic point of X₀(57) whose Galois conjugate is its image under w₃. The only enumeration of quadratic points on a
+modular curve used in the proof is Box's published determination for X₀(57) (Math. Comp. 90 (2021);
+Theorem 1.1 and §4.4 in the numbering of arXiv:1906.05206v3).
+
+The certificate [`qsimple_19_unique_checks.m`](qsimple_19_unique_checks.m) and its
+[log](qsimple_19_unique_checks.log) (Magma V2.30-1, 27 November 2026, about 12 seconds) consist of
+assertions and end with `ALL_CHECKS_PASSED`.
+
+SHA-256 of the publication artifacts:
+
+| File | SHA-256 |
+|---|---|
+| `qsimple_19_unique.tex` | `b26ad969346de18d60ec6223a70b1b462833a0a1ca1c68656c738757cee96e62` |
+| `qsimple_19_unique.pdf` | `159e4127e5ce550068d7bad61b9fc1f3742b15e1d072ed5b33036b22eaa715e1` |
+| `qsimple_19_unique_checks.m` | `9b16c357686abb82c6c2b89051bc34230d73d0a9151dfbd1c077dd232bbe3e83` |
+| `qsimple_19_unique_checks.log` | `37f4dc70731e11a16686e8ab7588f9f4cb7d873af2ad23a1e5085c356778215b` |

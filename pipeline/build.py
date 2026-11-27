@@ -121,6 +121,13 @@ def build():
         if "qsplit" in exclusions and "gsplit" in exclusions:
             if any(c["class"] == "split_undecided_over_Q" for c in classes["undecided"]):
                 raise ValueError(f"{key}: a geometrically split example contradicts its impossibility proof")
+        infinite = {"simple": knowledge.infinite_record("simple", key), "split": knowledge.infinite_record("split", key)}
+        on_side = {"simple": [s["id"] for s in classes["simple"]],
+                   "split": [s["id"] for cls in ("qsplit", "gsplit") for s in classes[cls]]
+                            + [s["id"] for s in classes["undecided"] if s["class"] == "split_undecided_over_Q"]}
+        for side in infinite:
+            if infinite[side]["grade"] == "finite" and sorted(on_side[side]) != sorted(infinite[side]["curves"]):
+                raise ValueError(f"{key}: the {side} curves {sorted(on_side[side])} contradict the complete list {sorted(infinite[side]['curves'])} of its finiteness proof")
         rec = {
             "key": key, "group": inv, "bracket": group_bracket(inv), "label": group_label(inv),
             "order": group_order(inv), "rank": len(inv),
@@ -130,7 +137,7 @@ def build():
             "known": {cls: bool(classes[cls]) for cls in classes},
             "exclusions": exclusions,
             "n_curves": len(mine),
-            "infinite": {"simple": knowledge.infinite_record("simple", key), "split": knowledge.infinite_record("split", key)},
+            "infinite": infinite,
         }
         groups.append(rec)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")

@@ -8,11 +8,13 @@
   const pageName = document.body.dataset.page || "";
   const CLASSES = [["simple", "geometrically simple"], ["qsplit", "split over ℚ"], ["gsplit", "geometrically split, simple over ℚ"]];
   const CLASS_TEXT = Object.fromEntries(CLASSES);
-  const GRADE = { exact: "∞", family: "∞ ⊇", open: "?", impossible: "∅" };
+  const GRADE = { exact: "∞", family: "∞ ⊇", open: "?", finite: "= n", impossible: "∅" };
+  const GRADE_ORDER = { exact: 0, family: 1, open: 2, finite: 3, impossible: 4 };
   const GRADE_TEXT = {
     exact: "infinitely many, with this exact torsion group (certified)",
     family: "a positive-dimensional family with torsion containing the group is proven; exactness for infinitely many members is open",
     open: "no positive-dimensional family is recorded",
+    finite: "proved finite: every curve in this class with the torsion group is in the census",
     impossible: "proved impossible: no Jacobian in this class has the torsion group",
   };
 
@@ -68,7 +70,7 @@
     return el("span", { class: "chip " + (status === "verified" ? "undecided" : status) }, text);
   };
   const infBadge = (rec) => el(rec.proof_url ? "a" : "span", { href: rec.proof_url, class: "inf-badge " + rec.grade + (rec.inherited_from ? " inherited" : ""),
-    title: GRADE_TEXT[rec.grade] + (rec.note ? " — " + rec.note : "") }, GRADE[rec.grade]);
+    title: GRADE_TEXT[rec.grade] + (rec.note ? " — " + rec.note : "") }, rec.grade === "finite" ? "= " + rec.count : GRADE[rec.grade]);
   const discovery = (by, year) => (by ? by + (year ? " (" + year + ")" : "") : (year ? String(year) : "—"));
   const srcYear = (src) => (src.short.includes(String(src.year)) ? "" : " (" + src.year + ")");
 
@@ -228,7 +230,7 @@
         sup.append(el("th", { class: "side-split", colspan: n }, "geometrically split"));
         if (shown.includes("qsplit")) cols.append(el("th", { class: "side-start", title: "smallest-conductor known curve whose Jacobian is isogenous over ℚ to a product of elliptic curves" }, "split over ℚ"));
         if (shown.includes("gsplit")) cols.append(el("th", { class: shown.includes("qsplit") ? "" : "side-start", title: "smallest-conductor known curve whose Jacobian is simple over ℚ but splits over ℚ̄" }, "simple over ℚ, split over ℚ̄"));
-        if (showInf.checked) cols.append(el("th", { class: "sortable", title: "infinitely many geometrically split Jacobians with this torsion? ∞ certified exact · ∞ ⊇ family with containment · ? open · ∅ proved impossible" }, "∞?"));
+        if (showInf.checked) cols.append(el("th", { class: "sortable", title: "infinitely many geometrically split Jacobians with this torsion? ∞ certified exact · ∞ ⊇ family with containment · ? open · = n proved finite, all n curves in the census · ∅ proved impossible" }, "∞?"));
       }
       thead.append(sup, cols);
       tbody.innerHTML = "";
@@ -246,12 +248,12 @@
           el("td", { class: "num" }, g.order));
         if (showSimple) {
           tr.append(exampleCell(g.classes.simple, sources, g, "simple", mode));
-          if (showInf.checked) tr.append(el("td", { class: "inf", "data-sort": { exact: 0, family: 1, open: 2, impossible: 3 }[g.infinite.simple.grade] }, infBadge(g.infinite.simple)));
+          if (showInf.checked) tr.append(el("td", { class: "inf", "data-sort": GRADE_ORDER[g.infinite.simple.grade] }, infBadge(g.infinite.simple)));
         }
         if (showSplit) {
           if (shown.includes("qsplit")) tr.append(exampleCell(g.classes.qsplit, sources, g, "qsplit", mode));
           if (shown.includes("gsplit")) tr.append(exampleCell(g.classes.gsplit, sources, g, "gsplit", mode));
-          if (showInf.checked) tr.append(el("td", { class: "inf", "data-sort": { exact: 0, family: 1, open: 2, impossible: 3 }[g.infinite.split.grade] }, infBadge(g.infinite.split)));
+          if (showInf.checked) tr.append(el("td", { class: "inf", "data-sort": GRADE_ORDER[g.infinite.split.grade] }, infBadge(g.infinite.split)));
         }
         tbody.append(tr);
       }
@@ -317,7 +319,7 @@
       el("div", { class: "count" }, inf.grade === "impossible" ? "impossible" : known),
       inf.grade === "impossible"
         ? el("p", null, inf.note, " ", el("a", { href: inf.proof_url }, "Read the proof."))
-        : el("p", null, "infinitely many? ", infBadge(inf), " ", el("span", null, GRADE_TEXT[inf.grade]),
+        : el("p", null, "infinitely many? ", infBadge(inf), " ", el("span", null, (inf.grade === "finite" ? "no; " : "") + GRADE_TEXT[inf.grade]),
         inf.note ? ". " + inf.note : null,
         inf.sources && inf.sources.length ? [" (", sourceLinks(sources, inf.sources), ")"] : null),
       extra || null);

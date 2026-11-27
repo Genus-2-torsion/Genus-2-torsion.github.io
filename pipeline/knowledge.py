@@ -20,6 +20,9 @@ Grades of the "infinitely many?" answer:
              the class, for infinitely many members is not certified.  A group inherits this grade
              from any recorded group containing it (is_subgroup).
   open    -- no positive-dimensional construction is recorded.
+  finite  -- proved: only finitely many curves, up to Q-isomorphism, on this side of the census have the
+             group, and every one of them is in the census.  The record lists them ("curves", "count");
+             the label shows their number.  The build refuses any other curve with the group on that side.
   impossible -- no Jacobian in this side of the census can have the group, by a cited proof.
 """
 
@@ -868,10 +871,26 @@ _SPLIT_OPEN_NOTES = {
     "2.28": "necessary condition, not an exclusion: if a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,28], its complementary elliptic curves have torsion ℤ/7 and ℤ/2×ℤ/4 and are glued in degree prime to 14. Both have split multiplicative reduction at 3 and 5, so 225 divides the conductor of J. This uses that J is a Jacobian (gluing degree at least 2): the product 26b1 × 15a1 with the product polarization has torsion [2,28] but conductor 390, and 26b1 has good reduction at 3 and 5",
     "2.2.20": "no example or exclusion is known. If a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,2,20], its complementary elliptic curves have torsion ℤ/10 and ℤ/2×ℤ/4 and are glued in odd degree prime to 5 (hence at least 3). No further restriction is proved",
     "2.2.2.12": "necessary condition, not an exclusion: if a genus-2 Jacobian J/ℚ split over ℚ has torsion [2,2,2,12], its complementary elliptic curves have torsion ℤ/2×ℤ/6 and ℤ/2×ℤ/4 and are glued in degree prime to 6. Both have multiplicative reduction at 2, 3, 5, 7, 11 and 13, so 30030² = 901800900 divides the conductor of J. For a product with the product polarization this fails: 30a2 × 15a1 has torsion [2,2,2,12] and conductor 450",
-    # geometrically split [19] (2026-11-27, proofs/geometric-19-unique.html): a finite class, so not infinitely many
-    "19": "settled, not open: the geometrically split side of [19] consists of exactly one curve up to ℚ-isomorphism, census curve 19.b, the modular curve X₁(13). So there are not infinitely many. A genus-2 Jacobian split over ℚ has no rational point of order 19, by Mazur's theorem applied to an elliptic subvariety and its elliptic quotient (proofs/qsplit-prime-obstruction.html). A genus-2 curve over ℚ whose Jacobian is geometrically split and has a rational point of order 19 is ℚ-isomorphic to X₁(13) (proofs/geometric-19-unique.html). The census has no grade for a finite class, so the label stays ?",
     "7.7": "HLP 2000, Table 1: a single curve (parameter space ℙ⁰)",
     "63": "HLP 2000, Table 1: a single curve (parameter space ℙ⁰)",
+}
+
+# Finite classes (grade 'finite'): key -> (census ids of all curves of the class with this group, note, sources, proof URL).
+# The list is complete by the cited proof; build.py refuses to build if the census has another curve with the
+# group on that side.
+_SIMPLE_FINITE = {}
+_SPLIT_FINITE = {
+    # geometrically split [19] (2026-11-27, proofs/geometric-19-unique.html)
+    "19": (
+        ["19.b"],
+        "exactly one curve up to ℚ-isomorphism: census curve 19.b, the modular curve X₁(13). "
+        "A genus-2 Jacobian split over ℚ has no rational point of order 19, by Mazur's theorem applied to an elliptic "
+        "subvariety and its elliptic quotient (proofs/qsplit-prime-obstruction.html). A genus-2 curve over ℚ whose "
+        "Jacobian is geometrically split and has a rational point of order 19 is ℚ-isomorphic to X₁(13) "
+        "(proofs/geometric-19-unique.html)",
+        ["Geometric19Unique", "QSplitPrimeObstruction"],
+        "proofs/geometric-19-unique.html",
+    ),
 }
 
 
@@ -954,11 +973,18 @@ def infinite_record(side: str, key: str) -> dict:
                 "note": note, "proof_url": exclusion["proof_url"],
                 "inherited_from": None}
     rec = _direct_record(side, key)
+    g = key_to_group(key)
+    parents = [k for k in _recorded_keys(side) if k != key and is_subgroup(g, key_to_group(k))]
+    finite = (_SIMPLE_FINITE if side == "simple" else _SPLIT_FINITE).get(key)
+    if finite:
+        if rec or parents:
+            raise ValueError(f"{side} {key}: a finite class cannot have a recorded family")
+        ids, note, sources, proof_url = finite
+        return {"grade": "finite", "count": len(ids), "curves": list(ids), "sources": sources,
+                "note": note, "proof_url": proof_url, "inherited_from": None}
     if rec:
         rec["inherited_from"] = None
         return rec
-    g = key_to_group(key)
-    parents = [k for k in _recorded_keys(side) if k != key and is_subgroup(g, key_to_group(k))]
     if parents:
         # prefer an exact parent, then the smallest one
         parents.sort(key=lambda k: (0 if _direct_record(side, k)["grade"] == "exact" else 1, len(key_to_group(k)), key_to_group(k)))
@@ -972,8 +998,6 @@ def infinite_record(side: str, key: str) -> dict:
     if key in notes:
         if side == "split" and key == "11":
             src = ["BNSS2026", "ThisSite"]
-        elif side == "split" and key == "19":
-            src = ["Geometric19Unique", "QSplitPrimeObstruction"]
         elif side == "split" and key in QSPLIT_CONDITION_KEYS:
             src = ["QSplitConditions"]
         elif side == "simple" and key == "2.22":
@@ -984,10 +1008,11 @@ def infinite_record(side: str, key: str) -> dict:
     return {"grade": "open", "sources": [], "note": "", "inherited_from": None}
 
 
-GRADE_LABEL = {"exact": "∞", "family": "∞ ⊇", "open": "?", "impossible": "∅"}
+GRADE_LABEL = {"exact": "∞", "family": "∞ ⊇", "open": "?", "finite": "= n", "impossible": "∅"}
 GRADE_TEXT = {
     "exact": "infinitely many, with this exact torsion group (certified)",
     "family": "a positive-dimensional family with torsion containing the group is proven; exactness for infinitely many members is open",
     "open": "no positive-dimensional family is recorded (this is not a claim that none exists)",
+    "finite": "proved finite: every curve in this class with the torsion group is in the census; the label is their number",
     "impossible": "proved impossible: no Jacobian in this class has the torsion group",
 }

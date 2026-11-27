@@ -148,7 +148,7 @@ class KnowledgeTests(unittest.TestCase):
         for side in ("simple", "split"):
             for key in list(knowledge._SIMPLE_EXACT) + list(knowledge._SIMPLE_FAMILY) + list(knowledge._SPLIT_FAMILY) + list(knowledge._SPLIT_EXACT):
                 rec = knowledge.infinite_record(side, key)
-                self.assertIn(rec["grade"], ("exact", "family", "open", "impossible"))
+                self.assertIn(rec["grade"], ("exact", "family", "open", "finite", "impossible"))
                 for s in rec["sources"]:
                     self.assertIn(s, knowledge.SOURCES, f"{side} {key}: unknown source {s}")
 
@@ -195,7 +195,7 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(len(t2), 77)
         self.assertTrue(set(knowledge._SPLIT_FAMILY) <= set(t2))
         self.assertEqual(len(knowledge._SPLIT_FAMILY) + len([k for k in knowledge._SPLIT_OPEN_NOTES
-                                                             if k not in ("11", "19") and k not in knowledge.QSPLIT_CONDITION_KEYS]), 20)   # HLP Table 1
+                                                             if k != "11" and k not in knowledge.QSPLIT_CONDITION_KEYS]), 20)   # HLP Table 1
         # split [11] (2026-10-20): open, with a remark on why the construction of 11.b gives no family
         rec = knowledge.infinite_record("split", "11")
         self.assertEqual((rec["grade"], rec["sources"]), ("open", ["BNSS2026", "ThisSite"]))
@@ -434,18 +434,22 @@ class KnowledgeTests(unittest.TestCase):
             self.assertTrue((KNOWLEDGE_DIR / "sources" / f"qsplit_necessary_conditions.{suffix}").exists())
 
     def test_geometric_nineteen_unique(self):
-        """The geometrically split side of [19] is one curve, 19.b = X_1(13) (2026-11-27). The census has no grade
-        for a finite class, so the split grade stays open with a note saying so."""
+        """The geometrically split side of [19] is one curve, 19.b = X_1(13) (2026-11-27): grade finite."""
         rec = knowledge.infinite_record("split", "19")
-        self.assertEqual(rec["grade"], "open")
+        self.assertEqual(rec["grade"], "finite")
+        self.assertEqual((rec["count"], rec["curves"]), (1, ["19.b"]))
+        self.assertEqual(rec["proof_url"], "proofs/geometric-19-unique.html")
+        self.assertTrue((ROOT / rec["proof_url"]).exists())
         self.assertEqual(rec["sources"], ["Geometric19Unique", "QSplitPrimeObstruction"])
-        for phrase in ("exactly one curve", "19.b", "X₁(13)", "not infinitely many", "proofs/geometric-19-unique.html",
+        for phrase in ("exactly one curve", "19.b", "X₁(13)", "proofs/geometric-19-unique.html",
                        "proofs/qsplit-prime-obstruction.html"):
             self.assertIn(phrase, rec["note"])
+        self.assertNotIn("19", knowledge._SPLIT_OPEN_NOTES)
+        self.assertEqual(knowledge.infinite_record("simple", "19")["grade"], "exact")
         self.assertEqual(knowledge.exclusions_record("19")["qsplit"]["sources"][0], "QSplitPrimeObstruction")
         self.assertNotIn("gsplit", knowledge.exclusions_record("19"))
         group = next(g for g in read_json(ROOT / "data" / "groups.json")["groups"] if g["key"] == "19")
-        self.assertEqual(group["infinite"]["split"]["note"], rec["note"])
+        self.assertEqual(group["infinite"]["split"], rec)
         self.assertFalse(group["known"]["qsplit"])
         self.assertEqual([c["id"] for c in group["classes"]["gsplit"]], ["19.b"])
         self.assertEqual([c["id"] for c in group["classes"]["undecided"]], [])
@@ -456,6 +460,48 @@ class KnowledgeTests(unittest.TestCase):
             self.assertNotIn(bad, log)
         for name in ("qsimple_19_unique.tex", "qsimple_19_unique.pdf", "qsimple_19_unique_checks.m"):
             self.assertTrue((KNOWLEDGE_DIR / "sources" / name).exists(), name)
+
+    def test_finite_grade(self):
+        """A finite class lists all its curves: they are exactly the census curves with the group on that side,
+        the class has no recorded or inherited family, and no impossibility proof; the labels know the grade."""
+        data = read_json(ROOT / "data" / "groups.json")
+        self.assertEqual(data["conventions"]["infinite"]["labels"]["finite"], "= n")
+        self.assertIn("finite", data["conventions"]["infinite"]["grades"])
+        seen = []
+        for group in data["groups"]:
+            for side in ("simple", "split"):
+                rec = group["infinite"][side]
+                table = knowledge._SIMPLE_FINITE if side == "simple" else knowledge._SPLIT_FINITE
+                self.assertEqual(rec["grade"] == "finite", group["key"] in table, (side, group["key"]))
+                if rec["grade"] != "finite":
+                    self.assertNotIn("count", rec)
+                    continue
+                seen.append((side, group["key"]))
+                self.assertEqual(rec, knowledge.infinite_record(side, group["key"]))
+                self.assertEqual(rec["count"], len(rec["curves"]))
+                self.assertGreater(rec["count"], 0)
+                self.assertIsNone(rec["inherited_from"])
+                self.assertTrue((ROOT / rec["proof_url"]).exists())
+                for s in rec["sources"]:
+                    self.assertIn(s, knowledge.SOURCES)
+                classes = group["classes"]
+                if side == "simple":
+                    ids = [c["id"] for c in classes["simple"]]
+                else:
+                    ids = [c["id"] for cls in ("qsplit", "gsplit") for c in classes[cls]]
+                    ids += [c["id"] for c in classes["undecided"] if c["class"] == "split_undecided_over_Q"]
+                self.assertEqual(sorted(ids), sorted(rec["curves"]))
+                self.assertIsNone(knowledge._direct_record(side, group["key"]))
+        self.assertEqual(seen, [("split", "19")])
+        self.assertEqual(data["n_infinite"]["split"]["finite"], 1)
+        self.assertEqual(data["n_infinite"]["simple"]["finite"], 0)
+        # a finite key with a recorded family must be refused
+        knowledge._SPLIT_FINITE["2.2"] = (["x"], "", [], "proofs/geometric-19-unique.html")
+        try:
+            with self.assertRaises(ValueError):
+                knowledge.infinite_record("split", "2.2")
+        finally:
+            del knowledge._SPLIT_FINITE["2.2"]
 
     def test_qsimple_five_two_rank(self):
         """Rational 5-torsion forces 2-rank at most 2 on Q-simple, geometrically split Jacobians (2026-11-11)."""
@@ -568,6 +614,24 @@ class KnowledgeTests(unittest.TestCase):
                 with self.subTest(key=key), patch.object(build, "CURVES_DIR", Path(d)):
                     with self.assertRaisesRegex(ValueError, "recorded gsplit example contradicts"):
                         build.build()
+
+    def test_finite_class_future_entry_rejected(self):
+        """The build rejects a geometrically split curve with torsion [19] other than the listed one."""
+        import build
+        import copy
+        import json
+        import tempfile
+        from unittest.mock import patch
+        template = next(read_json(p) for p in sorted(CURVES_DIR.glob("*.json"))
+                        if read_json(p)["class"] == "gsplit")
+        with tempfile.TemporaryDirectory() as d:
+            c = copy.deepcopy(template)
+            c.update(id="19.future", group_key="19", group=[19])
+            c["torsion"]["invariants"] = c["group"]
+            (Path(d) / "future.json").write_text(json.dumps(c))
+            with patch.object(build, "CURVES_DIR", Path(d)):
+                with self.assertRaisesRegex(ValueError, "contradict the complete list .* of its finiteness proof"):
+                    build.build()
 
     def test_qsimple_seven_two_primary_future_entries_rejected(self):
         """The build rejects future contradictory Q-simple split examples."""

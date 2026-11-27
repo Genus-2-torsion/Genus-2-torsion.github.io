@@ -6,7 +6,7 @@
   <title>About — Torsion of genus 2 Jacobians over ℚ</title>
   <meta name="description" content="Conventions, certificates and sources of the census of rational torsion subgroups of genus 2 Jacobians over Q.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body data-page="about">
 <main>
@@ -239,14 +239,15 @@
     <a href="curve.html?id=19.b">19.b</a>, the modular curve <span class="m">X₁(13)</span>. A genus-2 Jacobian split over
     <span class="m">ℚ</span> has no rational point of order 19, and a <a href="proofs/geometric-19-unique.html">uniqueness
     theorem</a> shows that every genus-2 curve over <span class="m">ℚ</span> whose Jacobian is geometrically split with a
-    rational point of order 19 is <span class="m">ℚ</span>-isomorphic to <span class="m">X₁(13)</span>. The four labels of the
-    <b>∞?</b> column include none for a finite class, so this cell keeps the label <span class="inf-badge open">?</span>,
-    with a note saying that the class is a single curve.</p>
+    rational point of order 19 is <span class="m">ℚ</span>-isomorphic to <span class="m">X₁(13)</span>. The
+    <b>∞?</b> cell of this side therefore shows <a class="inf-badge finite" href="proofs/geometric-19-unique.html">= 1</a>,
+    linked to the proof.</p>
 
   <h3>Infinitely many?</h3>
   <p>For each group and each side of the census (geometrically simple; geometrically split) the census answers "are infinitely many such Jacobians known?"
-    with one of the following four labels. The label <span class="inf-badge impossible">∅</span> excludes the group
-    on the indicated side of the census.</p>
+    with one of the following five labels. The label <span class="inf-badge impossible">∅</span> excludes the group
+    on the indicated side of the census, and the label <span class="inf-badge finite">= n</span> says that the
+    answer is no: exactly <span class="m">n</span> curves have the group on that side.</p>
   <dl class="facts">
     <dt><span class="inf-badge exact">∞</span></dt>
     <dd><b>Certified, exact.</b> Infinitely many pairwise non-isomorphic curves in the class whose Jacobian has torsion subgroup <em>exactly</em> the group.
@@ -362,8 +363,14 @@
       geometrically simple) is open.</dd>
     <dt><span class="inf-badge open">?</span></dt>
     <dd><b>Open.</b> No positive-dimensional construction is recorded — this is not a claim that none exists; the group page gives the reason when the record
-      has one (e.g. only isolated examples, or every known example has real multiplication). For <a href="group.html?g=19">[19]</a>
-      on the geometrically split side the question is settled: the class is known to consist of exactly one curve.</dd>
+      has one (e.g. only isolated examples, or every known example has real multiplication).</dd>
+    <dt><span class="inf-badge finite">= n</span></dt>
+    <dd><b>Finite.</b> A proof shows that exactly <span class="m">n</span> curves, up to isomorphism over
+      <span class="m">ℚ</span>, have the group on this side, and all of them are in the census. The badge shows the
+      number and links to the proof. The census refuses to build if another curve with the group is added on that side.
+      This currently applies to <a href="group.html?g=19">[19]</a> on the geometrically split side
+      (<span class="inf-badge finite">= 1</span>: the curve <a href="curve.html?id=19.b">19.b</a>, the modular curve
+      <span class="m">X₁(13)</span>).</dd>
     <dt><span class="inf-badge impossible">∅</span></dt>
     <dd><b>Impossible.</b> A proof excludes every Jacobian on this side with the given torsion group.
       The badge links to that proof. This currently applies to <a href="group.html?g=13">[13]</a>,

@@ -1028,9 +1028,10 @@ SHA-256 of the publication artifacts:
 [LaTeX](qsimple_19_unique.tex), proves that a geometrically split abelian surface over ℚ with a rational point
 of order 19 is ℚ-isogenous to J₁(13), and that a genus-2 curve over ℚ whose Jacobian is such a surface is
 ℚ-isomorphic to X₁(13), census curve 19.b. With the split-over-ℚ exclusion (Mazur's theorem), the
-geometrically split side of [19] consists of exactly one curve. The census has no grade for a finite class,
-so the split grade of [19] stays `open`; `_SPLIT_OPEN_NOTES["19"]` states the finiteness, with the source key
-`Geometric19Unique`. No exclusion, curve or grade changes.
+geometrically split side of [19] consists of exactly one curve. The split grade of [19] is `finite`
+(`_SPLIT_FINITE["19"]`, label `= 1`, source key `Geometric19Unique`); the grade was added to the census later
+on the same day, and until then the cell kept the grade `open` with a note stating the finiteness. No exclusion
+or curve changes.
 
 CM squares are excluded by point counts at 2 and 3 after good reduction over a totally ramified extension.
 For non-CM squares the endomorphism field is cyclic of degree 6 and totally real, and the proof produces a

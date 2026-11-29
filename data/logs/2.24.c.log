@@ -1,0 +1,8 @@
+[0.000000 s] start
+[0.000000 s] curve: y^2 + (x^2 + x) y = 9*x^6 - 3*x^5 + 33*x^4 - 204*x^3 - 252*x^2 + 372*x + 144; working model y^2 = 36*x^6 - 12*x^5 + 133*x^4 - 814*x^3 - 1007*x^2 + 1488*x + 576
+[0.0500000 s] #J(Q)_tors divides gcd #J(F_p) = 48 (p = [ 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109 ])
+[0.0600000 s] J(Q)_tors = [ 2, 24 ]: the 2 submitted generators are independent torsion points generating a group of order 48 = gcd #J(F_p)
+[0.0600000 s] geometrically simple: strict prime 13, chi = T^4 + 2*T^3 - 6*T^2 + 26*T + 169
+[0.0600000 s] Q-simple: chi irreducible at p = 13
+[0.150000 s] class: simple
+[0.430000 s] VERIFY_DONE

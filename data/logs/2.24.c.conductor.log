@@ -1,0 +1,5 @@
+[0.0200000 s] minimal model y^2 + (x^2 + x) y = 9*x^6 - 3*x^5 + 33*x^4 - 204*x^3 - 252*x^2 + 372*x + 144, discriminant -242120726012583936000000000
+[0.0200000 s] discriminant factored: -1 * 2^22 * 3^13 * 5^9 * 7^5 * 1103
+[0.0200000 s] MINIMAL_MODEL_DONE
+[0.680000 s] conductor 48642300 = 2^2 * 3^2 * 5^2 * 7^2 * 1103
+[0.680000 s] CONDUCTOR_DONE

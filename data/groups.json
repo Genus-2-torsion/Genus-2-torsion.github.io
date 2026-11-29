@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27 22:12 UTC",
+  "generated": "2026-11-29 09:24 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -31,8 +31,8 @@
     "order": "groups are listed as in the paper's tables: by number of invariant factors, then lexicographically"
   },
   "n_groups": 98,
-  "n_curves": 199,
-  "n_certified": 199,
+  "n_curves": 200,
+  "n_certified": 200,
   "n_verified": 0,
   "n_groups_by_class": {
     "simple": 81,
@@ -9720,6 +9720,58 @@
       "classes": {
         "simple": [
           {
+            "id": "2.24.c",
+            "class": "simple",
+            "class_certified": true,
+            "status": "certified",
+            "class_text": "geometrically simple",
+            "f": [
+              "144",
+              "372",
+              "-252",
+              "-204",
+              "33",
+              "-3",
+              "9"
+            ],
+            "h": [
+              "0",
+              "1",
+              "1"
+            ],
+            "equation": {
+              "f": "9*x^6 - 3*x^5 + 33*x^4 - 204*x^3 - 252*x^2 + 372*x + 144",
+              "h": "x^2 + x",
+              "text": "y^2 + (x^2 + x)*y = 9*x^6 - 3*x^5 + 33*x^4 - 204*x^3 - 252*x^2 + 372*x + 144"
+            },
+            "conductor": "48642300",
+            "conductor_sort": 48642300,
+            "conductor_note": "the exponent of 2 in the conductor was computed with Ogg's formula, for which Magma gives no correctness guarantee when v_2(disc) >= 12; odd exponents are rigorous",
+            "discriminant_digits": 30,
+            "lmfdb": {
+              "label": "",
+              "kind": "jump",
+              "url": "https://www.lmfdb.org/Genus2Curve/Q/?jump=%5B%5B144%2C372%2C-252%2C-204%2C33%2C-3%2C9%5D%2C%5B0%2C1%2C1%5D%5D",
+              "snapshot_label": ""
+            },
+            "sources": [],
+            "rm": false,
+            "discovered_by": "F. Najman",
+            "credit_differs": false,
+            "year": 2026,
+            "historical": false,
+            "first_source": null,
+            "first_source_year": null,
+            "torsion_method": "generators",
+            "reference": "new",
+            "new_group": false,
+            "new_for_class": false,
+            "certificate": "geometrically simple: Frobenius at p = 13 is strict (χ = T^4 + 2*T^3 - 6*T^2 + 26*T + 169)",
+            "verified": "2026-11-29 09:24:19 UTC",
+            "submitted": "2026-11-29",
+            "source_kind": "issue"
+          },
+          {
             "id": "2.24.b",
             "class": "simple",
             "class_certified": true,
@@ -9849,7 +9901,7 @@
         "undecided": false
       },
       "exclusions": {},
-      "n_curves": 2,
+      "n_curves": 3,
       "infinite": {
         "simple": {
           "grade": "open",

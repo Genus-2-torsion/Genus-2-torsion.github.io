@@ -1051,3 +1051,17 @@ SHA-256 of the publication artifacts:
 | `qsimple_19_unique.pdf` | `159e4127e5ce550068d7bad61b9fc1f3742b15e1d072ed5b33036b22eaa715e1` |
 | `qsimple_19_unique_checks.m` | `9b16c357686abb82c6c2b89051bc34230d73d0a9151dfbd1c077dd232bbe3e83` |
 | `qsimple_19_unique_checks.log` | `37f4dc70731e11a16686e8ab7588f9f4cb7d873af2ad23a1e5085c356778215b` |
+
+## Genus-2 quotients of X₁(N) through level 200 (4 December 2026)
+
+The [proof](../../../proofs/modular-quotients-200.html) compares the full rational torsion
+of these quotient Jacobians with the 98 groups in the [dated census revision](https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/5dc9cea030adc743b5f0e0ff9893d9f49709c2f9/data/groups.json).
+Its [verification archive](modular_quotients_200_checks.zip) includes the comparison snapshot,
+the published modular curve equations, LMFDB Hecke traces, the SageMath and Magma scripts
+and their expected outputs. Run `sh verify.sh` after extraction.
+
+| File | SHA-256 |
+|---|---|
+| [modular_quotients_200.tex](modular_quotients_200.tex) | `2c43fb7a5f5b459d62e1b00c97d4001cbcbcea5a51598c7933683bc8885bd556` |
+| [modular_quotients_200.pdf](modular_quotients_200.pdf) | `6247510435500487d64db1c2dfd4c85e03aea4a4309019ac9ad99ccb4c2bbe7e` |
+| [modular_quotients_200_checks.zip](modular_quotients_200_checks.zip) | `ff9244b5c193b0239998be09f5c2c72d42e50dae4121b4b1baef1cb2a9d8b7b8` |

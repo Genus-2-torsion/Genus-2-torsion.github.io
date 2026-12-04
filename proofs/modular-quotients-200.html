@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genus-2 quotients of X₁(N) for N ≤ 200 — Genus-2 torsion census</title>
+  <meta name="description" content="Rational torsion on genus-2 quotients of X₁(N) through level 200, with the proof and reproducible calculations.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    main.proof { max-width: 1000px; }
+    .proof p { max-width: none; }
+    .proof .equation { overflow-x: auto; padding: 0.25rem 0; }
+    .proof .theorem { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .proof .theorem p { color: var(--fg); }
+    .proof .theorem p:first-child { margin-top: 0; }
+    .proof .theorem p:last-child { margin-bottom: 0; }
+    .proof .downloads, .proof .contents { padding-left: 1.4rem; }
+    .proof .downloads li, .proof .contents li { margin: 0.25rem 0; }
+    .proof section { scroll-margin-top: 1rem; }
+    .proof h4 { scroll-margin-top: 1rem; }
+    .proof mjx-container { color: var(--fg); }
+    .proof mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    @media print {
+      header.site, footer.site, .page-nav, .contents { display: none; }
+      main.proof { max-width: none; padding: 0; }
+      .proof .equation { overflow: visible; }
+      .proof a { color: inherit; }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          Q: '\\mathbb{Q}', Z: '\\mathbb{Z}', F: '\\mathbb{F}', sd: '\\mathbin{\\rtimes}',
+          End: '\\operatorname{End}', Gal: '\\operatorname{Gal}',
+          GL: '\\operatorname{GL}', PGL: '\\operatorname{PGL}',
+          Hom: '\\operatorname{Hom}', Res: '\\operatorname{Res}',
+          Norm: '\\operatorname{N}', Ad: '\\operatorname{Ad}',
+          tr: '\\operatorname{tr}', Tr: '\\operatorname{Tr}'
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-page="proof">
+<header class="site">
+  <div class="inner">
+    <h1><a href="../index.html">Torsion of genus 2 Jacobians over ℚ</a></h1>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">groups</a>
+      <a href="../submit.html">submit a curve</a>
+      <a href="../about.html">about &amp; sources</a>
+      <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+<main class="proof">
+  <div class="page-nav"><a href="../index.html">groups</a><span class="sep">›</span><a href="../exclusions.html#modular-quotients-200">exclusions beyond the census</a></div>
+<h2>Genus-2 quotients of <i>X</i>₁(<i>N</i>) for <i>N</i> ≤ 200</h2>
+<p class="src">4 December 2026</p>
+<p><a href="../data/knowledge/sources/modular_quotients_200.pdf">Proof (PDF)</a> · <a href="../data/knowledge/sources/modular_quotients_200.tex">LaTeX source</a> · <a href="../data/knowledge/sources/modular_quotients_200_checks.zip">Verification files (ZIP)</a></p>
+<h3 id="result.">Result.</h3>
+<p>Let <span class="math inline">\(C/\mathbb Q\)</span> be a genus-two curve admitting a nonconstant <span class="math inline">\(\mathbb Q\)</span>-morphism from <span class="math inline">\(X_1(N)\)</span> for some <span class="math inline">\(N\leq 200\)</span>. The exact group <span class="math inline">\(\operatorname{Jac}(C)(\mathbb Q)_{\rm tors}\)</span> is isomorphic to one of the 98 groups in the <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/5dc9cea030adc743b5f0e0ff9893d9f49709c2f9/data/groups.json">census of 4 December 2026</a>. Since <span class="math inline">\(X_1(N)\)</span> maps to <span class="math inline">\(X_H(N)\)</span>, this also covers every intermediate modular curve at these levels. For the following pairs <span class="math inline">\((N,H)\)</span>, the census contains an example of the same torsion group in the same splitting class. <span class="math display">\[\begin{gathered}
+ (80;3,13),\ (85;2),\ (85;3),\ (133;2),\ (133;3),\ (133;4),\ (133;17),\\
+ (160;3,13),\ (160;7,31),\ (170;3),\ (170;43),\ (195;2,7),\ (195;8,14),\\
+ (697;3),\ (949;33),\ (1040;83,187,203),\ (7081;44).
+\end{gathered}\]</span> Here <span class="math inline">\((N;h_1,\ldots,h_r)\)</span> uses <span class="math inline">\(H=\langle-1,h_1,\ldots,h_r\rangle\)</span>. All statements in this note concerning curve quotients require the morphism to be over <span class="math inline">\(\mathbb Q\)</span>.</p>
+<h3 id="direct-examples.">Direct examples.</h3>
+<p>Jeon and Kim’s <a href="https://www.impan.pl/shop/en/publication/transaction/download/product/83266">classification of intermediate hyperelliptic modular curves</a> leaves no strictly intermediate <span class="math inline">\(X_H(N)\)</span> of genus two. The direct endpoints give <span class="math display">\[\begin{array}{c|rrrrrrrr}
+X_0(N)&amp;22&amp;23&amp;26&amp;28&amp;29&amp;31&amp;37&amp;50\\
+\text{torsion}&amp;[5,5]&amp;[11]&amp;[21]&amp;[6,6]&amp;[7]&amp;[5]&amp;[3]&amp;[15]\\
+\hline
+X_1(N)&amp;13&amp;16&amp;18\\
+\text{torsion}&amp;[19]&amp;[2,10]&amp;[21]
+\end{array}\]</span> The curve for <span class="math inline">\((80;3,13)\)</span> has genus 15. The genus-two quotient <span class="math inline">\(X_0(80)/\langle w_{80}\rangle\)</span> has exact torsion <span class="math inline">\([12]\)</span>.</p>
+<h3 id="new-and-old-forms.">New and old forms.</h3>
+<p>The <a href="https://math.mit.edu/~poonen/papers/finiteness.pdf">Baker–González-Jiménez–González–Poonen classification</a> and the <a href="https://arxiv.org/abs/math/0105232">González-Jiménez–González tables</a> give all 213 <em>new modular</em> genus-two curves over <span class="math inline">\(\mathbb Q\)</span>, at all levels. Here new means that the pullback of the holomorphic differentials lies in the new subspace. Magma computed exact rational Jacobian torsion for all 213 equations. The 53 geometrically split, <span class="math inline">\(\mathbb Q\)</span>-simple curves, the 96 geometrically simple curves and the 64 <span class="math inline">\(\mathbb Q\)</span>-split curves give 23 distinct groups in total. Every group occurs in its respective census column.</p>
+<p>For <span class="math inline">\(N\leq 10\)</span> the curve <span class="math inline">\(X_1(N)\)</span> has genus zero. For a quotient curve outside this list, a <span class="math inline">\(\mathbb Q\)</span>-simple Jacobian must come from a two-dimensional newform factor of level <span class="math inline">\(M\)</span> properly dividing <span class="math inline">\(N\)</span>. A <span class="math inline">\(\mathbb Q\)</span>-split Jacobian has two elliptic factors, at least one of level properly dividing <span class="math inline">\(N\)</span>. An elliptic factor of level <span class="math inline">\(M\)</span> has multiplicity <span class="math inline">\(\tau(N/M)\)</span> for its inflated character. For <span class="math inline">\(X_H(N)\)</span> the character must be trivial on <span class="math inline">\(H\)</span>. All the proper levels used for two-dimensional factors are at most 520, and all elliptic levels are at most 7081, within the <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/Completeness">complete ranges of the LMFDB</a>. The public Hecke traces are saved in <code>survey_data.json</code>.</p>
+<h3 id="reduction-bounds.">Reduction bounds.</h3>
+<p>For a good odd prime <span class="math inline">\(p\)</span>, rational torsion injects into the reduced abelian variety over <span class="math inline">\(\mathbb F_p\)</span>. Its order divides <span class="math inline">\(P_p(1)\)</span> and its exponent divides <span class="math inline">\((P_p/\gcd(P_p,P_p&#39;))(1)\)</span>, where <span class="math inline">\(P_p\)</span> is the Frobenius polynomial and the gcd is monic. Indeed Frobenius on an abelian variety over a finite field is semisimple, and acts trivially on its rational points. For a two-dimensional newform <span class="math inline">\(f\)</span> with character <span class="math inline">\(\epsilon\)</span>, put <span class="math inline">\(t_n=\operatorname{Tr}(a_n(f))\)</span>. The middle coefficient of <span class="math inline">\(P_p\)</span> is <span class="math inline">\((t_p^2-t_{p^2}+p\operatorname{Tr}(\epsilon(p)))/2\)</span>. For a pair of elliptic factors use the product of their Frobenius polynomials. We bound orders and exponents at several good primes, enumerate invariant factors, and apply the Weil pairing. Three independent points of equal odd prime order, or three independent points of order four, are impossible.</p>
+<p>For nonisogenous elliptic factors, an indecomposable principal polarization supplies complementary elliptic subvarieties <span class="math inline">\(E,F\)</span> and a gluing <span class="math inline">\(E[n]\simeq F[n]\)</span> with <span class="math inline">\(n\ge2\)</span>. If <span class="math inline">\(\ell^a\mid n\)</span> and <span class="math inline">\(p\ne\ell\)</span> is good, then <span class="math inline">\(a_p(E)\equiv a_p(F)\pmod{\ell^a}\)</span>. At level 1040 the only absent group to pass the order and exponent bounds is cyclic <span class="math inline">\([42]\)</span>, with elliptic conductor pair <span class="math inline">\((20,26)\)</span> or <span class="math inline">\((130,26)\)</span>. The relevant traces differ by <span class="math inline">\(1\)</span> at <span class="math inline">\(p=3\)</span>, so only <span class="math inline">\(\ell=3\)</span> could divide <span class="math inline">\(n\)</span>. At <span class="math inline">\(p=7\)</span> they differ by <span class="math inline">\(1\)</span> and <span class="math inline">\(5\)</span>, respectively, excluding <span class="math inline">\(\ell=3\)</span> as well. After this gluing test, the four larger pairs have no missing group or splitting cell.</p>
+<h3 id="the-thirteen-specified-pairs-at-levels-up-to-200.">The thirteen specified pairs at levels up to 200.</h3>
+<p>An additional Sage modular-symbol computation reconstructs the full genus at every pair from the dimensions and old multiplicities of all newform orbits. For the thirteen <span class="math inline">\(J_H(N)\)</span>, good-prime order bounds on all abelian-surface quotients leave only <span class="math inline">\([2,32]\)</span> and <span class="math inline">\([64]\)</span> as absent abstract groups, both at level 195. The four elliptic products in question are drawn from the one relevant class at each of levels 15, 39 and 195. At <span class="math inline">\(p=17\)</span> all three traces are <span class="math inline">\(2\)</span>. The two elliptic Frobenius polynomials coincide, so <span class="math inline">\(X^2-2X+17\)</span> annihilates Frobenius, and 16 kills the reduced rational points. This rules out order 32 in every member of those isogeny classes and also settles the missing split <span class="math inline">\([32]\)</span> cell here. At level 195 the only simple factor leaving a question for the geometric column is a level-39 surface with order bound 28. Its polynomial at 17 is <span class="math inline">\(X^4-4X^3+6X^2-68X+289\)</span>. It is irreducible and remains of degree four on every power of a root, certifying geometric simplicity. The power test checks orders of roots of unity with Euler function at most 12, since a ratio of distinct roots has at most twelve conjugates. At <span class="math inline">\((170;43)\)</span> the factors leaving a question for <span class="math inline">\([13]\)</span> or <span class="math inline">\([20]\)</span> are new of level 170. A curve realizing either factor as a curve quotient here would itself be new of level 170; there is no such genus-two curve in the classification.</p>
+<h3 id="differential-test-for-the-full-range-through-level-200.">Differential test for the full range through level 200.</h3>
+<p>For a basis of rational pullback differentials <span class="math inline">\(f\,dq/q,g\,dq/q\)</span>, write <span class="math inline">\(D=q\,d/dq\)</span> and <span class="math inline">\(W=fDg-gDf\)</span>. On a genus-two curve the canonical coordinate is <span class="math inline">\(u=g/f\)</span> and <span class="math inline">\(v=du/(f\,dq/q)\)</span> satisfies <span class="math inline">\(v^2=P(u)\)</span> for a polynomial of degree at most six. Consequently <span class="math display">\[W^2\ \in\ \operatorname{span}_{\mathbb Q}\{f^6,f^5g,\dots,g^6\}.\]</span> This gives a rank-at-most-seven condition on eight columns of Fourier coefficients. When the two elliptic factors are distinct, the two rational lines vary independently in the spaces spanned by <span class="math inline">\(f(q^d)\)</span> for <span class="math inline">\(d\mid N/M\)</span>. For an elliptic square one varies a rational two-plane in the oldspace of its newform. The rank condition survives reduction modulo a prime on a primitive projective or Grassmannian coordinate chart. Rank eight to any finite precision disproves a relation. For positive equations we verify the weight-12 identity through the Sturm bound on <span class="math inline">\(\Gamma_0(N)\)</span>.</p>
+<p>After the Frobenius and elliptic-gluing bounds the absent abstract groups fall into the following cases.</p>
+<ul>
+<li><p><span class="math inline">\([3,18]\)</span>, <span class="math inline">\([9,9]\)</span> and <span class="math inline">\([10,10]\)</span>. For <span class="math inline">\([3,18]\)</span> the sole conductor pair is <span class="math inline">\((36,54)\)</span> at level 108. No pair of lines over <span class="math inline">\(\mathbb F_5\)</span> satisfies the differential relation. The conductor-66 square at levels 132 and 198 and the conductor-54 square at level 162 have rank eight. For the conductor-54 square at level 108 the unique plane gives, with <span class="math inline">\(f\)</span> the newform <span class="math inline">\(54.2.a.b\)</span> and <span class="math inline">\(g=f(q^2)\)</span>, <span class="math display">\[v^2=64u^6-96u^5+84u^4-44u^3+21u^2-6u+1.\]</span> Magma computes <span class="math inline">\([3,9]\)</span>.</p></li>
+<li><p><span class="math inline">\([2,40]\)</span>, <span class="math inline">\([4,20]\)</span>, <span class="math inline">\([2,2,30]\)</span> and <span class="math inline">\([2,60]\)</span>. All occur as candidates only at level 150. For the pair <span class="math inline">\((30,150)\)</span> the rank test fails modulo 5. For <span class="math inline">\((15,150)\)</span> the <span class="math inline">\(\mathbb F_7\)</span> test leaves one line in the projective three-space of level-15 degeneracy forms. Its rational lift has coordinates <span class="math inline">\((1,2,-5,-10)\)</span> in the order <span class="math inline">\(d=1,2,5,10\)</span>. The Jacobian of the residual equations has rank three modulo 7 there, proving uniqueness of the lift by the local inverse function theorem. The resulting sextic has exact torsion <span class="math inline">\([4]\)</span>.</p></li>
+<li><p><span class="math inline">\([2,2,6,6]\)</span>, <span class="math inline">\([2,6,12]\)</span> and <span class="math inline">\([12,12]\)</span>. The level-30 square has multiplicity two at 60, 90 and 150, and the level-90 square has multiplicity two at 180. Each unique plane has rank eight. For the level-30 square at 120 and 180 we enumerate all two-planes over <span class="math inline">\(\mathbb F_5\)</span>. For the mixed pair <span class="math inline">\((30,90)\)</span> at 90 and 180 we enumerate both projective spaces of lines over <span class="math inline">\(\mathbb F_5\)</span>. Every plane or pair has rank eight.</p></li>
+<li><p><span class="math inline">\([2,4,12]\)</span> and <span class="math inline">\([4,24]\)</span>. The only elliptic conductor pairs are <span class="math inline">\((120,30)\)</span>, <span class="math inline">\((15,30)\)</span>, <span class="math inline">\((15,36)\)</span>, <span class="math inline">\((15,90)\)</span> and <span class="math inline">\((24,30)\)</span>. The good-prime trace congruences above force <span class="math inline">\(n\mid4\)</span> in all five pairs, so <span class="math inline">\(n\)</span> is even. For either group one elliptic factor, say <span class="math inline">\(E\)</span>, has rational 3-torsion, by the projection with elliptic kernel. For <span class="math inline">\([2,4,12]\)</span>, the equal rational 2-ranks of <span class="math inline">\(E,F\)</span> and the eight rational points killed by 2 force both elliptic 2-torsion subgroups to be rational. Thus <span class="math inline">\(E(\mathbb Q)[4]=E[2]\)</span> by Mazur. Let <span class="math inline">\(\pi_E,\pi_F\)</span> have kernels <span class="math inline">\(F,E\)</span> and restrictions <span class="math inline">\([n]\)</span> to <span class="math inline">\(E,F\)</span>, respectively. If <span class="math inline">\(P\in J(\mathbb Q)[4]\)</span>, then <span class="math inline">\(2P\in F[2]\)</span>, so <span class="math inline">\(\pi_F(2P)=0\)</span>. The kernel on <span class="math inline">\(J(\mathbb Q)[4]\)</span> has size four, giving <span class="math display">\[\#J(\mathbb Q)[4]\leq\#E(\mathbb Q)[4]\cdot\#F[2]\leq16,\]</span> contradicting 32.</p>
+<p>For <span class="math inline">\([4,24]\)</span>, Mazur gives <span class="math inline">\(\#E(\mathbb Q)[8]\leq4\)</span> and <span class="math inline">\(4E(\mathbb Q)[8]=0\)</span>. For <span class="math inline">\(P\in J(\mathbb Q)[8]\)</span>, we have <span class="math inline">\(4P\in F[2]\)</span> and <span class="math inline">\(\pi_F(4P)=0\)</span>. Hence <span class="math inline">\(32\leq\#E(\mathbb Q)[8]\cdot\#F(\mathbb Q)[4]\)</span>, so <span class="math inline">\(\#F(\mathbb Q)[4]\geq8\)</span>. Both have full rational 2-torsion. Degree <span class="math inline">\(n=4\)</span> is impossible since their rational 4-torsion has different sizes. For <span class="math inline">\(n=2\)</span> we run <a href="https://math.mit.edu/~poonen/papers/large.pdf">Howe–Leprévost–Poonen, Proposition 4</a>, on every elliptic curve in Cremona’s tables at these conductor pairs with full 2-torsion and product of rational torsion orders at least 96. This last condition follows by projection. All six identifications are tested for each qualifying pair. The 36 genus-two gluings give no <span class="math inline">\([4,24]\)</span>.</p></li>
+</ul>
+<h3 id="verification-files.">Verification files.</h3>
+<p>The <a href="../data/knowledge/sources/modular_quotients_200_checks.zip">verification archive</a> contains the scripts, the dated census snapshot and the expected logs. Run <code>sh verify.sh</code> in the extracted directory to reproduce the computations. <code>new_modular.m</code> checks the 213 published equations, <code>quotient_sieve.py</code> and <code>residual.py</code> treat the thirteen exceptional pairs, and <code>survey.py</code> checks old factors and elliptic pairs for the full range. The residual tests are in <code>differential_test.py</code>, <code>differential_modp.py</code>, <code>quotient108.py</code>, <code>quotient_models.py</code>, <code>quotient_lifts.py</code>, <code>order144.py</code> and <code>order96.m</code>. <code>finish.py</code> reconciles the surviving list against these cases. Larger levels outside the four named pairs, and examples obtained only as abelian-variety isogeny factors without a morphism of curves, require separate analysis.</p>
+
+</main>
+</body>
+</html>

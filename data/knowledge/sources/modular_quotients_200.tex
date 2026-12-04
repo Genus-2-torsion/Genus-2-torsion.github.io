@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{3em}
+\title{Rational torsion of genus-two quotients of $X_1(N)$ for $N\leq 200$}
+\author{Computational research note}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Result.}
+Let $C/\Q$ be a genus-two curve admitting a nonconstant $\Q$-morphism
+from $X_1(N)$ for some $N\leq 200$. The exact group
+$\operatorname{Jac}(C)(\Q)_{\rm tors}$ is isomorphic to one of the 98 groups in the
+\href{https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/5dc9cea030adc743b5f0e0ff9893d9f49709c2f9/data/groups.json}{census of 4 December 2026}.
+Since $X_1(N)$ maps to $X_H(N)$, this also covers every intermediate modular curve
+at these levels. For the following pairs $(N,H)$, the census contains an example of the same
+torsion group in the same splitting class.
+\[
+\begin{gathered}
+ (80;3,13),\ (85;2),\ (85;3),\ (133;2),\ (133;3),\ (133;4),\ (133;17),\\
+ (160;3,13),\ (160;7,31),\ (170;3),\ (170;43),\ (195;2,7),\ (195;8,14),\\
+ (697;3),\ (949;33),\ (1040;83,187,203),\ (7081;44).
+\end{gathered}
+\]
+Here $(N;h_1,\ldots,h_r)$ uses $H=\langle-1,h_1,\ldots,h_r\rangle$.
+All statements in this note concerning curve quotients require the morphism to be over $\Q$.
+
+\paragraph{Direct examples.}
+Jeon and Kim's \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83266}{classification of intermediate hyperelliptic modular curves}
+leaves no strictly intermediate $X_H(N)$ of genus two. The direct endpoints give
+\[
+\begin{array}{c|rrrrrrrr}
+X_0(N)&22&23&26&28&29&31&37&50\\
+\text{torsion}&[5,5]&[11]&[21]&[6,6]&[7]&[5]&[3]&[15]\\
+\hline
+X_1(N)&13&16&18\\
+\text{torsion}&[19]&[2,10]&[21]
+\end{array}
+\]
+The curve for $(80;3,13)$ has genus 15.
+The genus-two quotient $X_0(80)/\langle w_{80}\rangle$ has exact torsion $[12]$.
+
+\paragraph{New and old forms.}
+The \href{https://math.mit.edu/~poonen/papers/finiteness.pdf}{Baker--Gonz\'alez-Jim\'enez--Gonz\'alez--Poonen classification}
+and the \href{https://arxiv.org/abs/math/0105232}{Gonz\'alez-Jim\'enez--Gonz\'alez tables}
+give all 213 \emph{new modular} genus-two curves over $\Q$, at all levels.
+Here new means that the pullback of the holomorphic differentials lies in the new subspace.
+Magma computed exact rational Jacobian torsion for all 213 equations. The 53 geometrically split, $\Q$-simple
+curves, the 96 geometrically simple curves and the 64 $\Q$-split curves give 23 distinct groups in total.
+Every group occurs in its respective census column.
+
+For $N\leq 10$ the curve $X_1(N)$ has genus zero. For a quotient curve outside this list, a $\Q$-simple Jacobian must come from a two-dimensional
+newform factor of level $M$ properly dividing $N$. A $\Q$-split Jacobian has two elliptic factors,
+at least one of level properly dividing $N$. An elliptic factor of level $M$ has multiplicity
+$\tau(N/M)$ for its inflated character. For $X_H(N)$ the character must be trivial on $H$.
+All the proper levels used for two-dimensional factors are at most 520, and all elliptic levels
+are at most 7081, within the \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/Completeness}{complete ranges of the LMFDB}.
+The public Hecke traces are saved in \texttt{survey\_data.json}.
+
+\paragraph{Reduction bounds.}
+For a good odd prime $p$, rational torsion injects into the reduced abelian variety over $\F_p$.
+Its order divides $P_p(1)$ and its exponent divides $(P_p/\gcd(P_p,P_p'))(1)$,
+where $P_p$ is the Frobenius polynomial and the gcd is monic. Indeed Frobenius on an abelian variety
+over a finite field is semisimple, and acts trivially on its rational points.
+For a two-dimensional newform $f$ with character $\epsilon$, put $t_n=\operatorname{Tr}(a_n(f))$.
+The middle coefficient of $P_p$ is $(t_p^2-t_{p^2}+p\operatorname{Tr}(\epsilon(p)))/2$.
+For a pair of elliptic factors use the product of their Frobenius polynomials.
+We bound orders and exponents at several good primes, enumerate invariant factors, and apply the Weil pairing.
+Three independent points of equal odd prime order, or three independent points of order four, are impossible.
+
+For nonisogenous elliptic factors, an indecomposable principal polarization supplies complementary elliptic
+subvarieties $E,F$ and a gluing $E[n]\simeq F[n]$ with $n\ge2$.
+If $\ell^a\mid n$ and $p\ne\ell$ is good, then $a_p(E)\equiv a_p(F)\pmod{\ell^a}$.
+At level 1040 the only absent group to pass the order and exponent bounds is cyclic $[42]$,
+with elliptic conductor pair $(20,26)$ or $(130,26)$.
+The relevant traces differ by $1$ at $p=3$, so only $\ell=3$ could divide $n$.
+At $p=7$ they differ by $1$ and $5$, respectively, excluding $\ell=3$ as well.
+After this gluing test, the four larger pairs have no missing group or splitting cell.
+
+\paragraph{The thirteen specified pairs at levels up to 200.}
+An additional Sage modular-symbol computation reconstructs the full genus at every pair
+from the dimensions and old multiplicities of all newform orbits.
+For the thirteen $J_H(N)$, good-prime order bounds on all abelian-surface quotients leave
+only $[2,32]$ and $[64]$ as absent abstract groups, both at level 195.
+The four elliptic products in question are drawn from the one relevant class at each of levels
+15, 39 and 195. At $p=17$ all three traces are $2$.
+The two elliptic Frobenius polynomials coincide, so $X^2-2X+17$ annihilates Frobenius,
+and 16 kills the reduced rational points. This rules out order 32 in every member of those
+isogeny classes and also settles the missing split $[32]$ cell here.
+At level 195 the only simple factor leaving a question for the geometric column is a level-39
+surface with order bound 28. Its polynomial at 17 is
+$X^4-4X^3+6X^2-68X+289$. It is irreducible and remains of degree four on every power
+of a root, certifying geometric simplicity. The power test checks orders of roots of unity
+with Euler function at most 12, since a ratio of distinct roots has at most twelve conjugates.
+At $(170;43)$ the factors leaving a question for $[13]$ or $[20]$ are new of level 170.
+A curve realizing either factor as a curve quotient here would itself be new of level 170;
+there is no such genus-two curve in the classification.
+
+\paragraph{Differential test for the full range through level 200.}
+For a basis of rational pullback differentials $f\,dq/q,g\,dq/q$, write $D=q\,d/dq$ and
+$W=fDg-gDf$. On a genus-two curve the canonical coordinate is $u=g/f$ and
+$v=du/(f\,dq/q)$ satisfies $v^2=P(u)$ for a polynomial of degree at most six.
+Consequently
+\[
+   W^2\ \in\ \operatorname{span}_{\Q}\{f^6,f^5g,\dots,g^6\}.
+\]
+This gives a rank-at-most-seven condition on eight columns of Fourier coefficients.
+When the two elliptic factors are distinct, the two rational lines vary independently in
+the spaces spanned by $f(q^d)$ for $d\mid N/M$. For an elliptic square one varies a rational
+two-plane in the oldspace of its newform.
+The rank condition survives reduction modulo a prime on a primitive projective or Grassmannian
+coordinate chart. Rank eight to any finite precision disproves a relation.
+For positive equations we verify the weight-12 identity through the Sturm bound on $\Gamma_0(N)$.
+
+After the Frobenius and elliptic-gluing bounds the absent abstract groups fall into the following cases.
+\begin{itemize}
+\item $[3,18]$, $[9,9]$ and $[10,10]$. For $[3,18]$ the sole conductor pair is $(36,54)$
+at level 108. No pair of lines over $\F_5$ satisfies the differential relation.
+The conductor-66 square at levels 132 and 198 and the conductor-54 square at level 162 have rank eight.
+For the conductor-54 square at level 108 the unique plane gives, with $f$ the newform $54.2.a.b$ and $g=f(q^2)$,
+\[
+ v^2=64u^6-96u^5+84u^4-44u^3+21u^2-6u+1.
+\]
+Magma computes $[3,9]$.
+\item $[2,40]$, $[4,20]$, $[2,2,30]$ and $[2,60]$. All occur as candidates only at level 150.
+For the pair $(30,150)$ the rank test fails modulo 5.
+For $(15,150)$ the $\F_7$ test leaves one line in the projective three-space of level-15 degeneracy forms.
+Its rational lift has coordinates $(1,2,-5,-10)$ in the order $d=1,2,5,10$.
+The Jacobian of the residual equations has rank three modulo 7 there, proving uniqueness of the lift
+by the local inverse function theorem. The resulting sextic has exact torsion $[4]$.
+\item $[2,2,6,6]$, $[2,6,12]$ and $[12,12]$. The level-30 square has multiplicity two at
+60, 90 and 150, and the level-90 square has multiplicity two at 180. Each unique plane has rank eight.
+For the level-30 square at 120 and 180 we enumerate all two-planes over $\F_5$.
+For the mixed pair $(30,90)$ at 90 and 180 we enumerate both projective spaces of lines over
+$\F_5$. Every plane or pair has rank eight.
+\item $[2,4,12]$ and $[4,24]$. The only elliptic conductor pairs are
+$(120,30)$, $(15,30)$, $(15,36)$, $(15,90)$ and $(24,30)$. The good-prime trace congruences above
+force $n\mid4$ in all five pairs, so $n$ is even. For either group one elliptic factor, say $E$,
+has rational 3-torsion, by the projection with elliptic kernel. For $[2,4,12]$, the equal
+rational 2-ranks of $E,F$ and the eight rational points killed by 2 force both elliptic
+2-torsion subgroups to be rational. Thus $E(\Q)[4]=E[2]$ by Mazur.
+Let $\pi_E,\pi_F$ have kernels $F,E$ and restrictions $[n]$ to $E,F$, respectively.
+If $P\in J(\Q)[4]$, then $2P\in F[2]$, so $\pi_F(2P)=0$. The kernel on $J(\Q)[4]$ has size four, giving
+\[
+   \#J(\Q)[4]\leq\#E(\Q)[4]\cdot\#F[2]\leq16,
+\]
+contradicting 32.
+
+For $[4,24]$, Mazur gives $\#E(\Q)[8]\leq4$ and $4E(\Q)[8]=0$.
+For $P\in J(\Q)[8]$, we have $4P\in F[2]$ and $\pi_F(4P)=0$.
+Hence $32\leq\#E(\Q)[8]\cdot\#F(\Q)[4]$, so $\#F(\Q)[4]\geq8$.
+Both have full rational 2-torsion. Degree $n=4$ is impossible since their rational 4-torsion
+has different sizes. For $n=2$ we run
+\href{https://math.mit.edu/~poonen/papers/large.pdf}{Howe--Lepr\'evost--Poonen, Proposition 4},
+on every elliptic curve in Cremona's tables at these conductor pairs with full 2-torsion
+and product of rational torsion orders at least 96. This last condition follows by projection.
+All six identifications are tested for each qualifying pair. The 36 genus-two gluings give no $[4,24]$.
+\end{itemize}
+
+\paragraph{Verification files.}
+The \href{https://genus-2-torsion.github.io/data/knowledge/sources/modular_quotients_200_checks.zip}{verification archive} contains the scripts, the dated census snapshot and the expected logs. Run \texttt{sh verify.sh} in the extracted directory to reproduce the computations.
+\texttt{new\_modular.m} checks the 213 published equations,
+\texttt{quotient\_sieve.py} and \texttt{residual.py} treat the thirteen exceptional pairs,
+and \texttt{survey.py} checks old factors and elliptic pairs for the full range.
+The residual tests are in \texttt{differential\_test.py}, \texttt{differential\_modp.py},
+\texttt{quotient108.py}, \texttt{quotient\_models.py}, \texttt{quotient\_lifts.py},
+\texttt{order144.py} and \texttt{order96.m}. \texttt{finish.py} reconciles the surviving list
+against these cases. Larger levels outside the four named pairs, and examples obtained only
+as abelian-variety isogeny factors without a morphism of curves, require separate analysis.
+\end{document}

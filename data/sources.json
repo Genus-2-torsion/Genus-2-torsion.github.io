@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12 14:07 UTC",
+  "generated": "2026-12-12 22:18 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -82,6 +82,14 @@
       "cite": "Six exclusions at rational torsion order 256, census proof of 11 November 2026. A principally polarized abelian surface split over Q with rational torsion of order 256 has full rational 2-torsion, at every splitting degree.",
       "url": "proofs/qsplit-order-256-obstruction.html",
       "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks"
+    },
+    "GeometricLargePrimeSplitting": {
+      "short": "8ℓ-torsion splitting proof (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Large prime divisors and the 2-primary part of rational torsion on geometrically split abelian surfaces, census proof of 12 December 2026. If 8ℓ divides the rational torsion order of a principally polarized abelian surface over Q (polarization over Q) that is geometrically split, for a prime ℓ ≥ 7, then the surface is split over Q, ℓ = 7 and its rational torsion is [56], [2,28] or [2,56]. For a non-CM geometric square, a determinant congruence on T_2A and a character on A[ℓ] show that the endomorphisms are defined over a field of degree at most two; the torsion of elliptic curves over quadratic fields then excludes surfaces simple over Q, and a point count at 3 excludes CM squares. For surfaces split over Q the list follows from Mazur's theorem. The proof uses no computer calculation.",
+      "url": "proofs/geometric-8l-splitting.html",
+      "used_for": "impossibility in the split-over-ℚ class of every group with 7-torsion and 2-primary order at least eight other than [56], [2,28] and [2,56], such as [112], [4,28], [2,84] and [7,56] (none has a census row); a second, computer-free proof that [2,2,14], [2,28] and every group with 7-torsion and 2-primary order at least eight are impossible in the geometrically split, simple-over-ℚ class"
     },
     "Geometric256Obstruction": {
       "short": "geometric [16,16], [8,32], [2,8,16], [2,2,4,12] exclusion proof (2026)",

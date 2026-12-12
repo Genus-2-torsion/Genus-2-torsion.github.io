@@ -284,7 +284,8 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_qsimple_seven_two_primary_bound(self):
         """The principal-polarization bound changes only the Q-simple split class."""
-        for key in ("2.28", "56", "112", "2.56"):
+        # [112] is also impossible over ℚ since 12 December 2026 (test_geometric_8l_splitting)
+        for key in ("2.28", "56", "2.56"):
             with self.subTest(key=key):
                 rec = knowledge.exclusions_record(key)
                 self.assertEqual(set(rec), {"gsplit"})
@@ -710,6 +711,37 @@ class KnowledgeTests(unittest.TestCase):
         self.assertTrue(log.rstrip().endswith("TWIST_CHECKS_DONE"))
         for bad in ("Runtime error", "Assertion failed", "User error", "Internal error"):
             self.assertNotIn(bad, log)
+
+    def test_geometric_8l_splitting(self):
+        """The proof of 12 December 2026 on 8ℓ-torsion: on a geometrically split surface, 56 | #torsion forces
+        splitting over Q and torsion [56], [2,28] or [2,56]. New are the split-over-Q exclusions (no census rows);
+        in the Q-simple class it is a second proof, recorded as an extra source."""
+        new = ("112", "4.28", "2.84", "168", "7.56", "14.28", "2.112", "4.56", "8.56")
+        for key in new:
+            with self.subTest(key=key):
+                rec = knowledge.exclusions_record(key)
+                self.assertEqual(rec["qsplit"]["sources"][0], "GeometricLargePrimeSplitting")
+                self.assertTrue((ROOT / rec["qsplit"]["proof_url"]).exists())
+                self.assertIn("gsplit", rec)
+                self.assertEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+        for key in sorted(knowledge.QSPLIT_56_ALLOWED):
+            self.assertNotIn("qsplit", knowledge.exclusions_record(key), key)
+            self.assertNotEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+        # earlier records keep their primary proofs; the new proof is an extra source for the Q-simple class
+        rec = knowledge.exclusions_record("2.2.14")
+        self.assertEqual((rec["qsplit"]["sources"][0], rec["gsplit"]["sources"][0]),
+                         ("QSplitTwoRankObstruction", "QSimple2214Obstruction"))
+        self.assertIn("GeometricLargePrimeSplitting", rec["gsplit"]["sources"])
+        self.assertIn("GeometricLargePrimeSplitting", knowledge.exclusions_record("2.28")["gsplit"]["sources"])
+        self.assertEqual(knowledge.exclusions_record("896")["qsplit"]["sources"][0], "GeometricExponent64Obstruction")
+        self.assertEqual(knowledge.exclusions_record("4.4.28")["qsplit"]["sources"][0], "QSplitTwoRankObstruction")
+        self.assertEqual(knowledge.exclusions_record("88")["qsplit"]["sources"][0], "QSplitPrimeObstruction")
+        # groups with 7-torsion and 2-primary order at most four are untouched over Q
+        for key in ("7", "14", "21", "28", "2.14", "84", "2.42"):
+            self.assertNotIn("qsplit", knowledge.exclusions_record(key), key)
+        self.assertNotIn("GeometricLargePrimeSplitting", knowledge.QSIMPLE_ONLY)
+        for suffix in ("tex", "pdf"):
+            self.assertTrue((KNOWLEDGE_DIR / "sources" / f"geometric_8l_splitting.{suffix}").exists())
 
     def test_geometric_128_256_future_gsplit_entries_rejected(self):
         """The build catches a future Q-simple geometrically split entry with one of the new groups."""

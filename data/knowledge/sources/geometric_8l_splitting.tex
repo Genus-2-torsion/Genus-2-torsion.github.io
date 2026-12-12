@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GQ}{G_{\Q}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tors}{\mathrm{tors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Large prime divisors and the 2-primary part of rational torsion on geometrically split abelian surfaces}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+Write $[d_1,\ldots,d_r]=\bigoplus_j\Z/d_j\Z$. A geometrically split abelian surface is one isogenous over $\overline{\Q}$ to a product of elliptic curves. All principal polarizations in this note are defined over the ground field.
+
+\begin{theorem}\label{main}
+Let $A/\Q$ be a geometrically split principally polarized abelian surface. Suppose that $8\ell$ divides $\#A(\Q)_{\tors}$ for a prime $\ell\ge7$. Then $A$ is isogenous over $\Q$ to a product of elliptic curves, $\ell=7$, and
+\[
+             A(\Q)_{\tors}\simeq [56],\quad [2,28]
+                          \quad\text{or}\quad [2,56].
+\]
+Consequently $[2,2,2\ell]$ cannot be a subgroup of $A(\Q)$ for any prime $\ell\ge7$. This includes $[2,2,14]$.
+\end{theorem}
+
+For abelian surfaces the three alternatives are attained by products $E\times F$, with the product polarization, of elliptic curves over $\Q$ with torsion $[7]$ and $[8]$, $[2,4]$ or $[2,8]$. For genus-two Jacobians the theorem gives only necessary conditions on these alternatives. The exclusion of $[2,2,14]$ applies to containment, independently of any extra torsion.
+
+\paragraph{Relation to the census.}
+For surfaces simple over $\Q$ the theorem is not new for the census. At $\ell=7$ it is the bound of 11 November 2026 \cite{P228}, and the bound of 14 November 2026 \cite{P28} is sharper: at most two rational points of $2$-power order. The group $[2,2,14]$ was already excluded for all geometrically split Jacobians by \cite{P2214} and the $2$-rank obstruction over $\Q$ \cite{P2R}. For $\ell\ge11$, a rational point of order $\ell$ on a geometrically split genus-two Jacobian forces cyclic torsion of order $11$, $121$ or $19$ \cite{P11,P19}. The proof below is independent of these proofs and uses no computer calculation. New for the census is the case of surfaces split over $\Q$. There every group with $7$-torsion and a $2$-primary subgroup of order at least eight, other than $[56]$, $[2,28]$ and $[2,56]$, is impossible. Examples are $[112]$, $[4,28]$, $[2,84]$ and $[7,56]$.
+
+\section{The endomorphism field of a geometric square}
+We prove the part of the argument that is needed when the two geometric factors are isogenous. Write $G_k$ for the absolute Galois group of a field $k$.
+
+\begin{lemma}\label{square}
+Under the divisibility hypotheses of Theorem~\ref{main}, suppose $A_{\overline{\Q}}$ is isogenous to the square of a non-CM elliptic curve. The field $L$ of definition of all geometric endomorphisms has $[L:\Q]\le2$.
+\end{lemma}
+
+\begin{proof}
+Put $\Gamma=\operatorname{Gal}(L/\Q)$ and $H=G_L$. The finite group $\Gamma$ embeds in $\operatorname{Aut}_{\Q}(M_2(\Q))=\operatorname{PGL}_2(\Q)$. A nonidentity element has order $2,3,4$ or $6$. Indeed, let $R\in\operatorname{GL}_2(\Q)$ represent an element of order $n>1$, and let $\zeta$ be the ratio of its eigenvalues. Since $R^n$ is scalar, $R$ is semisimple, so $R^m$ is scalar exactly when $\zeta^m=1$. Thus $\zeta$ is a root of unity of exact order $n$, and
+\[
+       r=(\tr R)^2/\det R=2+\zeta+\zeta^{-1}
+\]
+is rational, since $\tr R$ and $\det R$ are, and an algebraic integer, hence an integer. It lies in $[0,4)$ because $\zeta\ne1$. The values $r=0,1,2,3$ correspond to $n=2,3,4,6$, and there are no others.
+
+\medskip\noindent\textbf{The constraint at 2.}
+For a prime $v$ write $V_vA=T_vA\otimes\Q_v$. In coordinates in which $M_2(\Q_v)$ acts on the first factor of $\Q_v^2\otimes\Q_v^2$, each lift $g$ of the class of $R$ acts as $R\otimes B$ for some $B\in\operatorname{GL}_2(\Q_v)$. Indeed $(R^{-1}\otimes I)g$ commutes with the matrix algebra. This gives trace zero for every lift of an involution, at every $v$.
+
+Take $v=2$, put $p=\chi_2(g)\in\Z_2^\times$ for the cyclotomic multiplier, and write the characteristic polynomial of $g$ on $T_2A$, which has coefficients in $\Z_2$, as
+\[
+        X^4-aX^3+bX^2-paX+p^2,\qquad a,b\in\Z_2.
+\]
+We have $8\mid\Delta$ in $\Z_2$, where $\Delta=\det(1-g)=1-a+b-pa+p^2$. Indeed, let $T'\supseteq T_2A$ be the lattice with $T'/T_2A=A(\Q)[2^\infty]\subset V_2A/T_2A$. This subgroup has order at least eight since $8\ell\mid\#A(\Q)_{\tors}$. As $g$ fixes it pointwise, $1-g$ maps $T'$ into $T_2A$, so $\Delta$ is divisible by the index $[T':T_2A]$.
+
+If the image of $g$ has order $3,4$ or $6$, expansion of the tensor product gives, with $d=\det R\det B$,
+\[
+     d^2=p^2,\qquad ad=ap,\qquad
+     b=a^2/r+(r-2)d.
+\]
+For $r=1,3$ we have $a\ne0$, since otherwise $b=(r-2)d$ is odd while $\Delta=1+b+p^2$ would be odd. Then $ad=ap$ gives $d=p$. For $r=2$ the term with $d$ is absent, so $b=a^2/2$ whether or not $a=0$. Thus in all three cases $b=a^2/r+(r-2)p$, and
+\[
+      4r\Delta=(2a-r(1+p))^2+r(4-r)(p-1)^2.                   \tag{1}
+\]
+Suppose $p\equiv3\bmod4$. Write $p-1=2u$ with $u$ odd, and $2a-r(1+p)=2w$ with $w\in\Z_2$, which is possible since $1+p$ is even. Then (1) reads $r\Delta=w^2+r(4-r)u^2$. For $r=1,3$ the right side is $w^2+3u^2$, which is $\equiv4\bmod8$ if $w$ is odd and is odd if $w$ is even; as $r$ is a unit, $8\nmid\Delta$. For $r=2$ it reads $2\Delta=w^2+4u^2$ with $4u^2\equiv4\bmod16$. Squares are $0,1,4,9\bmod16$, so $w^2\not\equiv12\bmod16$ and $16\nmid2\Delta$. Both contradict $8\mid\Delta$. Hence
+\[
+     \text{every lift of an element of order $>2$ in $\Gamma$ fixes $i$.}       \tag{2}
+\]
+
+\medskip\noindent\textbf{The cyclotomic intersection.}
+The group $\Gamma$ has no quotient of order three. Otherwise an element of $\Gamma$ mapping to a generator of that quotient has order $3$ or $6$. By (2) its entire coset of lifts in $\GQ$ fixes $i$, so $H$ fixes $i$ and $\Q(i)\subseteq L$. The quotients of orders three and two together give a surjection onto $C_3\times C_2$. An element mapping to a generator has order divisible by six and moves $i$, contradicting (2).
+
+Now let $\chi$ be the mod-$\ell$ cyclotomic character. The group $\chi(\GQ)/\chi(H)$ is a cyclic quotient of $\Gamma$. Its order divides four by the element orders and the preceding paragraph. In particular $\chi|_H$ is nontrivial since $\ell-1>4$.
+
+\medskip\noindent\textbf{A character of $\Gamma$.}
+Let $P$ generate a rational line of pointwise fixed $\ell$-torsion in $A[\ell]$. With respect to the Weil pairing define
+\[
+                 W=P^\perp/\langle P\rangle .
+\]
+This is two-dimensional over $\F_\ell$ with determinant $\chi$. The other two factors of the filtration of $A[\ell]$ have characters $1$ and $\chi$.
+
+For $h\in H$ we have two identical two-dimensional blocks on $V_\ell A$ by the tensor description with $R=I$. Each has determinant equal to the $\ell$-adic cyclotomic character. Indeed a rank-one matrix idempotent cuts out a copy of this block. Clearing denominators and taking its image gives an elliptic subvariety over $L$, and the claim follows from its Weil pairing. Thus the characteristic polynomial on $A[\ell]$ is the square of a monic quadratic with constant term $\chi(h)$. Since $1$ is a root, the polynomial on $W$ is
+\[
+                    (X-1)(X-\chi(h)).
+\]
+
+We claim this gives a $G_{\Q}$-stable filtration of $W$ whose two constituents have characters $\psi$ and $\chi\psi^{-1}$ for some character $\psi$ of $\Gamma$. Choose $h_0\in H$ with $\chi(h_0)\ne1$ and diagonalize it on $W$ in the order $1,\chi(h_0)$. The traces of $h$ and $h_0h$ show that the diagonal entries of $h$ are $1,\chi(h)$. Its determinant makes the product of its off-diagonal entries zero. If there were an upper triangular element with a nonzero upper off-diagonal entry and a lower triangular one with a nonzero lower off-diagonal entry, the product would have first diagonal entry different from one. Hence $H$ is triangular in one order. If the action is non-diagonal, its unique invariant line is stable under $\GQ$ by normality. In the diagonal case the two distinct character spaces are individually stable because the characters $1,\chi|_H$ extend to $\GQ$. Since $\chi|_H\ne1$, exactly one of the two constituents is trivial on $H$. The character of $\GQ$ on it factors through $\Gamma$; call it $\psi$. By the determinant the other constituent has character $\chi\psi^{-1}$.
+
+For any lift $g$ of an involution of $\Gamma$ the zero trace gives
+\[
+             0=1+\chi(g)+\psi(g)+\chi(g)\psi(g)^{-1}=\bigl(1+\psi(g)\bigr)\bigl(1+\chi(g)\psi(g)^{-1}\bigr).
+\]
+Varying $g$ in its coset $gH$ fixes $\psi(g)$ and moves $\chi(g)$ through a coset of the nontrivial group $\chi(H)$. So the second factor does not vanish for every $g$ in the coset, and $\psi$ takes the value $-1$ on every involution.
+
+The kernel of $\psi$ cannot contain an element of order three either. Such an element would map trivially into $\chi(\GQ)/\chi(H)$ and would have a lift $g$ with $\chi(g)=1$. All four eigenvalues on $A[\ell]$ would then be one. The closed subgroup generated by $g$ in the $\ell$-adic image is pro-$\ell$, since its reduction is unipotent and the congruence kernel is pro-$\ell$. The action on geometric endomorphisms factors through this image by faithfulness of the Tate module on endomorphisms. Its image could not have order three.
+
+Every nontrivial element of $\Gamma$ has order $2,3,4$ or $6$, so a nontrivial kernel of $\psi$ would contain an element of order $2$ or $3$. Hence $\psi$ is injective, and $\Gamma$ is cyclic. If its order exceeded two, the entire coset of lifts of a generator would fix $i$ by (2). Then $H$ and a lift of the generator would both fix $i$, an impossibility. This proves the lemma.
+\end{proof}
+\section{Passage to elliptic curves}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use two consequences of the elliptic torsion classifications over $\Q$ \cite{Maz} and over quadratic fields \cite{Kam,KM}, as stated in \cite{lists}. Over either kind of field, an elliptic curve with an $\ell$-point for a prime $\ell\ge7$ has at most two points of 2-power order, including the identity. Over $\Q$ the only possibility with such an $\ell$-point is cyclic torsion of order seven.
+
+First, $A$ does not have potentially good reduction at $3$; this does not use simplicity over $\Q$. Indeed its prime-to-three rational torsion $A(\Q)_{\tors}^{(3')}$ has size at least $8\ell\ge56$, whereas the potential good reduction bound of \cite[Main Theorem~(i)]{CX} gives
+\[
+            \#A(\Q)_{\tors}^{(3')}\ \le \bigl\lfloor(1+\sqrt3)^2\bigr\rfloor^2=49<56 .
+\]
+Its proof \cite[Section~3.5]{CX} takes a totally ramified extension of $\Q_3$ over which $A$ has good reduction, and embeds the prime-to-three torsion in the points of the reduction over $\F_3$; the Weil bound $(1+\sqrt3)^4<56$ would already suffice.
+
+Suppose now that $A$ is simple over $\Q$, and write $A_{\overline{\Q}}\sim E_1\times E_2$. Either $E_1$ and $E_2$ are nonisogenous, or they are isogenous without CM, or they are isogenous with CM. The last case is excluded by the bound at $3$, since CM elliptic curves have potentially good reduction everywhere and potential good reduction is preserved under isogeny.
+
+In the remaining two cases we choose a field $K$ of degree at most two and an exact sequence over $K$
+\[
+                     0\longrightarrow E\longrightarrow A_K
+                       \longrightarrow F\longrightarrow0
+\]
+with $E,F$ elliptic. If the geometric factors are nonisogenous, there are precisely two elliptic subvarieties, as is seen by pulling back under a product isogeny. Simplicity over $\Q$ forces them to be exchanged over a quadratic field $K$. Taking $E$ to be one, $F$ is $K$-isogenous to the conjugate of $E$. In the non-CM square case take $K=L$ from Lemma~\ref{square}. The images of two complementary rank-one matrix idempotents, after clearing denominators, are $K$-isogenous via a matrix unit. The quotient by the first is $K$-isogenous to the second, so $E,F$ are $K$-isogenous.
+
+At least one of $E,F$ has a $K$-rational $\ell$-point by the sequence, and by the classification that curve has at most two $K$-rational points of 2-power order. We claim that the same holds for the other curve. This follows from the observation below, applied as follows. In the square case $E$ and $F$ are $K$-isogenous; take for $C$ the curve with the $\ell$-point and for $D$ the other. In the nonisogenous case let $\sigma$ be the nontrivial automorphism of $K$. If $E$ has the $\ell$-point, so does $E^\sigma$, and $F$ is $K$-isogenous to $E^\sigma$; take $C=E^\sigma$ and $D=F$. If $F$ has the $\ell$-point, take $C=F$ and $D=E^\sigma$, and note that $E(K)[2^\infty]\simeq E^\sigma(K)[2^\infty]$ via $\sigma$.
+
+\medskip\noindent\emph{Observation.} If $C$ has a $K$-rational $\ell$-point and $D$ is $K$-isogenous to $C$, choose a $K$-isogeny $C\to D$ and first quotient by the 2-primary part of its kernel. The resulting curve $C'$ still has an $\ell$-point, and $C'\to D$ has odd degree. Thus $D(K)[2^\infty]\simeq C'(K)[2^\infty]$ and the classification applies to $C'$. No assumption that the $\ell$-point survives on $D$ is needed.
+
+The sequence gives $\#A(K)[2^\infty]\le2\cdot2$, contradicting the rational subgroup of order eight. Hence $A$ splits over $\Q$ up to isogeny.
+
+Take an elliptic subvariety $E$ over $\Q$ and its elliptic quotient $F=A/E$. By the exact sequence $0\to E(\Q)\to A(\Q)\to F(\Q)$ one of them has a rational $\ell$-point. By Mazur's theorem $\ell=7$ and that curve has torsion exactly $[7]$, so its 2-primary part is trivial. Hence $A(\Q)[2^\infty]$ embeds in the rational 2-primary part of the other curve, which therefore has order at least eight. By Mazur's theorem the torsion of the other curve is $[8]$, $[2,4]$ or $[2,8]$, with trivial odd part, and the subgroups of order at least eight of these groups are again of type $[8]$, $[2,4]$ or $[2,8]$. The exact sequence also bounds the odd part of $A(\Q)_{\tors}$ by seven, and $7$ divides its order. This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{lists}
+F.~Najman, \href{https://web.math.pmf.unizg.hr/~fnajman/torshyp.pdf}{Complete classification of torsion of elliptic curves over quadratic cyclotomic fields}, J.~Number Theory \textbf{130} (2010), 1964--1968. The two classifications are stated on p.~1 of the linked preprint.
+\bibitem{Maz}
+B.~Mazur, \href{https://www.numdam.org/item/PMIHES_1977__47__33_0/}{Modular curves and the Eisenstein ideal}, Publ.~Math.~IH\'ES \textbf{47} (1977), 33--186.
+\bibitem{Kam}
+S.~Kamienny, \href{https://doi.org/10.1007/BF01232025}{Torsion points on elliptic curves and $q$-coefficients of modular forms}, Invent.~Math. \textbf{109} (1992), 221--229.
+\bibitem{KM}
+M.~A.~Kenku and F.~Momose, \href{https://doi.org/10.1017/S0027763000002816}{Torsion points on elliptic curves defined over quadratic fields}, Nagoya Math.~J. \textbf{109} (1988), 125--149.
+\bibitem{CX}
+P.~L.~Clark and X.~Xarles, \href{https://doi.org/10.4153/CJM-2008-026-x}{Local bounds for torsion points on abelian varieties}, Canad.~J.~Math. \textbf{60} (2008), 532--555. Main Theorem (i) is on p.~534 and is proved in Section~3.5.
+\bibitem{P2R}
+\href{https://genus-2-torsion.github.io/proofs/qsplit-two-rank-obstruction.html}{The $2$-rank of abelian surfaces split over $\Q$}, census proof of 21 October 2026.
+\bibitem{P2214}
+\href{https://genus-2-torsion.github.io/proofs/qsimple-2214-obstruction.html}{Rational $7$-torsion and the $2$-rank of geometrically split abelian surfaces}, census proof of 10 November 2026.
+\bibitem{P228}
+\href{https://genus-2-torsion.github.io/proofs/qsimple-228-obstruction.html}{Rational $7$-torsion and the $2$-primary torsion of geometrically split Jacobians}, census proof of 11 November 2026.
+\bibitem{P28}
+\href{https://genus-2-torsion.github.io/proofs/qsimple-28-obstruction.html}{Rational $7$-torsion forces $2$-primary torsion of order at most $2$ on principally polarized abelian surfaces that are geometrically split and simple over $\Q$}, census proof of 14 November 2026.
+\bibitem{P11}
+\href{https://genus-2-torsion.github.io/proofs/geometric-11-mixed-obstruction.html}{Rational $11$-torsion on geometrically split abelian surfaces}, census proof of 19 November 2026.
+\bibitem{P19}
+\href{https://genus-2-torsion.github.io/proofs/geometric-large-primes-19.html}{Rational torsion primes of geometrically split genus-2 Jacobians}, census proof of 19 November 2026.
+\end{thebibliography}
+\end{document}

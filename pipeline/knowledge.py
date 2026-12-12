@@ -102,6 +102,13 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "GeometricLargePrimeSplitting": {
+        "short": "8ℓ-torsion splitting proof (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Large prime divisors and the 2-primary part of rational torsion on geometrically split abelian surfaces, census proof of 12 December 2026. If 8ℓ divides the rational torsion order of a principally polarized abelian surface over Q (polarization over Q) that is geometrically split, for a prime ℓ ≥ 7, then the surface is split over Q, ℓ = 7 and its rational torsion is [56], [2,28] or [2,56]. For a non-CM geometric square, a determinant congruence on T_2A and a character on A[ℓ] show that the endomorphisms are defined over a field of degree at most two; the torsion of elliptic curves over quadratic fields then excludes surfaces simple over Q, and a point count at 3 excludes CM squares. For surfaces split over Q the list follows from Mazur's theorem. The proof uses no computer calculation.",
+        "url": "proofs/geometric-8l-splitting.html",
+        "used_for": "impossibility in the split-over-ℚ class of every group with 7-torsion and 2-primary order at least eight other than [56], [2,28] and [2,56], such as [112], [4,28], [2,84] and [7,56] (none has a census row); a second, computer-free proof that [2,2,14], [2,28] and every group with 7-torsion and 2-primary order at least eight are impossible in the geometrically split, simple-over-ℚ class",
+    },
     "Geometric256Obstruction": {
         "short": "geometric [16,16], [8,32], [2,8,16], [2,2,4,12] exclusion proof (2026)", "year": 2026,
         "kind": "proof",
@@ -541,7 +548,7 @@ GSPLIT_REASON = {
 }
 GSPLIT_REASON["16.16"] = "A principally polarized abelian surface over ℚ that is geometrically split has no rational torsion subgroup containing [16,16], [8,32] or [2,8,16]. The proof applies at every geometric splitting degree, both to surfaces split over ℚ and to surfaces simple over ℚ."
 GSPLIT_REASON["2.2.64"] = "A principally polarized abelian surface over ℚ that is geometrically split has rational 2-primary torsion of exponent at most 64, and a rational point of order 64 forces its full rational torsion to be [64] or [2,64]. This group has a point of order 64 and is neither, so it is impossible at every geometric splitting degree, both for surfaces split over ℚ and for surfaces simple over ℚ."
-GSPLIT_SOURCES = {"16.16": ["QSplitOrder256Obstruction", "Najman2010", "Mazur1977", "SerreTate1968"], "2.2.64": ["QSplitOrder256Obstruction", "Mazur1977", "Kamienny1992", "KenkuMomose1988", "BruinNajman2017", "SerreTate1968"], "17": ["Mazur1977", "Kamienny1992", "SerreTate1968"], "22": ["Mazur1977", "KenkuMomose1988", "LeFournNajman2020", "BourdonClark2020"], "26": ["Mazur1977", "KenkuMomose1988", "DEvHMZB2021", "DNQuartic2025", "Faltings1983", "SerreTate1968", "Clark2004", "ClarkXarles2008"], "13": ["BBDN2014", "Vukorepa2022", "Box2021", "Mazur1977", "Kenku1979", "Kenku1980", "Faltings1983", "SerreTate1968", "Tate1966"], "30": ["DNQuartic2025", "SerreTate1968", "Tate1966", "Mazur1977", "KenkuMomose1988", "ClarkXarles2008", "Clark2004"], "63": ["KenkuMomose1988", "Mazur1977", "DEvHMZB2021", "SerreTate1968", "Clark2004", "ClarkXarles2008"], "2.2.14": ["QSimple63Obstruction", "KenkuMomose1988", "SerreTate1968"], "p.p": ["Beauville2010", "MilneAV2008"], "2.2.10": ["QSimple63Obstruction", "QSimple2214Obstruction", "Kubert1976", "Knapp1992", "Milne1972", "SerreTate1968", "Mazur1977"], "40": ["QSimple2210Obstruction", "QSimple2214Obstruction", "QSimple63Obstruction", "KenkuMomose1988", "SerreTate1968"], "45": ["QSimple30Obstruction", "QSimple63Obstruction", "KenkuMomose1988", "Kamienny1992", "Najman2010", "Poonen1998", "Mazur1977", "Kubert1976", "SerreTate1968"], "28": ["QSimple228Obstruction", "QSimple2214Obstruction", "QSimple63Obstruction", "QSimple40Obstruction", "KenkuMomose1988", "Kubert1976", "SerreTate1968"], "6.12": ["QSimple63Obstruction", "QSimple2214Obstruction", "QSimple2210Obstruction", "QSimple45Obstruction", "KenkuMomose1988", "Kamienny1992", "Najman2010", "SerreTate1968", "Tate1966"], "2.48": ["QSimple63Obstruction", "QSimple612Obstruction", "QSimple2214Obstruction", "QSimple2210Obstruction", "QSimple40Obstruction", "Kubert1976", "SerreTate1968"]}
+GSPLIT_SOURCES = {"16.16": ["QSplitOrder256Obstruction", "Najman2010", "Mazur1977", "SerreTate1968"], "2.2.64": ["QSplitOrder256Obstruction", "Mazur1977", "Kamienny1992", "KenkuMomose1988", "BruinNajman2017", "SerreTate1968"], "17": ["Mazur1977", "Kamienny1992", "SerreTate1968"], "22": ["Mazur1977", "KenkuMomose1988", "LeFournNajman2020", "BourdonClark2020"], "26": ["Mazur1977", "KenkuMomose1988", "DEvHMZB2021", "DNQuartic2025", "Faltings1983", "SerreTate1968", "Clark2004", "ClarkXarles2008"], "13": ["BBDN2014", "Vukorepa2022", "Box2021", "Mazur1977", "Kenku1979", "Kenku1980", "Faltings1983", "SerreTate1968", "Tate1966"], "30": ["DNQuartic2025", "SerreTate1968", "Tate1966", "Mazur1977", "KenkuMomose1988", "ClarkXarles2008", "Clark2004"], "63": ["KenkuMomose1988", "Mazur1977", "DEvHMZB2021", "SerreTate1968", "Clark2004", "ClarkXarles2008"], "2.2.14": ["QSimple63Obstruction", "KenkuMomose1988", "SerreTate1968", "GeometricLargePrimeSplitting"], "p.p": ["Beauville2010", "MilneAV2008"], "2.2.10": ["QSimple63Obstruction", "QSimple2214Obstruction", "Kubert1976", "Knapp1992", "Milne1972", "SerreTate1968", "Mazur1977"], "40": ["QSimple2210Obstruction", "QSimple2214Obstruction", "QSimple63Obstruction", "KenkuMomose1988", "SerreTate1968"], "45": ["QSimple30Obstruction", "QSimple63Obstruction", "KenkuMomose1988", "Kamienny1992", "Najman2010", "Poonen1998", "Mazur1977", "Kubert1976", "SerreTate1968"], "28": ["QSimple228Obstruction", "QSimple2214Obstruction", "QSimple63Obstruction", "QSimple40Obstruction", "KenkuMomose1988", "Kubert1976", "SerreTate1968"], "6.12": ["QSimple63Obstruction", "QSimple2214Obstruction", "QSimple2210Obstruction", "QSimple45Obstruction", "KenkuMomose1988", "Kamienny1992", "Najman2010", "SerreTate1968", "Tate1966"], "2.48": ["QSimple63Obstruction", "QSimple612Obstruction", "QSimple2214Obstruction", "QSimple2210Obstruction", "QSimple40Obstruction", "Kubert1976", "SerreTate1968"]}
 
 
 # gsplit proofs that need simplicity over ℚ (the others apply to every geometrically split surface)
@@ -563,6 +570,8 @@ QSPLIT_ORDER256_EXCLUSIONS = frozenset({
 GEOMETRIC_ORDER256_EXCLUSIONS = frozenset({"16.16", "8.32", "2.8.16"})
 # A rational point of order 64 on a geometrically split surface forces full torsion [64] or [2,64].
 EXPONENT64_ALLOWED = frozenset({"64", "2.64"})
+# On a geometrically split surface, 56 | #torsion forces splitting over ℚ and torsion [56], [2,28] or [2,56].
+QSPLIT_56_ALLOWED = frozenset({"56", "2.28", "2.56"})
 
 
 def exclusions_record(key: str) -> dict:
@@ -610,6 +619,11 @@ def exclusions_record(key: str) -> dict:
             "GeometricExponent64Obstruction",
             "By Mazur's theorem a Jacobian split over ℚ has rational 2-primary torsion of exponent at most 64, and a rational point of order 64 forces both complementary elliptic curves to have points of order 8 and no odd torsion; with the order-256 theorem, its full rational torsion is [64] or [2,64].",
             ["Mazur1977", "QSplitOrder256Obstruction"])
+    elif exponent % 7 == 0 and order % 8 == 0 and key not in QSPLIT_56_ALLOWED:
+        exclusions["qsplit"] = record(
+            "GeometricLargePrimeSplitting",
+            "A Jacobian split over ℚ contains an elliptic curve over ℚ with an elliptic quotient over ℚ. By Mazur's theorem, a rational point of order 7 forces one of them to have torsion [7] and the other to carry the whole rational 2-primary torsion, so if 56 divides the torsion order the full rational torsion is [56], [2,28] or [2,56]. This group is none of them.",
+            ["Mazur1977"])
     if exponent % 23 == 0 or exponent % 29 == 0:
         exclusions["gsplit"] = record(
             "Geometric2329Obstruction",
@@ -656,7 +670,7 @@ def exclusions_record(key: str) -> dict:
         exclusions["gsplit"] = record(
             "QSimple228Obstruction",
             "A principally polarized abelian surface over ℚ that is simple over ℚ and geometrically split has rational 2-primary torsion of order at most four if it has a rational point of order 7. This group has 7-torsion and 2-primary order at least eight, so it is impossible in that class at every geometric splitting degree.",
-            ["QSimple2214Obstruction", "QSimple63Obstruction", "Geometric2639Obstruction", "Faltings1983", "KenkuMomose1988"])
+            ["QSimple2214Obstruction", "QSimple63Obstruction", "Geometric2639Obstruction", "Faltings1983", "KenkuMomose1988", "GeometricLargePrimeSplitting"])
     elif exponent % 7 == 0 and order % 4 == 0:
         exclusions["gsplit"] = record("QSimple28Obstruction", GSPLIT_REASON["28"], GSPLIT_SOURCES["28"])
     elif rank(3) >= 2 and order % 8 == 0:

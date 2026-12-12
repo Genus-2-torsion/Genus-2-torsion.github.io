@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exclusions beyond the census — Torsion of genus 2 Jacobians over ℚ</title>
-  <meta name="description" content="Torsion exclusions beyond the genus-2 census: the exact rational torsion primes of geometrically split genus-2 Jacobians, the 19-torsion and 11-torsion theorems, the [3,15] obstruction and seven exclusions at orders 80, 160 and 192 and seven at orders 128, 192 and 256 for all geometrically split Jacobians, the exponent bound 64 for their 2-primary torsion, six order-256 groups for Jacobians split over Q, the 7-torsion/2-primary bounds, the (ℤ/3)²/2-primary bound, the 3-torsion/2-primary bound, the 5-torsion/2-rank bound, the 5-torsion/2-primary bound and the 45-torsion obstruction for geometrically split Jacobians simple over Q.">
+  <meta name="description" content="Torsion exclusions beyond the genus-2 census: the exact rational torsion primes of geometrically split genus-2 Jacobians, the 19-torsion and 11-torsion theorems, the [3,15] obstruction and seven exclusions at orders 80, 160 and 192 and seven at orders 128, 192 and 256 for all geometrically split Jacobians, the exponent bound 64 for their 2-primary torsion, the torsion groups of order divisible by 56 for Jacobians split over Q, six order-256 groups for Jacobians split over Q, the 7-torsion/2-primary bounds, the (ℤ/3)²/2-primary bound, the 3-torsion/2-primary bound, the 5-torsion/2-rank bound, the 5-torsion/2-primary bound and the 45-torsion obstruction for geometrically split Jacobians simple over Q.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
@@ -207,6 +207,27 @@
   <p>The three groups of order 256 left by the theorem and the Weil pairing are
     <span class="m">[2,2,2,32]</span>, <span class="m">[2,2,4,16]</span>, and
     <span class="m">[2,2,8,8]</span>. <strong>No existence assertion is made for these groups.</strong></p>
+  <h3 id="geometric-8l-splitting">Rational torsion of order divisible by 56 for Jacobians split over ℚ</h3>
+  <p>Let <i>A</i> be a principally polarized abelian surface over ℚ that is geometrically split. If 8ℓ divides
+    the order of <i>A</i>(ℚ)<sub>tors</sub> for a prime ℓ ≥ 7, then <i>A</i> is <strong>split over ℚ</strong>, ℓ = 7,
+    and <strong><i>A</i>(ℚ)<sub>tors</sub> is <span class="m">[56]</span>, <span class="m">[2,28]</span> or
+    <span class="m">[2,56]</span></strong>.</p>
+  <p>The new part concerns Jacobians split over ℚ. Every other group with 7-torsion and a 2-primary subgroup of order at least
+    eight is impossible for them, for example <span class="m">[112]</span>, <span class="m">[4,28]</span>,
+    <span class="m">[2,84]</span> and <span class="m">[7,56]</span>. These groups have no census rows. With the bound of
+    11 November 2026 below, a genus-2 Jacobian whose torsion group is one of them is geometrically simple.
+    <strong>No existence claim is made for [56], [2,28] or [2,56].</strong> The split-over-ℚ case of the census group
+    <a href="group.html?g=2.28">[2,28]</a> remains open.</p>
+  <p>For surfaces simple over ℚ the theorem is not new. At ℓ = 7 it is the bound of 11 November 2026 below, and the
+    census already excluded <a href="group.html?g=2.2.14">[2,2,14]</a> for all geometrically split Jacobians. The proof
+    is independent of the earlier ones and uses no computer calculation. Two arguments show that the
+    endomorphisms of a non-CM geometric square are defined over a field of degree at most two: a determinant
+    congruence on the 2-adic Tate module, and a character on the ℓ-torsion.
+    The torsion of elliptic curves over quadratic fields then rules out surfaces simple over ℚ, and a point count at 3
+    rules out CM squares.</p>
+  <p><a href="proofs/geometric-8l-splitting.html">Read the complete proof</a>, or download its
+    <a href="data/knowledge/sources/geometric_8l_splitting.pdf">PDF</a> and
+    <a href="data/knowledge/sources/geometric_8l_splitting.tex">LaTeX source</a>.</p>
   <h3>7-torsion and the 2-primary part for Jacobians simple over ℚ</h3>
   <p>A principally polarized abelian surface over ℚ that is <strong>simple over ℚ but geometrically
     split</strong> has rational 2-primary torsion of order at most four if it has a rational point of
@@ -218,7 +239,8 @@
     “geometrically split, simple over ℚ” column. Its split-over-ℚ case remains open.
     This theorem alone leaves <span class="m">[28]</span> and <span class="m">[2,14]</span> open in the
     ℚ-simple geometrically split class; the sharper bound below excludes them. It makes no exclusion claim
-    for geometrically simple Jacobians.</p>
+    for geometrically simple Jacobians. The <a href="proofs/geometric-8l-splitting.html">proof of 12 December 2026</a>
+    above proves the same bound again, without computer calculation.</p>
   <p><a href="proofs/qsimple-228-obstruction.html">Read the complete proof</a>, or download its
     <a href="data/knowledge/sources/qsimple_228_obstruction.pdf">PDF</a> and
     <a href="data/knowledge/sources/qsimple_228_obstruction.tex">LaTeX source</a>.

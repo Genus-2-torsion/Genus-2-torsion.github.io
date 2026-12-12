@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12 14:07 UTC",
+  "generated": "2026-12-12 22:18 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -10159,7 +10159,8 @@
             "QSimple63Obstruction",
             "Geometric2639Obstruction",
             "Faltings1983",
-            "KenkuMomose1988"
+            "KenkuMomose1988",
+            "GeometricLargePrimeSplitting"
           ],
           "proof_url": "proofs/qsimple-228-obstruction.html"
         }
@@ -14257,7 +14258,8 @@
             "QSimple2214Obstruction",
             "QSimple63Obstruction",
             "KenkuMomose1988",
-            "SerreTate1968"
+            "SerreTate1968",
+            "GeometricLargePrimeSplitting"
           ],
           "proof_url": "proofs/qsimple-2214-obstruction.html"
         }
@@ -14279,6 +14281,7 @@
             "QSimple63Obstruction",
             "KenkuMomose1988",
             "SerreTate1968",
+            "GeometricLargePrimeSplitting",
             "QSplitTwoRankObstruction",
             "Mazur1977"
           ],

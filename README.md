@@ -125,6 +125,12 @@ shows that on such surfaces rational 7-torsion forces at most two rational point
 This makes [28] and [2,14] impossible in the **geometrically split, simple over ℚ** class; both have
 split-over-ℚ examples, so their combined split infinitude grades are unchanged (open for [28], exact
 for [2,14]).
+If 8ℓ divides the rational torsion order of a principally polarized, geometrically split abelian surface for a
+prime ℓ ≥ 7, the surface is split over ℚ and its torsion is [56], [2,28] or [2,56]
+(`proofs/geometric-8l-splitting.html`, with PDF/LaTeX, 12 December 2026). For surfaces simple over ℚ this is a
+second, computer-free proof of the bound of 11 November. In the split-over-ℚ class it excludes every other group
+with 7-torsion and 2-primary order at least eight, such as [112], [4,28], [2,84] and [7,56]. None of these has a
+census row, so `exclusions.html` records them. The split-over-ℚ case of [2,28] stays open.
 Rational torsion containing (ℤ/3)² forces at most four rational points of 2-power order on such
 surfaces (`proofs/qsimple-612-obstruction.html`, with PDF/LaTeX and a Magma certificate). This makes
 [6,12], [3,24] and [2,6,6] impossible in the **geometrically split, simple over ℚ** class; all three

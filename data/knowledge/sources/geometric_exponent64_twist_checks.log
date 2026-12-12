@@ -1,0 +1,33 @@
+disc f = -2048 [ <2, 11> ]
+RankBounds J: 0 0
+2-Selmer group: 
+Abelian Group isomorphic to Z/2 + Z/2
+Defined on 2 generators in supergroup:
+    $.1 = $.3 + $.4 + $.6 + $.7
+    $.2 = $.1 + $.4 + $.7
+Relations:
+    2*$.1 = 0
+    2*$.2 = 0
+Mapping from: Abelian Group isomorphic to Z/2 + Z/2
+Defined on 2 generators in supergroup:
+    $.1 = $.3 + $.4 + $.6 + $.7
+    $.2 = $.1 + $.4 + $.7
+Relations:
+    2*$.1 = 0
+    2*$.2 = 0 to Univariate Quotient Polynomial Algebra in $.1 over Rational Field
+with modulus $.1^5 - 2*$.1^4 - 2*$.1^2 - $.1 given by a rule
+J(Q)_tors: [ 2, 2 ]
+[ (1, 0, 0), (x, 0, 1), (x^2 + 1, 0, 2), (x^2 - 2*x - 1, 0, 2) ]
+p = 3 #C(F_p) = 2 #C(F_p^2) = 10 #J(F_p) = 4
+p = 5 #C(F_p) = 8 #C(F_p^2) = 26 #J(F_p) = 40
+C(Q) by Chabauty0: {@ (0 : 0 : 1), (1 : 0 : 0) @}
+IsIsomorphic(C, QuadraticTwist(C16, -1)): true Mapping from: CrvHyp: C to Hyperelliptic Curve defined by y^2 = -x^5 - 2*x^4 - 2*x^2 + x over Rational Field
+with equations : 
+$.3
+$.2
+$.1
+and inverse
+-$.3
+-$.2
+-$.1
+TWIST_CHECKS_DONE

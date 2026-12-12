@@ -76,6 +76,13 @@ The page `exclusions.html` lists six further exact groups of order 256 excluded 
 They have no census rows. `QSPLIT_ORDER256_EXCLUSIONS` records them in `pipeline/knowledge.py`
 so the build also rejects any future contradictory entry. The theorem makes no existence
 claim for the three rank-four groups of order 256 that it does not exclude.
+Two proofs of 12 December 2026 (`proofs/geometric-order-256-obstruction.html` and
+`proofs/geometric-exponent-64-obstruction.html`, with PDF/LaTeX, a Python descent check and a Magma certificate)
+extend five of these exclusions, [16,16], [8,32], [2,8,16], [2,2,64] and [4,64], to Jacobians simple over ℚ but
+split over ℚ̄ (`GEOMETRIC_ORDER256_EXCLUSIONS` and the exponent-64 rule in `pipeline/knowledge.py`). They also exclude
+[2,2,4,12] for Jacobians split over ℚ (its ℚ-simple case is the 3-torsion bound), and show that a rational point of
+order 64 on a geometrically split Jacobian forces full torsion [64] or [2,64], so [128] is impossible on both sides.
+[2,4,32] remains open for Jacobians simple over ℚ.
 The groups [17], [22], [23], [26], [29], [31], [33], [34], [39], [55], [2,22], and [2,26] are excluded
 for all **geometrically split** abelian surfaces over ℚ. Complete proofs and downloadable LaTeX
 are available from `proofs/geometric-17-obstruction.html`, `proofs/geometric-22-obstruction.html`,

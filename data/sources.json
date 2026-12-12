@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29 09:24 UTC",
+  "generated": "2026-12-12 14:07 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -83,6 +83,22 @@
       "url": "proofs/qsplit-order-256-obstruction.html",
       "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks"
     },
+    "Geometric256Obstruction": {
+      "short": "geometric [16,16], [8,32], [2,8,16], [2,2,4,12] exclusion proof (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Rational 8-torsion pairs on geometrically split abelian surfaces, census proof of 12 December 2026. A principally polarized abelian surface over Q (polarization over Q) that is geometrically split has no rational torsion subgroup containing [16,16], [8,32], [2,8,16] or [2,2,4,12]. For surfaces simple over Q, two independent rational points of order 8 force a trace congruence on T_2A, the endomorphism field is then Q(i), the non-CM square is excluded by Tate curves at 3, and the two conjugate elliptic factors over Q(i) (torsion classification over Q(i)) leave no room for the three groups of order 256; [2,2,4,12] follows from the 3-torsion bound in that class. For surfaces split over Q, the order-256 groups are the census order-256 theorem and [2,2,4,12] follows from Mazur's theorem, which forces a rational point of order 8.",
+      "url": "proofs/geometric-order-256-obstruction.html",
+      "used_for": "impossibility of [16,16], [8,32] and [2,8,16] in the geometrically split, simple-over-ℚ class (the split-over-ℚ class is the order-256 theorem), and of [2,2,4,12] in the split-over-ℚ class (the ℚ-simple class is the 3-torsion bound); none of these groups has a census row"
+    },
+    "GeometricExponent64Obstruction": {
+      "short": "geometric exponent-64 and [2,2,64], [4,64], [128] exclusion proof (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Two more exclusions for geometrically split abelian surfaces, census proof of 12 December 2026. A principally polarized abelian surface over Q (polarization over Q) that is geometrically split has rational 2-primary torsion of exponent at most 64, and if it has a rational point of order 64 its full rational torsion group is [64] or [2,64]; in particular [2,2,64], [4,64] and [128] are impossible. For surfaces simple over Q the elliptic factors are conjugate over a quadratic field and no curve in their isogeny classes has a point of order 16 (Bruin-Najman); [2,2,64] then follows from a determinant relation for the gluing, and [4,64] from a 2-descent showing that the -1 twist of X_1(16) has Mordell-Weil group J[2](Q), with a Python and an independent Magma certificate.",
+      "url": "proofs/geometric-exponent-64-obstruction.html",
+      "used_for": "impossibility of [2,2,64] and [4,64] in the geometrically split, simple-over-ℚ class (the split-over-ℚ class is the order-256 theorem), and of [128] and of every group with a point of order 64 other than [64] and [2,64] in both geometrically split classes; none of these groups has a census row"
+    },
     "QSplitConditions": {
       "short": "necessary conditions for the open split-over-ℚ groups (2026)",
       "year": 2026,
@@ -111,6 +127,13 @@
       "cite": "N. Bruin and K. Doerksen, The arithmetic of genus two curves with (4,4)-split Jacobians, Canad. J. Math. 63 (2011).",
       "url": "https://arxiv.org/abs/0902.3480",
       "used_for": "Section 2, especially Proposition 2.8 and Lemma 2.6: complementary elliptic curves and gluing along an anti-isometry in a principally polarized abelian surface"
+    },
+    "BruinNajman2017": {
+      "short": "Bruin–Najman 2017",
+      "year": 2017,
+      "cite": "P. Bruin, F. Najman, Fields of definition of elliptic curves with prescribed torsion, Acta Arith. 181 (2017), 85–95 (arXiv:1607.05394).",
+      "url": "https://arxiv.org/abs/1607.05394",
+      "used_for": "Theorem 1.1: every elliptic curve over a quadratic field with a point of order 16 is a base change of an elliptic curve over Q; used in the geometric exponent-64 exclusion"
     },
     "Mazur1977": {
       "short": "Mazur 1977",

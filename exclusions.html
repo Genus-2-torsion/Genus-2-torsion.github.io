@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exclusions beyond the census — Torsion of genus 2 Jacobians over ℚ</title>
-  <meta name="description" content="Torsion exclusions beyond the genus-2 census: the exact rational torsion primes of geometrically split genus-2 Jacobians, the 19-torsion and 11-torsion theorems, the [3,15] obstruction and seven exclusions at orders 80, 160 and 192 for all geometrically split Jacobians, six order-256 groups for Jacobians split over Q, the 7-torsion/2-primary bounds, the (ℤ/3)²/2-primary bound, the 3-torsion/2-primary bound, the 5-torsion/2-rank bound, the 5-torsion/2-primary bound and the 45-torsion obstruction for geometrically split Jacobians simple over Q.">
+  <meta name="description" content="Torsion exclusions beyond the genus-2 census: the exact rational torsion primes of geometrically split genus-2 Jacobians, the 19-torsion and 11-torsion theorems, the [3,15] obstruction and seven exclusions at orders 80, 160 and 192 and seven at orders 128, 192 and 256 for all geometrically split Jacobians, the exponent bound 64 for their 2-primary torsion, six order-256 groups for Jacobians split over Q, the 7-torsion/2-primary bounds, the (ℤ/3)²/2-primary bound, the 3-torsion/2-primary bound, the 5-torsion/2-rank bound, the 5-torsion/2-primary bound and the 45-torsion obstruction for geometrically split Jacobians simple over Q.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
@@ -12,7 +12,7 @@
 <main>
   <div class="page-nav"><a href="index.html">groups</a><span class="sep">›</span>exclusions beyond the census</div>
   <h2>Exclusions beyond the census</h2>
-  <p class="src">4 December 2026</p>
+  <p class="src">12 December 2026</p>
   <p>The census lists groups with recorded curves. This page collects restrictions on rational torsion
     that also apply to groups beyond the census.</p>
   <h3 id="modular-quotients-200">Genus-2 quotients of <i>X</i>₁(<i>N</i>) for <i>N</i> ≤ 200</h3>
@@ -135,6 +135,46 @@
   <p><a href="proofs/geometric-80-160-192-obstruction.html">Read the complete proof and verified computations</a>
     or download the <a href="data/knowledge/sources/geometric_seven_exclusions.pdf">PDF</a> and
     <a href="data/knowledge/sources/geometric_seven_exclusions.tex">LaTeX source</a>.</p>
+  <h3 id="geometric-128-192-256">Seven exclusions at orders 128, 192 and 256 for all geometrically split Jacobians</h3>
+  <p>A genus-2 Jacobian over ℚ whose rational torsion <em>contains</em> any of the following groups must
+    be <strong>geometrically simple</strong>. Whether a geometrically simple Jacobian realizes
+    any of these groups remains open.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th scope="col">Order</th><th scope="col">Excluded groups</th><th scope="col">Split over ℚ</th><th scope="col">Simple over ℚ, split over ℚ̄</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">128</th><td><span class="m">[128]</span></td><td><a href="proofs/geometric-exponent-64-obstruction.html">new</a></td><td><a href="proofs/geometric-exponent-64-obstruction.html">new</a></td></tr>
+        <tr><th scope="row">192</th><td><span class="m">[2,2,4,12]</span></td><td><a href="proofs/geometric-order-256-obstruction.html">new</a></td><td><a href="proofs/qsimple-96-obstruction.html">3-torsion bound</a></td></tr>
+        <tr><th scope="row">256</th><td><span class="m">[16,16]</span>, <span class="m">[8,32]</span>, <span class="m">[2,8,16]</span></td><td><a href="proofs/qsplit-order-256-obstruction.html">order-256 theorem</a></td><td><a href="proofs/geometric-order-256-obstruction.html">new</a></td></tr>
+        <tr><th scope="row">256</th><td><span class="m">[2,2,64]</span>, <span class="m">[4,64]</span></td><td><a href="proofs/qsplit-order-256-obstruction.html">order-256 theorem</a></td><td><a href="proofs/geometric-exponent-64-obstruction.html">new</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The second proof also shows that on a principally polarized, geometrically split abelian surface over ℚ the
+    rational 2-primary torsion has exponent at most 64, and that a rational point of order 64 forces the
+    <em>full</em> rational torsion group to be <span class="m">[64]</span> or <span class="m">[2,64]</span>.
+    Every group with a point of order 128, and every group with a point of order 64 other than these two,
+    such as <span class="m">[2,128]</span> or <span class="m">[192]</span>, is therefore impossible for
+    geometrically split Jacobians. <strong>No existence claim is made for [64] or [2,64].</strong></p>
+  <p>For surfaces simple over ℚ, two independent rational points of order 8 give a trace congruence on the
+    2-adic Tate module that forces the elliptic factors to be defined over ℚ(<i>i</i>), and a quadratic field in the
+    exponent-64 case. The proofs then use the torsion of elliptic curves over quadratic fields and, for
+    <span class="m">[4,64]</span>, a 2-descent showing that the quadratic points of a twist of
+    <i>X</i>₁(16) have rational abscissa. The first note also proves that <span class="m">[2,2,8,8]</span>
+    is impossible for surfaces simple over ℚ, restricts <span class="m">[2,2,4,8]</span> in that class,
+    and gives necessary conditions for five open split-over-ℚ rows, among them <span class="m">[2,2,18]</span>.
+    The second gives necessary conditions for <span class="m">[2,4,32]</span>, which remains open for
+    surfaces simple over ℚ.</p>
+  <p><a href="proofs/geometric-order-256-obstruction.html">Read the proof for [16,16], [8,32], [2,8,16] and [2,2,4,12]</a>
+    or download the <a href="data/knowledge/sources/geometric_order256_obstruction.pdf">PDF</a> and
+    <a href="data/knowledge/sources/geometric_order256_obstruction.tex">LaTeX source</a>.
+    <a href="proofs/geometric-exponent-64-obstruction.html">Read the proof for [2,2,64], [4,64] and [128]</a>
+    or download the <a href="data/knowledge/sources/geometric_exponent64_obstruction.pdf">PDF</a> and
+    <a href="data/knowledge/sources/geometric_exponent64_obstruction.tex">LaTeX source</a>.
+    Its descent is checked by a <a href="data/knowledge/sources/geometric_exponent64_checks.py">Python script</a>
+    (<a href="data/knowledge/sources/geometric_exponent64_checks.log">log</a>) and an independent
+    <a href="data/knowledge/sources/geometric_exponent64_twist_checks.m">Magma certificate</a>
+    (<a href="data/knowledge/sources/geometric_exponent64_twist_checks.log">log</a>).</p>
   <h3>Six groups excluded for Jacobians split over ℚ</h3>
   <p>If a principally polarized abelian surface over ℚ is isogenous over ℚ to a product of elliptic
     curves and its rational torsion has order 256, then all of its 2-torsion is rational.
@@ -160,8 +200,9 @@
     and a matrix argument uniform in the gluing degree. Supplementary
     <a href="data/knowledge/sources/qsplit_order256_matrix_checks.py">exact matrix checks</a>
     and their <a href="data/knowledge/sources/qsplit_order256_matrix_checks.log">log</a> are included.</p>
-  <p>This result makes no exclusion claim for <strong>geometrically simple</strong> Jacobians or
-    for Jacobians that are <strong>simple over ℚ but split over ℚ̄</strong>.</p>
+  <p>This result makes no exclusion claim for <strong>geometrically simple</strong> Jacobians. For Jacobians that
+    are <strong>simple over ℚ but split over ℚ̄</strong>, the <a href="#geometric-128-192-256">exclusions of
+    12 December 2026</a> above cover five of the six groups; <span class="m">[2,4,32]</span> remains open in that class.</p>
   <h3>What the order-256 theorem leaves open</h3>
   <p>The three groups of order 256 left by the theorem and the Weil pairing are
     <span class="m">[2,2,2,32]</span>, <span class="m">[2,2,4,16]</span>, and

@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Two more exclusions for geometrically split abelian surfaces}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\cc}[2]{\href{https://genus-2-torsion.github.io/proofs/#1.html}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\DeclareTextSymbolDefault{\textsection}{OMS}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two more exclusions for geometrically\\[4pt] split abelian surfaces\par}
+\medskip
+{\small Research note \quad 12 December 2026}
+\end{center}
+
+Write $[d_1,\ldots,d_s]=\bigoplus_j\Z/d_j\Z$. Let $A/\Q$ be a principally polarized abelian surface, with polarization over $\Q$, geometrically isogenous to a product of elliptic curves. Put $G=A(\Q)[2^\infty]$ and $N=|A(\Q)_{\tors}|$.
+
+\begin{theorem}\label{main}
+The group $A(\Q)$ contains neither of the groups
+\[
+  \boxed{[2,2,64],\qquad [4,64].}
+\]
+Moreover, if $A(\Q)$ contains a point of order $64$, then the \emph{full} rational torsion group is either $[64]$ or $[2,64]$. In particular $[128]$ is impossible.
+\end{theorem}
+
+The \href{https://genus-2-torsion.github.io/exclusions.html}{census} excludes the two displayed groups for surfaces split over $\Q$ \cite{C256}. We prove the exclusions also for surfaces simple over $\Q$. In particular they hold for every geometrically split genus-two Jacobian over $\Q$. We also obtain necessary conditions for $[2,4,32]$ in Section 5. We make no existence claim for either group with a $64$-point.
+
+The proof uses Mazur's theorem, the classification of torsion over quadratic fields \cite{KKM}, \cite[Theorem~1.1]{BN} and \cite{ST}. The split-over-$\Q$ case of the two displayed groups also uses \cite{C256}. The assertion about $[128]$ uses neither \cite{C256} nor Sections 4--7, nor the accompanying computations.
+
+\section*{1. Reduction to elliptic curves}
+If $E\subset A$ is an elliptic subvariety over a field $k$, let $F$ be its polarized complement. The dual of the inclusion of $E$, using the principal polarizations, is a surjection $\pi_E:A\to E$ with connected kernel $F$. Likewise $\ker\pi_F=E$. In particular
+\[
+ |A(k)_{\tors}|\ \mid\ |E(k)_{\tors}|\,|F(k)_{\tors}| \tag{1}
+\]
+for a number field $k$, and the exponent divides the product of the exponents. The addition map $E\times F\to A$ has kernel the graph of an anti-isometry $E[n]\to F[n]$, where the restricted polarizations are $[n]$. Indeed the kernel of the pullback polarization is $E[n_E]\times F[n_F]$ and the kernel of addition is maximal isotropic and meets each factor trivially. Comparing orders gives $n_E=n_F=n$ and the graph description.
+
+If $A$ splits over $\Q$, take $k=\Q$. Mazur's theorem gives $|G|\le256$ and $\exp G\le64$. A $64$-point requires both factors to have $8$-points, hence neither has odd torsion. If $|G|=256$, both factors have torsion $[2,8]$ and $N=256$. Then $A[2]$ is rational by \cite[\S3]{C256}, excluding both groups by their $2$-ranks. This proves the theorem in this case.
+
+Henceforth $A$ is simple over $\Q$. Every assertion concerns a surface with a rational point of order $64$, so $|G|\ge64$. If $N=64$, that point generates $A(\Q)_{\tors}\simeq[64]$, which is allowed. It therefore suffices to treat $|G|\ge64$ and $N\ge128$; the two displayed groups have $N\ge256$ and $[128]$ has $N\ge128$. The Weil bound $(1+\sqrt3)^4<64$ rules out potentially good reduction at $3$. Indeed good reduction can then be attained over a totally ramified extension \cite{ST}, where $G$ still injects into the special fibre over $\F_3$. In particular a geometric square of a CM elliptic curve is impossible.
+\newpage
+\section*{2. The field of definition in the non-CM square case}
+If the two geometric factors are nonisogenous, there are exactly two elliptic subvarieties. They are complementary and exchanged over a quadratic field $K$. We now prove that in the remaining case, a non-CM square, all geometric endomorphisms are defined over a quadratic field. We include the details to make clear the bound needed here. The argument develops the involution calculation of \cite{C96}.
+
+Let $L$ be the minimal field of definition of all geometric endomorphisms. Its Galois group $\Gamma$ embeds in $\mathrm{PGL}_2(\Q)$ by the action on $\End^0(A_{\Qb})=M_2(\Q)$. It is nontrivial by simplicity. For $g\in G_\Q=\Gal(\Qb/\Q)$ write $p=\chi_2(g)$ for its cyclotomic character. Then
+\[
+                         |G|\mid \det(1-g\mid T_2A) \quad\text{in }\Z_2. \tag{2}
+\]
+This follows by choosing a basis adapted to the fixed finite subgroup of $V_2A/T_2A$.
+
+An element $\gamma\in\Gamma$ acts by conjugation by $R\in\mathrm{GL}_2(\Q)$. A lift $g$ acts on $V_2A$ as $R\otimes B$, with $B\in\mathrm{GL}_2(\Q_2)$, by the centralizer of the matrix algebra. Here $V_2A=T_2A\otimes_{\Z_2}\Q_2$. We have
+\[
+                              \det B=p/|\det R|.
+\]
+Indeed an isogeny from a square identifies the polarization with a positive definite rational symmetric form on the multiplicity space tensored with the elliptic alternating form. The similitude factor of $R$ for the former is positive and equals $|\det R|$ by determinants.
+
+\noindent\textbf{Elements of order greater than two.}
+For such an element, $r=(\tr R)^2/\det R$ is $1,2$ or $3$, since it is $2+\zeta+\zeta^{-1}$ for a root of unity $\zeta\ne\pm1$ and is rational. Also $\det R>0$. With $a=\tr(g\mid V_2A)$ and $\Delta=\det(1-g)$, expansion gives
+\[
+ 4r\Delta=(2a-r(1+p))^2+r(4-r)(p-1)^2 .
+\]
+Indeed the middle coefficient of the characteristic polynomial is $a^2/r+(r-2)p$, by taking products of the four eigenvalues in pairs.
+
+For $r=1,3$ a sum $x^2+3y^2$ has valuation at most $2\min(v_2(x),v_2(y))+2$, by reduction modulo $8$ after scaling. For $r=2$ use $x^2+(2y)^2$, of valuation at most $2v_2(2y)+1$. Since $64\mid|G|$, (2) gives $64\mid\Delta$, and this forces $p\equiv1\bmod8$ on the entire coset of lifts, so $\Q(\zeta_8)\subset L$. Indeed the ratio of two such lifts runs over $G_L$.
+
+A cyclic group has no Klein four quotient. In a dihedral group with such a quotient the cyclic rotation subgroup must have even order and map nontrivially to it. Its generator would have order greater than two and act trivially on $\Q(\zeta_8)$, a contradiction. Here we used that a finite subgroup of $\mathrm{PGL}_2(\mathbb R)$ is cyclic or dihedral, also immediate here from the positive definite form. Thus $\Gamma$ has exponent two and is $C_2$ or $C_2^2$.
+\newpage
+\noindent\textbf{Eliminating the Klein four group.}
+Suppose $\Gamma=C_2^2$. For each nontrivial $\gamma$ choose $R_\gamma^2=c_\gamma I$ with $c_\gamma$ a signed squarefree integer. Distinct representatives anticommute. Indeed they commute up to sign, and the trace-zero part of the centralizer of either one is only a line. Thus the product of the three $c_\gamma$ is a negative square, since $(R_1R_2)^2=-c_1c_2 I$ for two distinct representatives. As $\tr R_\gamma=0$, the same tensor calculation gives
+\[
+             \Delta=(1+\operatorname{sgn}(c_\gamma)p)^2-c_\gamma w^2,
+                    \qquad w=\tr B\in\Z_2. \tag{3}
+\]
+Integrality follows from the formula and $v_2(c_\gamma)\le1$.
+
+Call a class exceptional here if $c_\gamma$ is even or $c_\gamma\equiv3\bmod4$. There is at least one such class by the product relation. For such a class, $64\mid x^2-c_\gamma w^2$ (which holds for $x=1+\operatorname{sgn}(c_\gamma)p$, since $64\mid\Delta$ by (2)) implies $8\mid x$. Indeed divisibility by $4$ forces $x,w$ even, and one repeats after dividing by $4$. Thus $p\equiv-\operatorname{sgn}(c_\gamma)\bmod8$ on the whole coset. It follows that $L=\Q(\zeta_8)$ by degrees. Label the nonidentity elements by $3,5,7$ via their actions on $\zeta_8$. Only $7$ can be exceptional, and $c_7>0$. In particular $c_3,c_5$ are odd and $1\bmod4$.
+
+We use the following local observation at $\ell=3,5,7$. If $A$ does not have potentially good reduction at $\ell$, then $c_\ell=\pm1$. In fact, take an elliptic subvariety $E$ over $L$ and a lift $g$ of Frobenius in a decomposition group at $\ell$. All elliptic subvarieties and homomorphisms between them are defined over $L$, by taking images of endomorphisms and using the rational isogeny projections. Since $A_L$ is isogenous to $E^2$ and does not have potentially good reduction at $\ell$, the curve $E$ has potentially multiplicative reduction there. The curves $E,E^g$ have equal negative valuations of $j$, since $g$ preserves the place. An $L$-isogeny $u:E\to E^g$ has square degree. To see this, factor it geometrically into prime-degree isogenies. On Tate curves an isogeny of prime degree $l$ multiplies the valuation of $j$ by $l$ or $1/l$, by the description of cyclic subgroups of the Tate uniformization. (Equivalently, a cyclic isogeny of degree $ab$ whose kernel meets $\mu_{ab}$ in a group of order $a$ multiplies it by $a/b$, and a general isogeny is $[m]$ times a cyclic one.) Each prime must therefore occur an even number of times.
+
+On $\Hom^0(E,A)$ the operator $h\mapsto g(h)u$ implements the same conjugation as $R_\ell$. Its square is composition with $g(u)u=[\pm\deg u]$, since $g^2$ fixes $L$ and $E$ has no CM. This proves the observation since two matrices inducing the same conjugation differ by a rational scalar.
+
+At $3$ the observation gives $c_3=1$. If $5\nmid N$, the prime-to-$5$ torsion has size $N\ge128>(1+\sqrt5)^4$, so $c_5=1$ as well, contradicting $c_7>0$ and the product relation. If $5\mid N$, the prime-to-$7$ torsion has size at least $320>(1+\sqrt7)^4$. Thus $c_7=1$ and the product relation forces $c_5=-1$, again impossible. This leaves only $\Gamma=C_2$.
+\newpage
+\section*{3. What equality forces over the quadratic field}
+In either case we now have complementary elliptic subvarieties $E,F$ over a quadratic field $K$. In the square case take $K=L$. No elliptic curve over $K$ mapping nontrivially to $A_K$ can be a base change from $\Q$. Indeed, given such a map from a base change, add it to its conjugate. The sum is defined over $\Q$ and nonzero, since the image of the conjugate map is the conjugate of the image, which differs from the image by simplicity. In particular no elliptic curve in either $K$-isogeny class has a $K$-point of order $16$, by Bruin--Najman \cite{BN}.
+
+The classification over quadratic fields \cite{KKM} now yields
+\[
+  |E(K)[2^\infty]|\le16,\qquad \exp E(K)[2^\infty]\le8,
+\]
+and similarly for $F$. Thus $|G|\le256$ and $\exp G\le64$ by (1). If $64\mid\exp G$ then both factors have points of order $8$, so neither has odd torsion by the same list. Hence $N=|G|$. From now on assume $|G|=256$ and $\exp G\ge32$. In the nonisogenous case we have
+\[
+ A(K)[2^\infty]=G,\qquad E(K)[2^\infty]\simeq F(K)[2^\infty]\simeq[2,8]. \tag{4}
+\]
+In either case $A(K)[2^\infty]=G$, and both elliptic groups have order $16$ and are $[2,8]$ or $[4,4]$. In the nonisogenous case they are conjugate, so both must have exponent $8$. In the square case we may choose $E$ of exponent $8$, as at least one factor has exponent $8$. We dispose of this case now, without needing the type of the other factor.
+
+\noindent\textbf{The non-CM square.}
+Over $K$ the representation $V_2A$ is two copies of $V_2E$. For each $g\in G_K$, the characteristic polynomial of $g$ on $V_2E$ thus annihilates $T_2A$. Evaluating on a fixed point of order $32$ gives $32\mid\det(1-g\mid T_2E)$.
+
+Choose coordinates $\Lambda=T_2E=\Z_2^2$ in which the rational subgroup is $D^{-1}\Lambda/\Lambda$, $D=\operatorname{diag}(8,2)$. The matrices $M_g=(g-I)D^{-1}$ are integral with even determinant. Modulo $2$ they form a linear subspace, since $g\equiv I\bmod2$. Such a space of singular $2\times2$ matrices has a common kernel line or a common image line. Indeed two rank-one maps with distinct kernels and distinct images have invertible sum. If two kernels differ, their common image must then contain every image.
+
+A common kernel vector $v\ne0\bmod2$ would give an extra fixed point $D^{-1}v/2$. For a common image line take its preimage $\Lambda'\subset\Lambda$. Then $D^{-1}\Lambda/\Lambda'$ is fixed and has size $32$. Scaling by $1/2$ gives $32$ rational torsion points on the quotient of $E$ by $(\frac12\Lambda')/\Lambda$, contradicting the quadratic classification. This rules out the square. Notice that the argument only needs one elliptic factor with $[2,8]$ over $K$ and a point of order $32$ on $A(K)$.
+\newpage
+\section*{4. A determinant relation for the gluing}
+We are left with the nonisogenous case of (4). The images of the two elliptic $2$-primary groups in $A$ coincide since they are conjugate and pointwise rational. Write $T$ for this common subgroup. Then $8\mid n$ since $E\cap F=E[n]$ inside $A$.
+
+Put $q=2^{v_2(n)}$. Quotient $E\times F$ by just the graph on $E[q]$, obtaining $B$. The graph is stable under factor exchange with Galois action, as the $2$-primary part of the original kernel. The map $B\to A$ has odd degree and preserves the $2$-primary groups in question. Choose bases of $T_2E,T_2F$ matching via the graph modulo $q$, so the kernel consists of $(t,t)$ with $qt=0$. Choose the first basis adapted to $T$, and the second with exactly opposite Weil pairing, possible by rescaling by a unit $1\bmod q$. Thus in both factors $T=D^{-1}\Lambda/\Lambda$, where $D=\operatorname{diag}(8,2)$ and $\Lambda=\Z_2^2$. The images of $t$ in the two factors differ by a sign inside $B$.
+
+Following \cite{C256}, use additive coordinates on $B[2^\infty]$ with $x,z\in\Q_2^2/\Lambda$. The coordinate map is
+\[
+                 [X,Y]\longmapsto (x,z)=(qX,Y-X).
+\]
+The inverse uses any $X$ with $qX=x$ and takes $Y=X+z$. The projection to $x$ maps $G$ onto $T$ by (4), with kernel the second copy of $T$. Since $qX$ and $qY$ are conjugate as embedded points for a rational class, and both are rational in $B$, we have
+\[
+              qY=-x,\qquad qz=-2x,\qquad qG=2T. \tag{5}
+\]
+The last equality uses $q[X,Y]=[x,-x]=[2x,0]$.
+
+Choose rational lifts $(D^{-1}e_j,z_j)$ of the standard generators of $T$ and let $Z$ have columns representing $z_j$ in $\Q_2^2$. Since $D_{jj}z_j\in T$,
+\[
+ C=DZD\in M_2(\Z_2),\qquad qZ\equiv-2D^{-1}\pmod{M_2(\Z_2)}. \tag{6}
+\]
+The two lifts and the two generators of the kernel present $G$. The relations for the lifts are $D_{jj}$ times lift $j$ equal to column $j$ of $C$ in the kernel. These relations suffice by counting orders. In particular
+\[
+           \dim_{\F_2} G/2G=4-\operatorname{rank}_{\F_2}(C\bmod2). \tag{7}
+\]
+
+Let $\tau\in G_\Q$ act on the product by $(gX,hY)$ or by $(gY,hX)$. In both cases $h-g=qV$ with $V$ integral by stability of the graph. The determinants of $g,h$ are equal, both $\chi_2(\tau)$ in the first case and both $-\chi_2(\tau)$ in the second. Expanding $\det(g+qV)=\det g$ gives $\tr V\equiv0\bmod2$ since $g\equiv I\bmod2$ by rationality of the embedded $T$.
+\newpage
+In the first case the new $z$ is $Vx+hz$. In the second it is $Vx-gz$. Consequently, on putting $H=h$ or $H=-g$, respectively, rationality gives
+\[
+  VD^{-1}+(H-I)Z\ \in M_2(\Z_2),\qquad
+  M=(H-I)D^{-1}=\begin{pmatrix}a&b\\ c&d\end{pmatrix}\in M_2(\Z_2).
+\]
+Here $H$ acts trivially on $T$ because it describes the action on the kernel of the $x$-projection on $G$. Multiplying on the right by $D$ proves
+\[
+              \boxed{\tr(MC)\equiv0\bmod2.} \tag{8}
+\]
+In particular $d\equiv(\det H-1)/2\bmod2$. In the exchange case $\det H=-\chi_2(\tau)$, a sign that matters below.
+
+\section*{5. Applying the relation}
+\noindent\textbf{The group $[2,4,32]$.}
+Here (5) forces $q=8$. Then (6) gives $C_{11}\equiv-2\bmod8$ and both off-diagonal entries even. By (7), $C_{22}$ is odd. Thus (8) gives $d\equiv0\bmod2$, i.e.\ $\det H\equiv1\bmod4$. On $G_K$ this forces $K=\Q(i)$. For elements exchanging the factors the negative sign makes the condition consistent. Consequently any such example must have
+\[
+  K=\Q(i),\quad v_2(n)=3,\quad E(K)_{\tors}=F(K)_{\tors}=[2,8]
+\]
+up to isomorphism, with the factors geometrically nonisogenous. This is only a restriction. The rationally split case is excluded in \cite{C256}.
+
+\medskip
+\noindent\textbf{A point of order $64$.}
+We still have $|G|=256$. Now $q=16$ by (5), and (6) gives $C_{11}\equiv-1\bmod4$. Write
+\[
+ C\equiv\begin{pmatrix}1&v\\u&w\end{pmatrix}\pmod2,\qquad
+                  a+ub+vc+wd=0\quad\text{in }\F_2. \tag{9}
+\]
+Restrict to $\tau\in G_K$, so $H$ acts on $F$. Put $P=e_1/8$ and $U=e_2/2$ in $F(K)$, and take $P'=P+uU$, $U'=U+v(4P)$. The Kummer cocycles for halves of $P,U$ in the basis $4P,U$ of $F[2]$ are the columns of $M\bmod2$. Thus the character obtained by pairing the Kummer cocycle of $P'$ with $U'$ is, in additive notation,
+\[
+              a+ub+vc+uvd=(w+uv)d. \tag{10}
+\]
+Here $d$ is the quadratic character of $-1$ over $K$ by the determinant formula.
+
+If the character in (10) is trivial, a half of $P'$ maps to a $K$-point of order $16$ on $F/\langle U'\rangle$, since $4P'\ne U'$. This was excluded in Section 3. In particular $[2,2,64]$ is impossible, as (7) gives $w+uv=0$. For $[4,64]$, the remaining possibility is the nontrivial character of $-1$.
+\newpage
+\section*{6. The character of $-1$}
+We now convert (10) into a quadratic point on a genus-two curve. The standard halving criterion on a split cubic says that a point is twice a rational point precisely when its three root differences are squares, using the usual limiting convention at a root. Pairing its Kummer class with a nonzero $2$-point gives the square class of the corresponding root difference. These formulas follow from the functions $x-e$ with divisor $2(e,0)-2\infty$.
+
+Since $4P'$ is divisible by $2$, we can write
+\[
+ F:\quad y^2=x(x+\alpha^2)(x+\beta^2),\qquad
+ 4P'=(0,0),\qquad U'=(-\alpha^2,0).
+\]
+Choose signs so that $x(2P')=\alpha\beta$ by duplication. Since $2P'$ is divisible by $2$, the three quantities $\alpha\beta,\alpha(\alpha+\beta),\beta(\alpha+\beta)$ are squares. Thus $\alpha=\lambda r^2,\ \beta=\lambda s^2,\ r^2+s^2=t^2$ for some nonzero elements of $K$. Dividing the coordinates by $\lambda^2,\lambda^3$ removes $\lambda$ by a $K$-isomorphism.
+
+In these coordinates the square roots of the three differences at $2P'$ can be taken to be $rs,rt,st$ up to signs. The halving formula gives, for suitable signs of $r,s,t$,
+\[
+ x(P')+r^4=(rs+rt)(rt+st).
+\]
+Indeed the abscissas of the halves are $r^2s^2$ plus the sum of the three pairwise products of the signed square roots, as can be checked by duplication. A simultaneous sign change of all roots does not affect the abscissa, so the signs of $r,s,t$ suffice.
+
+Parametrize the conic by
+\[
+          (r,s,t)=k(2z,z^2-1,z^2+1),\qquad k\ne0.
+\]
+We have $t\ne s$ since $r\ne0$. Absorb $k$ by dividing the coordinates by $k^4,k^6$. Then
+\[
+ x(P')+r^4=4z^3(z^2+1)(z^2+2z-1).
+\]
+By (10) the left side has square class $-1$. Consequently there is a $K$-point with $X=-z$, $Y\ne0$ on
+\[
+       \mathcal C:\quad Y^2=f(X)=X(X^2+1)(X^2-2X-1). \tag{11}
+\]
+This is the $-1$ twist of the usual model $y^2=x(x^2+1)(x^2+2x-1)$ of $X_1(16)$ \cite[\S4]{BD} after changing the sign of the abscissa, since $f(-X)=-X(X^2+1)(X^2+2X-1)$.
+
+Lemma~\ref{twist} below forces $z\in\Q$. But the normalized equation of $F$ now has coefficients in $\Q$ and all coordinate changes were defined over $K$. This contradicts Section 3 and excludes $[4,64]$. Since the only abelian groups of order $256$ and exponent $64$ are the two just excluded, (1) and Section 3 also prove the full torsion assertion of Theorem~\ref{main}. \hfill$\square$
+
+\medskip
+\noindent\textbf{A restriction on $[2,64]$.}
+Suppose $G=[2,64]$ and $A$ is simple over $\Q$. At least one elliptic factor over $K$ has $[2,8]$ by (1) and the exponent bound, excluding the square by Section 3. Thus both have $[2,8]$. For $R\in G$ of order $64$, the point $8R$ belongs to both factors, so $8\mid n$.
+
+The two elliptic groups coincide inside $A$. Indeed $8R$ lies in $E\cap F$ and has order $8$, so $E(K)[2^\infty]=\langle 8R\rangle+E[2]$ and $F(K)[2^\infty]=\langle 8R\rangle+F[2]$, and $E[2]=F[2]$ inside $A$ since $2\mid n$. In fact $A(K)[2^\infty]=G$. Otherwise its order is $256$ and the calculation of (8)--(10) on $G_K$ applies with $K$-rational lifts. It needs no exchange relation (5), since $C_{11}$ must be odd just from the exponent $64$. If it were even all entries of $Z$ would have denominators dividing $32$. This gives the same contradiction as above. Thus both elliptic groups coincide in $G$, the image of the projection to $x$ is cyclic of order $8$, and $qG$ is twice that image by (5). Hence $q=16$.
+\newpage
+\section*{7. Quadratic points on the twist}
+\begin{lemma}\label{twist}
+For $\mathcal C$ in (11), its Jacobian $J$ satisfies $J(\Q)=J[2](\Q)\simeq[2,2]$. Every point over a quadratic field with $Y\ne0$ has rational abscissa.
+\end{lemma}
+\begin{proof}
+We give a small odd-degree $2$-descent \cite{Sch}. The algebra and the image of the variable are
+\[
+  \mathcal L=\Q\times\Q(i)\times\Q(\sqrt2),\qquad \theta=(0,i,1+\sqrt2).
+\]
+The map $X-\theta$ injects $J(\Q)/2J(\Q)$ into the norm kernel on square classes. Since $\operatorname{disc}(f)$ equals $-2^{11}$, all valuations at odd primes are even. Indeed the roots are distinct modulo odd primes and any negative valuation of an abscissa on the curve is even. This argument also applies to the norms from closed points by taking valuations before norm, using representatives off the branch locus.
+
+Both quadratic integer rings are principal, and the image consists of classes unramified outside $2$, so every class is represented by a triple of $2$-units. Their $2$-units are generated by $i,1+i$ and by $-1,1+\sqrt2,\sqrt2$, respectively. The rational component of a norm-kernel class is determined by the other two. Thus the global candidates are products of the following five triples, with exponents $0,1$.
+\[
+\begin{array}{c|rrr}
+ j & \Q & \Q(i)& \Q(\sqrt2)\\ \hline
+ 0&1&i&1\\
+ 1&2&1+i&1\\
+ 2&1&1&-1\\
+ 3&-1&1&1+\sqrt2\\
+ 4&-2&1&\sqrt2
+\end{array}
+\]
+Over $\Q_2$ both quadratic factors remain irreducible. Thus $J[2](\Q_2)$ has dimension two, as over $\Q$. The group $J(\Q_2)/2J(\Q_2)$ has dimension four, by the open subgroup isomorphic to $\Z_2^2$. The following four local images form a basis, with the appropriate multiple of $\infty$ subtracted in each row.
+\[
+\begin{array}{l|rrr}
+\text{divisor specified by }X& \Q_2 & \Q_2(i)&\Q_2(\sqrt2)\\ \hline
+ 0 &-1&-i&-1-\sqrt2\\
+ i,-i &1&2-2i&4+2\sqrt2\\
+ 1/4 &1&1-4i&-3-4\sqrt2\\
+ 1+2i,1-2i&5&4-2i&6
+\end{array}
+\]
+For a branch point with root $\alpha$, replace the vanishing component by $f'(\alpha)$, and multiply over the divisor. For the last two rows, $f(1/4)=-391/1024$ is a square in $\Q_2$ and $f(1+2i)=60$ is a square in $\Q_2(i)$ since $-60$ is a square in $\Q_2$. In the last row choose conjugate ordinates.
+\newpage
+For completeness, index each product by the sum of $2^j$ for the rows used, starting with $j=0$ in each table. No nonempty local product is a square in all three components. The complete list of equal local square classes is
+\[
+\begin{array}{c|rrrr}
+ \text{global index}&0&13&23&26\\
+ \text{local index}&0&1&3&2
+\end{array}
+\]
+These two assertions involve just $16$ and $32\cdot16$ tests. For each component divide out squares of a uniformizer, using $4,2i,2$, respectively, until the valuation is zero or one. Reject valuation one. For a unit, test whether the residue is a square modulo $8$ in the integer ring, sufficient by Hensel's lemma since $v(8)>2v(2)$. The accompanying \texttt{geometric\_exponent64\_checks.py} performs these tests with integer pairs. The Magma script \texttt{geometric\_exponent64\_twist\_checks.m} independently confirms that $J$ has rank $0$ and $J(\Q)=J[2](\Q)\simeq[2,2]$, the point counts below, and the twist relation with $X_1(16)$.
+
+Thus $|J(\Q)/2J(\Q)|\le4$. The rational $2$-rank is two, so the Mordell--Weil rank is zero. Direct enumeration gives
+\[
+\begin{array}{c|rrr}
+ p&\#\mathcal C(\F_p)&\#\mathcal C(\F_{p^2})&\#J(\F_p)\\ \hline
+ 3&2&10&4\\
+ 5&8&26&40
+\end{array}
+\]
+Here the third count is half the sum of the square of the first and the second, minus $p$, by the map $\operatorname{Sym}^2\mathcal C\to J$. Reduction at $3$ bounds the prime-to-$3$ torsion by $4$, and reduction at $5$ excludes $3$-torsion. Thus $J(\Q)=J[2](\Q)$.
+
+Finally, for a nonrational quadratic point $R$, the class $[R+R^\sigma-2\infty]$ is rational. The three nonzero classes have effective degree-two representatives given by the pairs with abscissas $\{0,\infty\}$, $\{i,-i\}$, $\{1+\sqrt2,1-\sqrt2\}$. Each is unique by Riemann--Roch, since only the canonical class moves. Thus if $Y(R)\ne0$ the divisor must be a hyperelliptic fibre, giving $X(R)=X(R^\sigma)$.
+\end{proof}
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{C256} Genus 2 torsion census, \cc{qsplit-order-256-obstruction}{Six exclusions at rational torsion order 256}, 11 Nov.\ 2026, \S3.
+\bibitem{C96} Genus 2 torsion census, \cc{qsimple-96-obstruction}{Rational 3-torsion and the 2-primary torsion of geometrically split abelian surfaces}, 15 Nov.\ 2026, Lemma 7 and Propositions 8--9 (background only).
+\bibitem{ST} J.-P.~Serre and J.~Tate, \href{https://wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf}{Good reduction of abelian varieties}, Ann. of Math. (2) \textbf{88} (1968), 492--517, \S2.
+\bibitem{BN} P.~Bruin and F.~Najman, \href{https://arxiv.org/abs/1607.05394}{Fields of definition of elliptic curves with prescribed torsion}, Acta Arith. \textbf{181} (2017), 85--95, Theorem~1.1.
+\bibitem{KKM} S.~Kamienny, M.~A.~Kenku and F.~Momose, quadratic torsion classification, as stated in \href{https://web.math.pmf.unizg.hr/~fnajman/torshyp.pdf}{F.~Najman, J. Number Theory \textbf{130} (2010), 1964--1968}, p.~1 of preprint.
+\bibitem{BD} B.~S.~Banwait and M.~Derickx, \href{https://arxiv.org/abs/2401.14514}{Torsion subgroups of elliptic curves over quadratic fields and a conjecture of Granville}, \S4.
+\bibitem{Sch} E.~F.~Schaefer, \href{https://www.sciencedirect.com/science/article/pii/S0022314X8571044X}{2-descent on the Jacobians of hyperelliptic curves}, J. Number Theory \textbf{51} (1995), 219--232.
+\end{thebibliography}
+\endgroup
+\end{document}
+

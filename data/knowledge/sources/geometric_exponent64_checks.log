@@ -1,0 +1,4 @@
+Matching (global, local) masks: [(0, 0), (13, 1), (23, 3), (26, 2)]
+p = 3: #C(F_p) = 2, #C(F_p^2) = 10, #J(F_p) = 4
+p = 5: #C(F_p) = 8, #C(F_p^2) = 26, #J(F_p) = 40
+All checks passed.

@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Rational 8-torsion pairs on geometrically split abelian surfaces}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\cc}[2]{\href{https://genus-2-torsion.github.io/proofs/#1.html}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Rational 8-torsion pairs on geometrically\\[4pt] split abelian surfaces\par}
+\medskip
+{\small Research note \quad 12 December 2026}
+\end{center}
+
+Write $[d_1,\ldots,d_s]=\bigoplus_j\Z/d_j\Z$. Throughout, $A/\Q$ is a principally polarized abelian surface, with polarization over $\Q$, and $G=A(\Q)[2^\infty]$. We call $A$ geometrically split if $A_{\Qb}$ is isogenous to a product of elliptic curves.
+
+\begin{theorem}\label{main}
+If $A$ is geometrically split, then $A(\Q)$ contains none of the groups
+\[
+  \boxed{[16,16],\qquad [8,32],\qquad [2,8,16],\qquad [2,2,4,12].}
+\]
+In particular a genus-two Jacobian over $\Q$ containing any one of these groups is geometrically simple.
+\end{theorem}
+
+The census \cite{C256} excludes the first three groups when $A$ splits over $\Q$. The work below treats the other case. For the last group the census \cite{C96} gives the case of surfaces simple over $\Q$, and Section~4 treats the split case with Mazur's theorem, as in the order-$192$ argument of \cite{C192}. We make no existence claim for geometrically simple surfaces.
+
+\section*{1. The trace of two fixed vectors}
+\begin{lemma}\label{trace}
+Suppose $[m,m]\subseteq A(\Q)$, with $m=8$ or $16$. For every $g\in G_{\Q}=\Gal(\Qb/\Q)$, with cyclotomic character $\chi=\chi_2(g)$, we have
+\[
+  \tr(g\mid T_2A)\equiv 2(1+\chi)\pmod m .
+\]
+Moreover, the $2$-adic Galois image is a pro-$2$ group.
+\end{lemma}
+\begin{proof}
+The two generators in $A[m]$ are independent modulo $2$, since their multiples by $m/2$ are independent in $A[2]$. They span a free direct summand. Their Weil pairing lies in $\{\pm1\}$. In additive coordinates on $\mu_m$ the alternating form on this summand is therefore $rJ$, where $2r=0$ in $\Z/m\Z$ and $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. In particular the plane modulo $2$ is Lagrangian. Complete the generators by two vectors dual to them for the pairing. These exist because the pairing is perfect, and the four vectors form a basis because their Gram matrix is invertible modulo $2$. In this basis the form and the action are
+\[
+  \Omega=\begin{pmatrix}rJ&I\\-I&S\end{pmatrix},\qquad
+  M=\begin{pmatrix}I&B\\0&D\end{pmatrix}
+  \quad\text{over }\Z/m\Z .
+\]
+The upper right block of $M^t\Omega M=\chi\Omega$ gives $D=\chi I-rJB$. Thus $D\equiv I\bmod 2$, and the lower right block modulo $2$ gives $B^t=B\bmod 2$. Hence $\tr(JB)$ is even and $r\tr(JB)=0\bmod m$, proving the formula. The image modulo $2$ is contained in the additive group of upper block unipotent matrices. The kernel of reduction modulo $2$ is pro-$2$.
+\end{proof}
+
+\noindent\textbf{Variant.} If $A[2]$ is rational and $[4,4]\subseteq G$, the same trace congruence holds modulo $8$. Lift the basis for $m=4$ to level $8$, choosing the second plane isotropic modulo $2$ and the cross pairing equal to $I$. Such a choice exists. The lifted generators $e_1,e_2$ pair to an even $r$, since modulo $4$ this is the pairing of two rational points. Take $f_1,f_2$ dual to them modulo $8$, let $s$ be the pairing of $f_1$ with $f_2$, and replace $f_1$ by $(1-sr)^{-1}(f_1-se_2)$. Then $f_1,f_2$ pair to zero and the cross pairing is still $I$. Now $r,S$ are even, and the blocks of $M$ are $I+4X,B,4Y,D$, with $B$ even. The upper right block gives
+\[
+ D\equiv\chi(I-4X^t)-rJB\pmod8.
+\]
+Thus $D\equiv\chi I\bmod4$, and the lower right block modulo $4$ gives $B^t\equiv B\bmod4$. Taking traces proves the assertion, since $4(1-\chi)\tr X\equiv0\bmod8$.
+\newpage
+\section*{2. The splitting field and the prime 3}
+\begin{lemma}\label{field}
+Suppose $A$ is simple over $\Q$, geometrically split, and either $[8,8]\subseteq G$ or $A[2]$ is rational and $[4,4]\subseteq G$. Then $A$ has two geometrically nonisogenous elliptic subvarieties, defined over $K=\Q(i)$ and exchanged by conjugation. Both have potentially multiplicative reduction at the prime above $3$. Moreover $[16,16]\not\subseteq G$.
+\end{lemma}
+\begin{proof}
+First, $A$ cannot have potentially good reduction at $3$. Indeed it would acquire good reduction over a finite totally ramified extension \cite{ST}. At least $64$ rational points of $2$-power order would inject into the special fibre over $\F_3$, whereas the Weil bound is $(1+\sqrt{3})^4<64$. In particular the geometric square of a CM elliptic curve is excluded, since CM elliptic curves have potentially good reduction everywhere.
+
+Let $L$ be the field of definition of all geometric endomorphisms, with group $\Gamma=\Gal(L/\Q)$. The action on endomorphisms is detected on $T_2A$, so $\Gamma$ is a finite $2$-group by Lemma~\ref{trace} or rationality of $A[2]$. It is nontrivial, since otherwise a nontrivial geometric idempotent in $\End^0(A_{\Qb})$ gives a rational elliptic subvariety after clearing denominators.
+
+For two geometrically nonisogenous factors, the only elliptic subvarieties are the two factors inside $A_{\Qb}$. They are exchanged over a quadratic field of definition $K$, since $A$ is simple over $\Q$. Every $g$ outside $G_K$ has trace zero, by the decomposition of $V_2A=T_2A\otimes\Q_2$ into the two summands. Here $K$ denotes the field defining the factors, which need not define their CM endomorphisms.
+
+For a non-CM square, the endomorphism algebra is $M_2(\Q)$. Every lift $g$ of an involution in $\Gamma$ has trace zero on $V_2A$. Indeed the involution acts by conjugation by a nonscalar $R\in\mathrm{GL}_2(\Q)$ with $R^2$ scalar, so $\tr R=0$. In the decomposition $V_2A\simeq \Q_2^2\otimes\Q_2^2$ with the algebra acting on the first factor, $(R^{-1}\otimes I)g$ centralizes the algebra. Thus $g=R\otimes B$ and its trace vanishes. By Lemma~\ref{trace} and its variant every such lift acts nontrivially on $i$, as $\chi_2(g)\equiv-1\bmod 4$. An element of order four is impossible, since the square of any lift fixes $i$. Thus $\Gamma$ has exponent two and every lift of every nonidentity element moves $i$. It follows that $G_{\Q(i)}\subseteq G_L$, so $L=\Q(i)$. Take $K=L$ in this case.
+
+In both cases $G_\Q\setminus G_K$ consists of trace-zero elements. The same argument gives $K=\Q(i)$ in the nonisogenous case. If $[16,16]\subseteq G$, Lemma~\ref{trace} forces $\chi_2(g)\equiv-1\bmod8$ on that whole coset. This fails for any $g$ with $\chi_2(g)\equiv3\bmod8$.
+
+It remains to exclude the non-CM square. Choose an elliptic subvariety $E$ over $K$ and write $F=E^\sigma$ for its distinct conjugate. They are $K$-isogenous since all endomorphisms are defined over $K$. For an isogeny $f:E\to F$ of degree $d$, we have $f^\sigma f=[d]$. Indeed it is $[\pm d]$ by the degree and the absence of CM, and on complex tangent spaces the composition acts by a positive real number, using conjugate bases.
+\newpage
+If $d=k^2$, put $u=f/k$ in the isogeny category. Then $u^\sigma u=1$, so the image of the graph of $u$ under $E\times F\to A_K$ descends to an elliptic subvariety over $\Q$. Explicitly, the image of $P\mapsto [k]P+f(P)$ is unchanged by conjugation because composing the conjugate map with $f$ gives $[k]$ times the original map. This contradicts simplicity.
+
+On the other hand, $3$ is inert in $K$, so $j(E)$ and $j(F)$ have equal valuation there. If negative, this forces $d$ to be a square. To see it, factor $f$ geometrically into prime-degree isogenies. On Tate curves a quotient of prime degree $\ell$ changes the valuation of the Tate parameter by a factor $\ell$ or $1/\ell$, according as the kernel is $\mu_\ell$ or is generated by a choice of an $\ell$th root of the parameter. Since $v(q)=-v(j)$, the product of the factors is one, so each prime occurs an even number of times. Thus $E,F$ have potentially good reduction, a contradiction. This leaves only the nonisogenous case, where both valuations must be negative by the same inertness and the initial reduction bound.
+\end{proof}
+
+\section*{3. The conjugate factors at equality}
+Assume the hypotheses of Lemma~\ref{field}. Write $E,F=E^\sigma$ for the two elliptic curves and $i_E,i_F$ for their inclusions. They are complementary for the polarization, since $\operatorname{Hom}(E,F)=0$. Write $\pi_E:A_K\to E$ for the polarized dual of $i_E$, using the canonical elliptic polarization, and similarly for $F$. Both kernels are connected by duality, so $\ker\pi_E=F$ and $\ker\pi_F=E$. Conjugation exchanges the maps. For the common positive integer $n$ given by the restricted polarizations,
+\[
+ \pi_Ei_E=\pi_Fi_F=[n],\qquad i_E\pi_E+i_F\pi_F=[n]_A. \tag{1}
+\]
+The second identity follows by restricting to $E$ and $F$.
+
+Put $T_E=E(K)[2^\infty]$ and similarly for $F$. By the torsion classification over $\Q(i)$ \cite[Theorem 2(i)]{Naj}, $E(K)_{\tors}$ is one of the groups in Mazur's list \cite{Maz} or $[4,4]$. Hence $|T_E|=|T_F|\le16$, and a group $T_E$ of order $16$ is $[2,8]$ or $[4,4]$, because $[16]$ is not in Mazur's list. Thus
+\[
+ |G|=|G\cap F|\cdot|\pi_E(G)|\le |T_F|\cdot |T_E|\le256.
+\]
+If $|G|=256$, both inequalities are equalities in both projection sequences. Consequently \emph{all} the points of $T_E$ and $T_F$ are rational in $A$. Conjugation exchanges these subgroups, so they coincide inside $G$. Denote their common image by $H$. Then
+\[
+ H\simeq[2,8]\ \text{or}\ [4,4],\qquad
+ G/H\simeq H,\qquad
+ nP=2i_E\pi_E(P)\quad(P\in G). \tag{2}
+\]
+Indeed the two summands in (1) are conjugate and each is rational. In particular
+\[
+ \exp(H)\mid n,\qquad nG=2H. \tag{3}
+\]
+The divisibility follows since $H$ lies in $F=\ker\pi_E$ and also in $E$.
+
+\noindent\textbf{A useful convention.} In general put $H=G\cap E=G\cap F$ (equality follows by conjugation) and $S=i_E\pi_E(G)\subseteq i_ET_E$. Then $|G|=|H||S|$ and
+\[
+ nP=x+x^\sigma,\qquad x=i_E\pi_E(P). \tag{4}
+\]
+In particular $\exp(H)\mid n$, and if $S\subseteq H$ then $nG=2S$.
+\newpage
+\section*{4. Proof of Theorem~\ref{main}}
+\noindent\textbf{The three groups of order 256.}
+If $A$ splits over $\Q$, an elliptic subvariety and its elliptic quotient give
+\[
+ |A(\Q)_{\tors}|\ \mid\ |E(\Q)_{\tors}|\cdot |(A/E)(\Q)_{\tors}|\le256
+\]
+by Mazur's theorem \cite{Maz}. Containment would therefore be equality. The order-$256$ theorem of the census \cite{C256} forces all of $A[2]$ to be rational, contrary to the ranks of the three groups.
+
+Suppose $A$ is simple over $\Q$. All three groups contain $[8,8]$, so Lemma~\ref{field} excludes $[16,16]$ and Section 3 applies with $|G|=256$. Put $q=2^{v_2(n)}$, so $qG=nG$.
+
+If $G=[8,32]$, then $H=[2,8]$, since $H=[4,4]$ and $G/H\simeq H$ would imply $16G=0$. Now $|qG|=|2H|=4$, forcing $q=8$. Also $G[2]=H[2]$ since both have rank two. For every $P\in G$, equation (2) gives
+\[
+  (n/2)P-i_E\pi_E(P)\in G[2]\subset H .
+\]
+Thus $4G\subseteq H$, contradicting the exponent eight of $G/H$.
+
+If $G=[2,8,16]$ and $H=[2,8]$, then $8\mid n$ and $|nG|\le2$, contrary to $|2H|=4$. If $H=[4,4]$, then $4\mid n$ and $|qG|$ is $8$, $2$ or $1$ as $q=4$, $8$ or $\ge16$. Again $|qG|\ne4$.
+
+\medskip
+\noindent\textbf{The group of order 192.}
+For a geometrically split surface simple over $\Q$, a rational $3$-point implies $|G|\le16$ by \cite{C96}, whereas $[2,2,4,12]$ requires $|G|\ge64$. In the split-over-$\Q$ case the preceding product bound implies that both the torsion order and the elliptic torsion product are $192$. Mazur's list forces one of $E(\Q)_{\tors}$, $(A/E)(\Q)_{\tors}$ to be $[2,8]$ and the other to be $[12]$ or $[2,6]$. Since the orders agree, the map $A(\Q)_{\tors}\to(A/E)(\Q)_{\tors}$ is surjective. In particular $A(\Q)$ has a point of order divisible by $8$: either $[2,8]$ is a subgroup, or a rational torsion point maps onto a point of order $8$. This is impossible in $[2,2,4,12]$, whose exponent is $12$. \hfill$\square$
+
+
+\section*{5. A restriction on the census group $[2,2,4,8]$}
+Now assume $A$ is simple over $\Q$ and geometrically split. If $G=[2,2,4,8]$, then Lemma~\ref{field} applies by the variant of Lemma~\ref{trace}. We claim that necessarily
+\[
+ \boxed{K=\Q(i),\quad E(K)_{\tors}=E[4],\quad v_2(n)=2,\quad H=i_E E[4].}
+\]
+This only restricts the open $\Q$-simple case. The census gives an example split over $\Q$.
+
+Indeed, $|H|,|S|\le16$ and $|H||S|=128$, so their orders are $8$ and $16$ in some order. Thus $i_ET_E$ has order $16$. Full rational $2$-torsion gives $H[2]=i_E E[2]$ and $S[2]=i_E E[2]$ by the exact sequence with kernel $F$. If $|H|=16$, then $nG=2S\ne0$, so $8\nmid n$. Hence $H=i_E E[4]$, and $4\mid n$ gives $v_2(n)=2$.
+
+Suppose $|H|=8$, so $H=[2,4]$, $4\mid n$ and $S=i_ET_E$. If $S=[2,8]$, then $H=S[4]$. The map $x\mapsto x+x^\sigma$ on $S$ has image $nG$, which is killed by $2$ because $4\mid n$. For $x\in S$ the point $y=2x$ lies in $H$ and is rational, so $2y=y+y^\sigma=2(x+x^\sigma)=0$. Thus $4S=0$, contradicting $S\simeq[2,8]$.
+\newpage
+It remains to exclude $S=i_E E[4]$ with $|H|=8$. We give the gluing details, also used below. The addition map $E\times F\to A_K$ has kernel the graph of an anti-isometry $E[n]\to F[n]$ by the complementary elliptic construction (\cite[\S5]{AH}, see also \cite{C192}). Restrict to the graph on $E[q]$, where $q=2^{v_2(n)}\ge4$. Since $F=E^\sigma$, the product $E\times F$ is the base change of the Weil restriction $\mathrm{Res}_{K/\Q}E$: an element of $G_\Q\setminus G_K$ acts on geometric points by $(x,y)\mapsto(gy,gx)$. The addition map commutes with this action because $g\circ i_E=i_F\circ g$ for such $g$. Its kernel is therefore stable under $G_\Q$, and so is the $2$-primary part of the kernel, which is the restricted graph. Hence the quotient $B$ by the restricted graph is defined over $\Q$ and maps to $A$ by an isogeny over $\Q$ of odd degree $(n/q)^2$. This identifies their $2$-primary torsion, respects the embedded elliptic subgroups, and replaces $\pi_E$ by $[X,Y]\mapsto qX$ up to an odd scalar.
+
+Use a symplectic basis of $T_2E$ and a basis of $T_2F$ matching it under the graph map modulo $q$. Thus $(x,x)$ is killed for $x$ of order dividing $q$. Complex conjugation $c$ acts on the product by
+\[
+  (X,Y)\longmapsto (u^{-1}Y,uX).
+\]
+Here $\det u\equiv1\bmod4$, since on $4$-torsion both $c$ and the graph map reverse the pairing. Since $B[2]$ is rational, the class of $(z,z)$ for every $z$ of order dividing $2q$ is fixed. Subtracting gives
+\[
+ u\equiv u^{-1}\pmod{2q}.
+\]
+On the embedded $E[4]$, $c$ acts by $-u$ because $(0,ux)=(-ux,0)$ in the quotient. In particular $u\equiv I\bmod2$. Write $u=-I+2N$. From $u^2\equiv I\bmod8$ we get $N^2=N\bmod2$, and the determinant gives $\tr N=0\bmod2$. An idempotent of even rank in dimension two is zero or the identity. Thus the fixed subgroup on $E[4]$ has order $16$ or $4$. Since $E[4]$ is defined pointwise over $K$, this fixed subgroup is $H$, contradicting $|H|=8$.
+
+\section*{6. A further exclusion in the $\Q$-simple case}
+In the same $\Q$-simple geometrically split class, $G=[2,2,8,8]$ is impossible. Indeed (3) forces $H=[4,4]$ and $q=4$, since $8\mid n$ would give $nG=0$. Work in $B$ as above. Write $a,b$ for the matrices of any $g\in G_K$ on the two elliptic curves. Both are $I\bmod4$. Every $x\in E[4]$ lifts to a rational class $[X,Y]$ with $4X=x$ and $4Y=-x$ in gluing coordinates, by surjectivity and conjugation, since $x$ is rational in $B$. Hence $Y=-X+t$ with $4t=0$. Rationality gives
+\[
+ (a-I)X=(b-I)Y=-(b-I)X.
+\]
+As $x$ varies we obtain $a+b\equiv 2I\bmod16$. Writing $a=I+4U$ gives $b\equiv I-4U\bmod16$. But $\det a=\det b=\chi_2(g)$, so $8\tr U\equiv0\bmod16$, forcing $\chi_2(g)\equiv1\bmod8$ for all $g\in G_K$. This contradicts $K=\Q(i)$. No claim is made here for $[2,2,8,8]$ in the split-over-$\Q$ case.
+
+\newpage
+\section*{7. The five open rows when the splitting is rational}
+
+The following are necessary conditions only. These rows have a geometrically simple example and no known geometrically split example in the \href{https://genus-2-torsion.github.io/}{census} consulted on 12 December 2026. Assume here that $A$ is a genus-two Jacobian split over $\Q$. Choose complementary elliptic subvarieties $E,F$ over $\Q$ and denote their \emph{full rational} torsion groups by $U,V$. Write $n$ for the degree of the restricted polarization as in (1). The factors can be interchanged. The rows $[32]$, $[2,28]$, $[2,2,20]$ and $[2,2,2,12]$ agree with parts (d), (a), (b) and (c) of the theorem in the census note \cc{qsplit-necessary-conditions}{Necessary conditions for genus-$2$ Jacobians split over $\Q$ with torsion $[25]$, $[32]$, $[2,28]$, $[2,2,20]$ or $[2,2,2,12]$} (15 Nov.\ 2026); the row $[2,2,18]$ is not treated there.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llll@{}}
+\hline
+$A(\Q)_{\tors}$ & $U$ & $V$ & Necessary condition\\
+\hline
+$[32]$ & $[4]$ & $[8]$ & $v_2(n)=2$\\
+       & $[8]$ & $[8]$ & $16\mid n$\\
+$[2,28]$ & $[7]$ & $[2,4]$ & $\gcd(n,14)=1$\\
+$[2,2,18]$ & $[2,6]$ & $[6]$ & $3\mid n$, $n$ odd\\
+           & $[2,6]$ & $[2,6]$ & $6\mid n$\\
+$[2,2,20]$ & $[10]$ & $[2,4]$ & $\gcd(n,10)=1$\\
+$[2,2,2,12]$ & $[2,6]$ & $[2,4]$ & $\gcd(n,6)=1$\\
+\hline
+\end{tabular}
+\end{center}
+
+Indeed $U,V$ embed in the target, whose order divides $|U||V|$. At primes away from $n$ the primary parts add directly, and for $p^a\mid n$ the modules $E[p^a]$ and $F[p^a]$ are isomorphic. In particular different rational $2$-ranks force $n$ odd. Also $n>1$ by geometric indecomposability of a smooth genus-two Jacobian.
+
+\noindent\textbf{Cyclic order 32.} Mazur's list and divisibility give the two pairs above. The cyclic group has unique subgroups of each order, so $4\mid n$ in the first case and $8\mid n$ in the second, by $E\cap F=E[n]$ inside $A$. In the first case an isomorphism on $8$-torsion is impossible. In the second, each projection of a generator has order four since its kernel on rational torsion has order eight. Their sum in $A$ has order at most two, as they generate the same cyclic subgroup of order four. Apply (1).
+
+\noindent\textbf{Orders 56 and 80.} The factor with a $7$-point has group $[7]$, and one with a $5$-point has $[5]$ or $[10]$. For $[2,2,20]$, the choice $[5]$ leaves insufficient $2$-rank. The target $2$-ranks force a full $2$-torsion group on the other factor, hence odd $n$ and the indicated groups by direct addition. The odd prime cannot divide $n$ because it occurs on only one factor.
+
+\noindent\textbf{Order 72.} A factor with a $9$-point would leave insufficient $2$-rank. Both must have a $3$-point, and $3\mid n$ by cyclicity at $3$. One must have full $2$-torsion, hence group $[2,6]$. A cyclic even partner forces odd $n$, hence $[6]$ by the target exponent. Two full partners require even $n$.
+
+\noindent\textbf{Order 96.} Full rational $2$-torsion and the product bound force $[2,6]$ and either $[2,4]$ or $[2,8]$. The latter cannot embed. If $n$ is even, use the restricted graph quotient on $E[q]$ as in Section 5. For $g\in G_\Q$ with matrices $a,b$, the class of $(z,z)$ for every $z$ of order dividing $2q$ is rational, so $a\equiv b\bmod 2q$. This identifies $E[4]$ with $F[4]$, impossible. Finally $3\nmid n$ because only one factor has a $3$-point.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{C256} Genus 2 torsion census, \cc{qsplit-order-256-obstruction}{Six exclusions at rational torsion order 256}, 11 Nov.\ 2026, \S3.
+\bibitem{C96} Genus 2 torsion census, \cc{qsimple-96-obstruction}{Rational 3-torsion and the 2-primary torsion of geometrically split abelian surfaces}, 15 Nov.\ 2026, main theorem.
+\bibitem{C192} Genus 2 torsion census, \cc{geometric-80-160-192-obstruction}{Seven exclusions for exact rational torsion on geometrically split genus-2 Jacobians}, 18 Nov.\ 2026, order $192$.
+\bibitem{AH} J.~D.~Achter and E.~W.~Howe, \href{https://msp.org/ant/2017/11-1/ant-v11-n1-p02-p.pdf}{Split abelian surfaces over finite fields and reductions of genus-2 curves}, Algebra Number Theory \textbf{11} (2017), no.~1, 39--76, \S5.
+\bibitem{Maz} B.~Mazur, \href{https://www.numdam.org/item/PMIHES_1977__47__33_0/}{Modular curves and the Eisenstein ideal}, Publ. Math. IH\'ES \textbf{47} (1977), 33--186, Theorem~(8).
+\bibitem{Naj} F.~Najman, \href{https://web.math.pmf.unizg.hr/~fnajman/torshyp.pdf}{Complete classification of torsion of elliptic curves over quadratic cyclotomic fields}, J. Number Theory \textbf{130} (2010), 1964--1968.
+\bibitem{ST} J.-P.~Serre and J.~Tate, \href{https://wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf}{Good reduction of abelian varieties}, Ann. of Math. (2) \textbf{88} (1968), 492--517, \S2, p.~498 (the paragraph ``The case of a finite residue field'').
+\end{thebibliography}
+\endgroup
+\end{document}
+

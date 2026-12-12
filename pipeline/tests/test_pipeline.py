@@ -654,17 +654,19 @@ class KnowledgeTests(unittest.TestCase):
                         build.build()
 
     def test_order256_exclusions_beyond_census(self):
-        """The new exact-group exclusions apply without census rows and only to qsplit."""
+        """The order-256 exact-group exclusions apply without census rows; since 12 December 2026 five of
+        them also hold in the Q-simple geometrically split class, while [2,4,32] stays qsplit only."""
         excluded = {"4.64", "8.32", "16.16", "2.2.64", "2.4.32", "2.8.16"}
         self.assertEqual(knowledge.QSPLIT_ORDER256_EXCLUSIONS, excluded)
         for key in excluded:
             with self.subTest(key=key):
                 rec = knowledge.exclusions_record(key)
-                self.assertEqual(set(rec), {"qsplit"})
+                self.assertEqual(set(rec), {"qsplit"} if key == "2.4.32" else {"qsplit", "gsplit"})
                 self.assertEqual(rec["qsplit"]["sources"][0], "QSplitOrder256Obstruction")
                 self.assertTrue((ROOT / rec["qsplit"]["proof_url"]).exists())
                 self.assertTrue(set(rec["qsplit"]["sources"]) <= set(knowledge.SOURCES))
-                self.assertNotEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+                grade = knowledge.infinite_record("split", key)["grade"]
+                self.assertEqual(grade == "impossible", key != "2.4.32")
         # The theorem does not settle these rank-four groups, or proper subgroups.
         for key in ("2.2.2.32", "2.2.4.16", "2.2.8.8", "4.32", "8.16", "2.4.16"):
             self.assertNotIn("qsplit", knowledge.exclusions_record(key), key)
@@ -672,6 +674,62 @@ class KnowledgeTests(unittest.TestCase):
         self.assertTrue(log.rstrip().endswith("ORDER256_TRACE_CERTIFICATE_DONE"))
         for suffix in ("md", "tex", "pdf"):
             self.assertTrue((KNOWLEDGE_DIR / "sources" / f"qsplit_order256_obstruction.{suffix}").exists())
+
+    def test_geometric_128_192_256_exclusions(self):
+        """The two proofs of 12 December 2026: [16,16], [8,32], [2,8,16] (Q-simple half new), [2,2,64], [4,64]
+        (Q-simple half new), [128] (both halves new), [2,2,4,12] (qsplit half new), and every group with a
+        point of order 64 other than [64] and [2,64]."""
+        expect = {"16.16": ("QSplitOrder256Obstruction", "Geometric256Obstruction"),
+                  "8.32": ("QSplitOrder256Obstruction", "Geometric256Obstruction"),
+                  "2.8.16": ("QSplitOrder256Obstruction", "Geometric256Obstruction"),
+                  "2.2.64": ("QSplitOrder256Obstruction", "GeometricExponent64Obstruction"),
+                  "4.64": ("QSplitOrder256Obstruction", "GeometricExponent64Obstruction"),
+                  "128": ("GeometricExponent64Obstruction", "GeometricExponent64Obstruction"),
+                  "2.128": ("GeometricExponent64Obstruction", "GeometricExponent64Obstruction"),
+                  "2.2.4.12": ("Geometric256Obstruction", "QSimple96Obstruction")}
+        for key, (q, g) in expect.items():
+            with self.subTest(key=key):
+                rec = knowledge.exclusions_record(key)
+                self.assertEqual((rec["qsplit"]["sources"][0], rec["gsplit"]["sources"][0]), (q, g))
+                for c in ("qsplit", "gsplit"):
+                    self.assertTrue((ROOT / rec[c]["proof_url"]).exists())
+                    self.assertTrue(set(rec[c]["sources"]) <= set(knowledge.SOURCES))
+                self.assertEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+        self.assertNotIn("Geometric256Obstruction", knowledge.QSIMPLE_ONLY)
+        self.assertNotIn("GeometricExponent64Obstruction", knowledge.QSIMPLE_ONLY)
+        # neither proved nor excluded: [64], [2,64]; [2,4,32] is open in the Q-simple class; [2,2,8,8] not recorded
+        for key in ("64", "2.64", "4.32", "2.2.2.32", "2.2.4.16"):
+            self.assertEqual(knowledge.exclusions_record(key), {}, key)
+        self.assertNotIn("gsplit", knowledge.exclusions_record("2.4.32"))
+        sources = KNOWLEDGE_DIR / "sources"
+        for name in ("geometric_order256_obstruction", "geometric_exponent64_obstruction"):
+            for suffix in ("tex", "pdf"):
+                self.assertTrue((sources / f"{name}.{suffix}").exists())
+        self.assertTrue((sources / "geometric_exponent64_checks.log").read_text().rstrip().endswith("All checks passed."))
+        log = (sources / "geometric_exponent64_twist_checks.log").read_text()
+        self.assertTrue(log.rstrip().endswith("TWIST_CHECKS_DONE"))
+        for bad in ("Runtime error", "Assertion failed", "User error", "Internal error"):
+            self.assertNotIn(bad, log)
+
+    def test_geometric_128_256_future_gsplit_entries_rejected(self):
+        """The build catches a future Q-simple geometrically split entry with one of the new groups."""
+        import build
+        import copy
+        import json
+        import tempfile
+        from unittest.mock import patch
+        template = next(read_json(p) for p in sorted(CURVES_DIR.glob("*.json"))
+                        if read_json(p)["class"] == "gsplit")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "future.json"
+            for key in ("16.16", "8.32", "2.8.16", "2.2.64", "4.64", "128"):
+                c = copy.deepcopy(template)
+                c.update(id=f"{key}.future", group_key=key, group=[int(n) for n in key.split(".")])
+                c["torsion"]["invariants"] = c["group"]
+                path.write_text(json.dumps(c))
+                with self.subTest(key=key), patch.object(build, "CURVES_DIR", Path(d)):
+                    with self.assertRaisesRegex(ValueError, "recorded gsplit example contradicts"):
+                        build.build()
 
     def test_order256_future_qsplit_entries_rejected(self):
         """The build catches each future contradiction even when its group is currently absent."""

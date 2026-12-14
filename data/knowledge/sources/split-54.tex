@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+pdftitle={Rational 27-torsion on geometrically split abelian surfaces}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\tors}{\mathrm{tors}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\PGL}{PGL}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Rational \(27\)-torsion on geometrically split\\[3pt] abelian surfaces\par}
+\medskip
+{\small Research note \quad 14 December 2026}
+\end{center}
+
+We say that an abelian surface is geometrically split if it is isogenous over
+\(\Qb\) to a product of elliptic curves. We write \([d_1,\ldots,d_r]\) for
+\(\bigoplus_i\Z/d_i\Z\). For an abelian surface \(A/\Q\), put
+\(G=A(\Q)_{\tors}\) and \(G_3=A(\Q)[3^\infty]\).
+
+\begin{theorem}\label{main}
+Let \(A/\Q\) be a geometrically split abelian surface. Then \(\#G_3\le81\).
+Suppose in addition that \(A\) is simple over \(\Q\) and has a principal
+polarization defined over \(\Q\).
+\begin{enumerate}
+\item If \(A(\Q)\) contains a point of order \(27\), then \(G=[27]\) or \([81]\).
+\item If \(\#G_3=81\), then \(G=[81]\) and the two geometric elliptic factors
+are nonisogenous.
+\end{enumerate}
+In particular, \(A(\Q)\) cannot contain a point of order \(54\) under these
+additional hypotheses.
+\end{theorem}
+
+This rules out the \(\Q\)-simple, geometrically split case of the
+\href{https://genus-2-torsion.github.io/group.html?g=54}{census group \([54]\)}.
+The geometrically simple example is
+\href{https://genus-2-torsion.github.io/curve.html?id=54.a}{\(54.\mathrm a\)}.
+The case split over \(\Q\) remains open. The
+\href{https://genus-2-torsion.github.io/curve.html?id=27.b}{curve \(27.\mathrm b\)}
+realizes \([27]\) in the \(\Q\)-simple, geometrically split class.
+We do not know whether \([81]\) occurs in this class.
+
+The determinant argument below is a \(3\)-adic version of the involution
+argument in \cite[\S2]{C64}. We use the lattice argument of \cite{partial}
+also when the two residual characters of an elliptic curve coincide. The
+distinction between the order of the torsion subgroup and its exponent
+will be important.
+
+\section*{1. Passing from a square to an elliptic curve}
+
+\begin{lemma}\label{lattice}
+Let \(E\) be an elliptic curve over a number field \(k\), and let \(\ell\)
+be a prime. Suppose that
+\[
+  \ell^a\mid\det(1-s\mid T_\ell E)\qquad(s\in G_k=\Gal(\Qb/k)).
+\]
+There is an elliptic curve \(E'/k\), isogenous to \(E\) over \(k\) by an
+isogeny of \(\ell\)-power degree, such that \(\ell^a\mid\#E'(k)_{\tors}\).
+\end{lemma}
+\begin{proof}
+Put \(V=V_\ell E\). Start with \(\Lambda=T_\ell E\) and a lattice
+\(M\supseteq\Lambda\) such that \(M/\Lambda\) is fixed pointwise, initially
+\(M=\Lambda\). Suppose \([M:\Lambda]=\ell^b\) with \(b<a\). The maps
+\(s-1:M\to\Lambda\) are integral. In bases of these two lattices their
+determinants have valuation at least \(a-b\). The same holds for all
+differences \(s-t=t(t^{-1}s-1)\).
+
+Modulo \(\ell\) these maps have a common kernel line or all their images
+lie in one line. Indeed, two rank-one maps with different kernels and
+different images have invertible difference. If two kernels differ, the two
+images coincide and every other nonzero map has the same image.
+
+In the first case enlarge \(M\) by \(v/\ell\), where \(v\in M\) represents
+a generator of the common kernel line in \(M/\ell M\). In the second case
+let \(\Lambda'\subset\Lambda\) be the inverse image of the common image
+line in \(\Lambda/\ell\Lambda\). Then \((s-1)M\subseteq\Lambda'\) for all
+\(s\), so \(\Lambda'\) is stable. Replace \((M,\Lambda)\) by
+\((\ell^{-1}M,\ell^{-1}\Lambda')\). In either case the index increases by a
+factor of \(\ell\), the quotient remains fixed and the lower lattice still
+contains \(T_\ell E\). The determinant hypothesis on \(V\) is unchanged.
+At index \(\ell^a\), quotient \(E\) by the stable subgroup
+\(\Lambda/T_\ell E\subset V/T_\ell E\). The resulting curve has \(M/\Lambda\)
+in its \(k\)-rational torsion.
+\end{proof}
+
+\begin{corollary}\label{square}
+Suppose that \(A_k\sim_k E^2\). If \(A(k)\) has a point of order \(m\),
+then some elliptic curve in the \(k\)-isogeny class of \(E\) has torsion
+\emph{order} divisible by \(m\).
+\end{corollary}
+\begin{proof}
+For each \(\ell^a\Vert m\) and \(s\in G_k\), the characteristic polynomial
+of \(s\) on \(V_\ell E\) annihilates \(V_\ell A\), hence also
+\(V_\ell A/T_\ell A\). Evaluating on a fixed point of order \(\ell^a\)
+gives the hypothesis of Lemma~\ref{lattice}. Apply it successively at the
+primes dividing \(m\). Each isogeny preserves the torsion already obtained
+at the other primes.
+\end{proof}
+
+\section*{2. The endomorphism field of a geometric square}
+
+\begin{lemma}\label{field}
+Suppose that \(A_{\Qb}\) is isogenous to a square and that \(27\mid\#G_3\).
+Then the elliptic factor has no CM. The degree of the field \(L\) of
+definition of all geometric endomorphisms divides \(6\). If
+\(81\mid\#G_3\), then \([L:\Q]\le2\).
+\end{lemma}
+\begin{proof}
+First, \(A\) cannot have potentially good reduction at \(2\). Otherwise
+it acquires good reduction over a totally ramified extension of \(\Q_2\)
+\cite[\S2]{ST}, and \(G_3\) injects into the special fiber over \(\F_2\).
+The Weil bound \((1+\sqrt2)^4<34\) forces the number of points to be \(27\).
+Writing the Frobenius polynomial as
+\((X^2-uX+2)(X^2-vX+2)\), put \(a=3-u\), \(b=3-v\) and \(B=3+2\sqrt2\).
+Then \(ab=27\), \(0<a,b\le B\), and \(a+b\) is an integer. But
+\[
+             10<2\sqrt{27}\le a+b\le B+27/B<11.
+\]
+This also rules out CM, since a CM elliptic curve has potentially good
+reduction everywhere.
+
+Thus \(\End^0(A_{\Qb})=M_2(\Q)\) and
+\(\Gamma=\Gal(L/\Q)\) embeds in \(\PGL_2(\Q)\) by conjugation.
+Over \(L\) we have \(A_L\sim_L E^2\) for an elliptic curve \(E/L\), by
+taking the images of the two diagonal matrix units after clearing
+denominators and using the other matrix units to give isogenies.
+For \(s\in G_\Q\) let \(R\in\mathrm{GL}_2(\Q)\) represent its image
+in \(\Gamma\), and put \(p=\chi_3(s)\in\Z_3^\times\). On \(V_3 A\) the
+action of \(s\) has the form
+\[
+             R\otimes U,\qquad \det U=p/|\det R|.
+\]
+Indeed, after removing \(R\) the action centralizes the matrix algebra.
+In an isogeny decomposition over \(L\), a polarization over \(\Q\)
+corresponds to a positive definite symmetric form on the multiplicity
+space tensored with the elliptic alternating form. The multiplier of \(R\)
+on the first form is positive and equals \(|\det R|\) by taking
+determinants. No condition on the degree of the polarization is needed.
+
+The projective orthogonal group of a real plane has a circle of rotations
+of index two, and elements outside the circle are involutions acting by
+inversion on it. Thus \(\Gamma\) is cyclic or dihedral. A nonidentity
+rotation has order \(2,3,4\) or \(6\), since for the ratio \(\zeta\) of
+the eigenvalues of \(R\) the number
+\(\zeta+\zeta^{-1}=(\tr R)^2/\det R-2\) is a rational algebraic integer.
+
+Write \(\Delta_s=\det(1-s\mid V_3 A)\). Then
+\[
+                  \#G_3\mid\Delta_s\quad\text{in }\Z_3
+                  \qquad(s\in G_\Q).                         \tag{1}
+\]
+Indeed, \(s-1\) sends the inverse image of \(G_3\) in \(V_3 A\) into
+\(T_3 A\), and the index of the two lattices is \(\#G_3\).
+
+\smallskip
+\noindent\textbf{Involutions.}
+For a projective involution \(\gamma\), choose \(R\) with \(\tr R=0\)
+and \(R^2=cI\) for a signed squarefree integer \(c\).
+With \(\varepsilon=\operatorname{sgn}(c)\) we get
+\[
+        \Delta_s=(1+\varepsilon p)^2-c(\tr U)^2.              \tag{2}
+\]
+Here \(\tr U\in\Z_3\) by (2) and \(v_3(c)\le1\).
+If \(c\not\equiv1\bmod3\), then \(27\mid\Delta_s\) implies
+\(9\mid1+\varepsilon p\). For \(3\mid c\) the valuations of the
+two nonzero terms have different parity. For \(c\equiv-1\bmod3\),
+the form \(x^2-cy^2\) is anisotropic modulo \(3\), so its valuation
+is twice the smaller of \(v_3(x)\) and \(v_3(y)\).
+
+This holds for every lift of \(\gamma\), so taking ratios gives
+\(\Q(\zeta_9)\subseteq L\). A Klein four subgroup contains such a
+\(\gamma\). In fact representatives \(R_1,R_2\) of distinct nonidentity
+elements anticommute, since they commute up to sign and the trace-zero
+part of the centralizer of \(R_1\) is a line. As
+\((R_1R_2)^2=-c_1c_2I\), the product of the three square classes is
+\(-1\), which is a nonsquare modulo \(3\) if all three are units.
+But a dihedral group has abelianization of exponent at most two and
+cannot have a cyclic quotient of order six. This excludes every group
+containing a Klein four subgroup. A cyclic group of order four is
+excluded as well, since its involution is a rotation with \(c=-1\)
+and its order is less than six. The remaining possibilities have orders
+\(1,2,3,6\).
+
+\smallskip
+\noindent\textbf{Rotations of order three.}
+Suppose \(81\mid\#G_3\) and \(\gamma\) has order three. Take
+\(\det R=1\), \(\tr R=-1\), possible since \((\tr R)^2=\det R\).
+Writing \(t=\tr U\), we have \(t\in\Z_3\) by the trace on \(V_3 A\), and
+\[
+        4\Delta_s=(2t+1+p)^2+3(p-1)^2.                        \tag{3}
+\]
+This follows by multiplying \(\det(1-\zeta_3 U)\) and
+\(\det(1-\zeta_3^2 U)\). The valuations again have different parity,
+so \(p\equiv1\bmod9\) for every lift. Thus \(L\) contains \(\Q(\zeta_9)\)
+and \(\gamma\) fixes it. This is impossible since \([L:\Q]\le6\).
+\end{proof}
+
+\section*{3. Proof of Theorem~\ref{main}}
+
+For any elliptic subvariety \(E\subset A_k\), write \(F=A_k/E\). The
+kernel and image of the quotient map give
+\[
+               \#G_3\mid
+               \#E(k)[3^\infty]\,\#F(k)[3^\infty].            \tag{4}
+\]
+If the geometric elliptic factors are nonisogenous, there are precisely
+two elliptic subvarieties, since an elliptic curve cannot map nontrivially
+to both factors. They are defined over a field of degree at most two.
+For a geometric square with \(81\mid\#G_3\), Lemma~\ref{field} also gives
+a splitting over a field of degree at most two. In either case (4) and
+the classification of elliptic torsion over quadratic fields
+\cite[Theorem~1]{KN} give \(\#G_3\le9^2\). This proves the first assertion.
+
+Now suppose \(A\) is simple over \(\Q\) and principally polarized over
+\(\Q\). We first rule out \([9,9]\). If it occurs, its generators span
+a free Lagrangian direct summand of \(A[9]\), since their Weil pairing
+is rational and \(\mu_9(\Q)=1\). The quotient is its dual twisted by
+the cyclotomic character. Thus
+\[
+               \tr(s\mid V_3 A)\equiv 2(1+\chi_3(s))\pmod9.   \tag{5}
+\]
+In the nonisogenous case the two curves are exchanged over a quadratic
+field \(K\), and every element outside \(G_K\) has trace zero. In the
+square case \(K=L\) is quadratic by Lemma~\ref{field} and simplicity,
+and the same trace vanishing follows from \(\tr R=0\). By (5) all these
+elements act by inversion on \(\mu_9\), forcing
+\(\Q(\zeta_9)\subseteq K\), a contradiction. Since the Weil pairing also
+bounds the rational \(3\)-rank by two, \(\#G_3=81\) now forces a point
+of order \(27\).
+
+Suppose therefore that \(A(\Q)\) contains a point of order \(27\).
+In the square case \([L:\Q]\mid6\) by Lemma~\ref{field}. Applying
+Corollary~\ref{square} to a point of order \(\exp G\) gives an elliptic
+curve over \(L\) with torsion order divisible by \(\exp G\). Extend \(L\)
+to a sextic field if necessary. The only groups of order divisible by
+\(27\) in \cite[Theorem~1.1]{N} are \([27]\) and \([3,9]\), both of
+order \(27\). Hence \(\exp G=27\). If \(81\mid\#G_3\), the field \(L\)
+has degree at most two, and already the quadratic classification rules
+out elliptic torsion of order divisible by \(27\). Thus \(G=[27]\).
+
+In the nonisogenous case write the curves as \(E,E^\sigma\) over
+\(K/\Q\) quadratic. By dualizing the inclusion of \(E\) and using the
+principal polarizations we get a surjection \(A_K\to E\) with connected
+kernel \(E^\sigma\). The kernel cannot be \(E\), since the restriction to
+\(E\) is a polarization. Thus for every \(m\)
+\[
+       0\longrightarrow E^\sigma(K)[m]\longrightarrow A(K)[m]
+                      \longrightarrow E(K)[m]
+\]
+is exact. Applying this to a cyclic group of order \(27\), one of its
+kernel and image has order at least \(9\), so \(E(K)\) has a point of
+order \(9\). The only possible torsion groups are \([9]\) and \([18]\).
+In the latter case \(E\) is isogenous to \(E^\sigma\) by
+\cite[Theorem~9(3) and \S4]{BBDN}, a contradiction. Hence \(E(K)_{\tors}=[9]\),
+and the exact sequence shows that \(\#G\mid81\).
+
+Finally, if \(\#G=81\), both elliptic torsion subgroups of order \(9\)
+are contained in \(G\), by equality in the two projection sequences.
+They coincide in \(A\), since conjugation interchanges them and fixes
+\(G\) pointwise. Write \(H\) for this common subgroup. The projection
+onto \(E(K)_{\tors}\) maps \(G\) onto a cyclic group of order \(9\)
+with kernel \(H\). If \(G[3]\) had rank two, some point of \(G[3]\)
+would project to a nonzero \(x\in E(K)[3]\). Let \(n\) be the positive integer
+such that the projection onto \(E\) restricts to \([n]\) on \(E\).
+The conjugate projection has the same property. Then \(9\mid n\), since \(H\)
+is in its kernel. The sum of the two projections followed by their
+inclusions is \([n]\) on \(A\), as one sees on both elliptic curves.
+On our point of order three the sum is \(x+x^\sigma=2x\) in \(H\),
+whereas \([n]\) kills the point. This contradiction proves that \(G\)
+is cyclic, finishing the proof. \hfill\(\square\)
+
+\section*{4. The case split over \(\Q\)}
+
+We now give a criterion for the remaining case and a bounded exclusion.
+For an elliptic curve \(E/\Q\) write \(N_p(E)=\#E(\F_p)\) at a prime
+of good reduction. The sign in the following criterion must be the same
+at every prime.
+
+\begin{theorem}\label{criterion}
+There exists a genus-two Jacobian split over \(\Q\) with torsion group
+\([54]\) if and only if there are geometrically nonisogenous elliptic
+curves \(E,F\) over \(\Q\) satisfying the following conditions.
+\begin{enumerate}
+\item \(E(\Q)_{\tors}=[9]\) and \(F(\Q)_{\tors}=[6]\).
+\item There is a Galois-equivariant anti-isometry
+\(\psi:E[3]\longrightarrow F[3]\) for the Weil pairings.
+\item For some \(\delta\in\{1,-1\}\) and all primes \(p>3\) of good
+reduction for both curves,
+\[
+              N_p(E)\equiv 3\delta N_p(F)\pmod {27}.           \tag{6}
+\]
+\end{enumerate}
+If such a pair exists, the gluing along \(\psi\) already realizes \([54]\).
+\end{theorem}
+
+\noindent\textbf{Reduction to level three.}
+Suppose \(A\) is a Jacobian as in Theorem~\ref{criterion}. A geometric
+square is impossible by Lemma~\ref{field}, Corollary~\ref{square} and
+\cite[Theorem~1.1]{N}, since no elliptic torsion order over a sextic
+field is divisible by \(54\). Take complementary elliptic subvarieties
+\(E,F\) over \(\Q\). As in Section~3, the projections \(\pi_E,\pi_F\)
+have kernels \(F,E\). Their restrictions to \(E,F\) are multiplication
+by the same integer \(n\), since their kernels there are both \(E\cap F\).
+The kernel of addition \(E\times F\to A\) is the graph of an
+anti-isometry \(E[n]\to F[n]\). Indeed it projects bijectively to both
+groups and is isotropic for the product pairing, since addition pulls
+the polarization back to \(n\) times the product polarization.
+
+Both elliptic torsion groups embed in the cyclic group \(G\), and their
+orders have product divisible by \(54\). By Mazur's theorem \cite{M}
+they are \([9]\) and \([6]\), up to exchange. Thus \(n\) is odd, since
+the rational \(2\)-ranks differ. The unique subgroup of order three in
+\(G\) belongs to both curves, so \(3\mid n\).
+For a point \(R\) of order \(27\), the two projections have orders
+\(9\) and \(3\), respectively. Their sum in \(A\) has order \(9\)
+and is \(nR\), whence \(v_3(n)=1\).
+
+Restricting the graph to \(E[3]\) gives the anti-isometry \(\psi\) in
+the statement. To see the sign, the restriction of the level \(n\)
+pairing to \(E[3]\) is the level three pairing raised to \(n/3\), which
+is prime to three, and likewise on \(F\). Put
+\(B=(E\times F)/\operatorname{graph}(\psi)\). The induced isogeny
+\(B\to A\) has degree \((n/3)^2\) prime to three. Hence \(B\) has a
+rational point of order \(27\).
+
+Conversely, for a geometrically nonisogenous pair satisfying the first two conditions, \(B\)
+has a principal polarization descending from three times the product
+polarization \cite[\S5]{BHLS}. It is geometrically indecomposable since
+the only geometric elliptic subvarieties are the two given curves and
+the polarization restricts to \([3]\) on each. Thus \(B\) is a
+genus-two Jacobian over \(\Q\) by Torelli. It contains \(F(\Q)[2]\),
+and the projection with kernel \(F\) gives \(\#B(\Q)_{\tors}\mid54\).
+It remains to show that a rational \(27\)-point on \(B\) is equivalent
+to (6).
+
+\medskip
+\noindent\textbf{The lift.}
+Fix a generator \(P\) of \(E(\Q)_{\tors}\) and put \(T=\psi(3P)\).
+Use bases of \(T_3E,T_3F\) matching under \(\psi\) modulo three and
+chosen so that \(P=e_1/9\), \(T=e_1/3\) in the respective quotients
+by the Tate modules. The map \(B\to E\times F\) induced by \([3]\)
+has kernel isomorphic to \(F[3]\). A rational point of order \(27\)
+has projections of orders \(9\) and \(3\), since \(E,F\) embed in \(B\)
+and the point generates the rational \(3\)-primary subgroup.
+Multiplying it by a unit modulo \(27\), we may take the projections
+to be \((P,\delta T)\). Conversely, any rational point over
+\((P,\delta T)\) has triple the sum of \(P\) and \(\delta T\) in \(B\),
+of order \(9\).
+
+Write \(g_s,h_s\) for the two Galois matrices, with common reduction
+\(r_s\bmod3\) on \(W=\F_3^2\). Put
+\[
+ c_s=\frac{(g_s-I)e_1}{9}-\delta\frac{(h_s-I)e_1}{3}\pmod3,\qquad
+ b_s=(r_s-I)e_2.
+\]
+Both are \(W\)-valued cocycles. The pair \((e_1/27,\delta e_1/9)\)
+represents a point in the required fiber. Its Galois differences, under
+the identification \((u,v)\mapsto u-\psi^{-1}(v)\) of the kernel with
+\(W\), are \(c_s\). Hence the fiber has a rational point if and only if
+\(c_s=(r_s-I)w\) for some fixed \(w\in W\).
+
+Expanding the two determinants by columns gives
+\[
+ \det(c_s,b_s)=
+ \frac{\det(1-g_s)}9-\delta\frac{\det(1-h_s)}3\pmod3.           \tag{7}
+\]
+If \(c_s\) is a coboundary the determinant is zero, since
+\(r_s e_1=e_1\). This gives (6) at Frobenius elements. Conversely,
+(6) gives vanishing in (7) for all \(s\) by Chebotarev, as the right
+side is a class function factoring through a finite quotient. The
+matrices with columns \(c_s,b_s\) have pairwise singular differences
+by the cocycle identity. If the \(b_s\) span \(W\), the common-line
+argument of Lemma~\ref{lattice} gives a common kernel, so \(c_s\)
+is a fixed scalar multiple of \(b_s\). This proves the required
+coboundary condition.
+
+\medskip
+\noindent\textbf{The span of the \(b_s\).}
+We give the details, as this is also useful for the search.
+Write the Tate normal form for \((E,P)\) as
+\[
+ E_t:\ y^2+(1-c)xy-by=x^3-bx^2,\qquad P=(0,0),\qquad
+ c=t^2(t-1),\quad d=t^2-t+1,\quad b=cd.
+\]
+Indeed, in the Tate form \cite{K} we have \(3P=(c,b-c)\), \(c\ne0\).
+Putting \(d=b/c\), the equality \(x(6P)=x(3P)\) gives
+\((d-1)^3+(d-1)c-c^2=0\). Thus \(t=c/(d-1)\) gives the formulas above.
+Set \(D=t^3-6t^2+3t+1\). Then
+\(\Delta(E_t)=t^9(t-1)^9d^3D\).
+
+If the \(b_s\) fail to span \(W\), they span a stable line since
+\(r_s b_u=b_{su}-b_s\). This line is distinct from \(\langle e_1\rangle\)
+by the nontriviality of the mod-three cyclotomic character. It gives a
+second rational root of the \(3\)-division polynomial. To exclude this,
+move \(3P\) to the origin and its tangent to \(y=0\). The new equation
+is \(y^2+a_1xy+a_3y=x^3\), where
+\[
+ a_1=1-c+2(t^2-1),\qquad a_3=-t^3(t-1)^3,\qquad
+ a_1^3-27a_3=-d^3D .
+\]
+The three other roots are \(-(z^2+a_1z+a_1^2)/9\) as
+\(z^3=a_1^3-27a_3\). This follows by substitution in
+\(3x^3+a_1^2x^2+3a_1a_3x+3a_3^2\). The values are distinct, since a
+coincidence would make the third cube root equal to \(a_1\).
+A rational value would give \([\Q(z):\Q]\le2\), forcing \(D\) to be
+a rational cube. The smooth cubic
+\[
+               X^3-6X^2Y+3XY^2+Y^3=Z^3
+\]
+has just \((1:0:1),(0:1:1),(1:1:-1)\) over \(\Q\). Indeed, with the
+first point as origin its elliptic model is
+\(y^2=x^3-108x^2+3888x-34992\). Magma gives rank bounds \(0,0\)
+and torsion order three in \texttt{identities54.m}. None of these
+points gives an admissible \(t\). This proves Theorem~\ref{criterion}.
+\hfill\(\square\)
+
+\section*{5. A bounded exclusion for rational factors}
+
+Write \(F\) with a point of order three at the origin and tangent
+\(y=0\). A rational \(2\)-point has abscissa the negative of a square,
+by completing the square. Scaling, with a choice of sign, gives
+\[
+ F_A:\ y^2+(A-2)xy+Ay=x^3,\qquad (-1,-1)\in F_A[2],\qquad
+ \Delta(F_A)=A^3(A-8)(A+1)^2 .
+\]
+Here \(A\) denotes a rational parameter. Write
+\(H(u/v)=\max(|u|,|v|)\) in lowest terms.
+
+\begin{corollary}\label{search}
+No pair in Theorem~\ref{criterion} satisfies both \(H(t)\le25000\)
+and \(H(A)\le25000\).
+\end{corollary}
+\begin{proof}
+We first show that for \(t=a/b_0\) in lowest terms, \(b_0>0\), and
+\(M=ab_0(a-b_0)\), a necessary condition is
+\[
+                  A\in M\Q^{\times3}\ \cup\ M^{-1}\Q^{\times3}. \tag{8}
+\]
+On a model with a rational flex \(U=(0,0)\) and tangent \(y=0\),
+\(\operatorname{div}(y)=3(U)-3(O)\). There is a rational function
+\(w\) over \(\Q\) with \(w^3=y\circ[3]\). Indeed
+\([3]^*((U)-(O))\) is principal since it represents \(3U\) in
+\(\operatorname{Pic}^0\). Normalize a function with this divisor by
+its leading coefficient at \(O\), using \(-x/y\) as local parameter.
+The leading coefficient of \(y\circ[3]\) is \(-1/27\), a cube.
+Translation gives a character \(V\mapsto w(\cdot+V)/w\) on the
+\(3\)-torsion with values in \(\mu_3\). It is nontrivial, since otherwise
+\(y\) would be a cube, and its kernel is \(\langle U\rangle\) since
+\(U\) is rational. Thus applying this character to the Kummer class
+of a point \(Q\ne O,U\) gives the cube class of \(y(Q)\).
+
+A rational point in the fiber of Section~4 identifies the two Kummer
+classes via \(\psi\). The two characters agree up to inversion under
+this identification, since their kernels correspond. On \(E_t\), in the
+coordinates at \(3P\), the ordinate of \(P\) is
+\(-(b-c)+(t^2-1)c=t^2(t-1)^2\). On \(F_A\) the ordinate of the negative
+of the marked flex is \(-A\). Allowing both signs of the point of order
+three gives (8), as \(t(t-1)=M/b_0^3\).
+
+The program \texttt{check54.cpp} enumerates all \(759\,920\,357\)
+reduced parameters \(t\ne0,1\) in the stated range. For each, it
+enumerates (8) as follows. In \(A=k/l\) with coprime numerator and
+denominator, a prime with valuation \(1\bmod3\) in \(M\) contributes
+\(p\) to \(|k|\) or \(p^2\) to \(l\), up to cubes. For valuation
+\(2\bmod3\) the roles are reversed. The three factors of \(M\) are
+pairwise coprime. After multiplying by all possible cubes, the program
+takes both signs and reciprocals, omitting singular models. This gives
+\(86\,254\,516\) pairs counted with multiplicity. For each pair it
+retains only the signs in (6) that work at every prime tested so far,
+skipping primes dividing a denominator or a model discriminant.
+No pair survives the primes through \(113\).
+
+To reproduce the computation, run \texttt{magma -b identities54.m},
+compile \texttt{check54.cpp} with \texttt{g++ -O3 -std=c++17} and run
+the resulting executable. The calculation gives no upper bound on
+the parameter heights of a putative example.
+\end{proof}
+
+\medskip
+\begin{corollary}
+Let \(J/\Q\) be a geometrically split genus-two Jacobian and
+\(G=J(\Q)_{\tors}\). If \(81\mid\#G\), then \(G\) is one of
+\([81],[3,27],[9,9]\). If \(G\) contains a point of order \(27\), then \(G\) is one of
+\[
+               [27],\quad [54],\quad [108],\quad [2,54],
+               \quad [3,27],\quad [81].
+\]
+In particular, a rational point of order \(162\) forces geometric simplicity.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{main} we may assume that \(J\) splits over \(\Q\).
+Then \(\#G\) divides the product of the two elliptic torsion orders.
+If \(81\) divides the product, both elliptic groups are \([9]\) by
+Mazur's theorem. The Weil pairing bounds the \(3\)-rank by two,
+giving the first list. If the valuation at three of the product is
+three, one group is \([9]\) and the other is \([3],[6],[12]\) or
+\([2,6]\). Thus \(\#G\mid108\), giving the remaining possibilities.
+\end{proof}
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{BBDN}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem[BBDN]{BBDN} J. Bosman, P. Bruin, A. Dujella and F. Najman,
+\href{https://arxiv.org/abs/1201.0252}{Ranks of elliptic curves with prescribed torsion over number fields},
+Int. Math. Res. Not. IMRN (2014), 2885--2923.
+\bibitem[BHLS]{BHLS} R. Br\"oker, E. W. Howe, K. E. Lauter and P. Stevenhagen,
+\href{https://arxiv.org/abs/1403.6911}{Genus-\(2\) curves and Jacobians with a given number of points}, \S5.
+\bibitem[K]{K} D. S. Kubert, Universal bounds on the torsion of elliptic curves,
+Proc. London Math. Soc. (3) \textbf{33} (1976), 193--237.
+\bibitem[M]{M} B. Mazur,
+\href{https://www.numdam.org/item/PMIHES_1977__47__33_0/}{Modular curves and the Eisenstein ideal},
+Publ. Math. IH\'ES \textbf{47} (1977), 33--186.
+\bibitem[C64]{C64} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-exponent-64-obstruction.html}{Geometric exponent \(64\) obstruction},
+12 December 2026.
+\bibitem[KN]{KN} S. Kamienny and F. Najman,
+\href{https://arxiv.org/abs/1103.5906}{Torsion groups of elliptic curves over quadratic fields},
+Acta Arith. \textbf{152} (2012), 291--305.
+\bibitem[N]{N} F. Najman,
+\href{https://arxiv.org/abs/2611.03933}{Classification of torsion of elliptic curves over sextic fields},
+Theorem 1.1.
+\bibitem[P]{partial} \emph{Rational \([2,2,18]\) on geometrically split abelian surfaces},
+research note, 12 December 2026, \S3, proof of Lemma 4.
+\bibitem[ST]{ST} J.-P. Serre and J. Tate,
+\href{https://doi.org/10.2307/1970722}{Good reduction of abelian varieties},
+Ann. of Math. (2) \textbf{88} (1968), 492--517.
+\end{thebibliography}
+\endgroup
+\end{document}

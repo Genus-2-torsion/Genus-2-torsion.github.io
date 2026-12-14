@@ -194,8 +194,9 @@ class KnowledgeTests(unittest.TestCase):
                 t2.append(group_key(ast.literal_eval(line.split("|")[0])))
         self.assertEqual(len(t2), 77)
         self.assertTrue(set(knowledge._SPLIT_FAMILY) <= set(t2))
-        self.assertEqual(len(knowledge._SPLIT_FAMILY) + len([k for k in knowledge._SPLIT_OPEN_NOTES
-                                                             if k != "11" and k not in knowledge.QSPLIT_CONDITION_KEYS]), 20)   # HLP Table 1
+        hlp_open = [k for k in knowledge._SPLIT_OPEN_NOTES
+                    if "HLP2000" in knowledge.infinite_record("split", k)["sources"]]
+        self.assertEqual(len(knowledge._SPLIT_FAMILY) + len(hlp_open), 20)   # HLP Table 1
         # split [11] (2026-10-20): open, with a remark on why the construction of 11.b gives no family
         rec = knowledge.infinite_record("split", "11")
         self.assertEqual((rec["grade"], rec["sources"]), ("open", ["BNSS2026", "ThisSite"]))
@@ -254,6 +255,7 @@ class KnowledgeTests(unittest.TestCase):
             "35": "QSimple35Obstruction", "70": "QSimple35Obstruction",
             "63": "QSimple63Obstruction",
             "45": "QSimple45Obstruction",
+            "54": "GeometricPrimary3",
             "55": "Geometric11MixedObstruction",
             "2.2.14": "QSimple2214Obstruction",
             "2.28": "QSimple228Obstruction",
@@ -272,6 +274,34 @@ class KnowledgeTests(unittest.TestCase):
         rec = knowledge.infinite_record("split", "13")
         self.assertIn("Mazur1977", rec["sources"])
         self.assertTrue(rec["note"].startswith(knowledge.exclusions_record("13")["qsplit"]["reason"]))
+
+    def test_geometric_primary_three(self):
+        """The class-specific exclusion for [54] and the two lists of Corollary 7."""
+        proof = "GeometricPrimary3"
+        groups = {g["key"]: g for g in read_json(ROOT / "data" / "groups.json")["groups"]}
+        group = groups["54"]
+        self.assertTrue(group["known"]["simple"])
+        self.assertEqual(set(group["exclusions"]), {"gsplit"})
+        self.assertEqual(group["exclusions"]["gsplit"]["proof_url"], knowledge.SOURCES[proof]["url"])
+        self.assertEqual(group["infinite"]["split"]["grade"], "open")
+        self.assertEqual(group["infinite"]["split"]["sources"], [proof])
+        self.assertIn("25,000", group["infinite"]["split"]["note"])
+        for key in ("54", "108", "2.54", "3.27", "9.9"):
+            rec = knowledge.exclusions_record(key)
+            self.assertEqual(set(rec), {"gsplit"}, key)
+            self.assertEqual(rec["gsplit"]["sources"][0], proof)
+            self.assertNotEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+        for key in ("27", "81", "3.9", "2.2.18"):
+            self.assertEqual(knowledge.exclusions_record(key), {}, key)
+        for key in ("162", "243", "3.54", "9.18", "2.108", "3.3.9"):
+            rec = knowledge.exclusions_record(key)
+            self.assertEqual(set(rec), {"gsplit", "qsplit"}, key)
+            self.assertEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
+        sources = KNOWLEDGE_DIR / "sources"
+        for name in ("split-54.pdf", "split-54.tex", "split-54-verification.zip", "check54.cpp", "identities54.m"):
+            self.assertTrue((sources / name).is_file(), name)
+        self.assertTrue((sources / "identities54.log").read_text().rstrip().endswith("ALL CHECKS PASSED"))
+        self.assertTrue((sources / "check54.log").read_text().rstrip().endswith("Survivors = 0"))
 
     def test_geometric_eleven_torsion(self):
         for key in ("55", "77", "1331"):

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 07:38 UTC",
+  "generated": "2026-12-14 13:51 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -82,6 +82,21 @@
       "cite": "Six exclusions at rational torsion order 256, census proof of 11 November 2026. A principally polarized abelian surface split over Q with rational torsion of order 256 has full rational 2-torsion, at every splitting degree.",
       "url": "proofs/qsplit-order-256-obstruction.html",
       "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks"
+    },
+    "GeometricPrimary3": {
+      "short": "rational 27-torsion and the [54] exclusion (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Rational 27-torsion on geometrically split abelian surfaces, census proof of 14 December 2026. The rational 3-primary torsion has order at most 81. On a principally polarized surface simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81].",
+      "url": "proofs/geometric-primary-3.html",
+      "used_for": "Theorem 1 excludes [54] for Jacobians simple over ℚ and split over ℚ̄. Theorem 5 and Corollary 6 give a gluing criterion and a bounded search for the open case split over ℚ. Corollary 7 restricts both split classes."
+    },
+    "NajmanSextic2026": {
+      "short": "Najman, sextic torsion (2026)",
+      "year": 2026,
+      "cite": "F. Najman, Classification of torsion of elliptic curves over sextic fields, arXiv:2611.03933 (2026).",
+      "url": "https://arxiv.org/abs/2611.03933",
+      "used_for": "Theorem 1.1 gives [27] and [3,9] as the only sextic elliptic torsion groups of order divisible by 27."
     },
     "GeometricLargePrimeSplitting": {
       "short": "8ℓ-torsion splitting proof (2026)",
@@ -463,7 +478,7 @@
       "year": 2014,
       "cite": "J. Bosman, P. Bruin, A. Dujella, F. Najman, Ranks of elliptic curves with prescribed torsion over number fields, Int. Math. Res. Not. IMRN 2014, no. 11, 2885–2923 (arXiv:1201.0252).",
       "url": "https://doi.org/10.1093/imrn/rnt013",
-      "used_for": "Theorem 11(1), Lemmas 12 and 13, Theorem 9(1) and §4.1 (numbering of arXiv:1201.0252v1): elliptic curves over quadratic fields with a point of order 13; used in the ℚ-simple [13] exclusion"
+      "used_for": "Theorem 11(1), Lemmas 12 and 13, Theorem 9(1) and §4.1 of arXiv:1201.0252v1 give the input for the ℚ-simple [13] exclusion. Theorem 9(3) and §4 give the isogeny to the conjugate for quadratic elliptic curves with an 18-point, used for [54]."
     },
     "Vukorepa2022": {
       "short": "Vukorepa 2022",

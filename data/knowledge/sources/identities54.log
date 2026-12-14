@@ -1,0 +1,5 @@
+Tate forms, division polynomial and discriminants verified.
+Elliptic Curve defined by y^2 = x^3 - 108*x^2 + 3888*x - 34992 over Rational Field
+Rank bounds: 0 0 Torsion order: 3
+All auxiliary cubic points: { (0 : 1 : 1), (1 : 0 : 1), (-1 : -1 : 1) }
+ALL CHECKS PASSED

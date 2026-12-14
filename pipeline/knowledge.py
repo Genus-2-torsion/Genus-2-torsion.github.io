@@ -102,6 +102,19 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "GeometricPrimary3": {
+        "short": "rational 27-torsion and the [54] exclusion (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Rational 27-torsion on geometrically split abelian surfaces, census proof of 14 December 2026. The rational 3-primary torsion has order at most 81. On a principally polarized surface simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81].",
+        "url": "proofs/geometric-primary-3.html",
+        "used_for": "Theorem 1 excludes [54] for Jacobians simple over ℚ and split over ℚ̄. Theorem 5 and Corollary 6 give a gluing criterion and a bounded search for the open case split over ℚ. Corollary 7 restricts both split classes.",
+    },
+    "NajmanSextic2026": {
+        "short": "Najman, sextic torsion (2026)", "year": 2026,
+        "cite": "F. Najman, Classification of torsion of elliptic curves over sextic fields, arXiv:2611.03933 (2026).",
+        "url": "https://arxiv.org/abs/2611.03933",
+        "used_for": "Theorem 1.1 gives [27] and [3,9] as the only sextic elliptic torsion groups of order divisible by 27.",
+    },
     "GeometricLargePrimeSplitting": {
         "short": "8ℓ-torsion splitting proof (2026)", "year": 2026,
         "kind": "proof",
@@ -431,7 +444,7 @@ SOURCES = {
         "short": "Bosman–Bruin–Dujella–Najman 2014", "year": 2014,
         "cite": "J. Bosman, P. Bruin, A. Dujella, F. Najman, Ranks of elliptic curves with prescribed torsion over number fields, Int. Math. Res. Not. IMRN 2014, no. 11, 2885–2923 (arXiv:1201.0252).",
         "url": "https://doi.org/10.1093/imrn/rnt013",
-        "used_for": "Theorem 11(1), Lemmas 12 and 13, Theorem 9(1) and §4.1 (numbering of arXiv:1201.0252v1): elliptic curves over quadratic fields with a point of order 13; used in the ℚ-simple [13] exclusion",
+        "used_for": "Theorem 11(1), Lemmas 12 and 13, Theorem 9(1) and §4.1 of arXiv:1201.0252v1 give the input for the ℚ-simple [13] exclusion. Theorem 9(3) and §4 give the isogeny to the conjugate for quadratic elliptic curves with an 18-point, used for [54].",
     },
     "Vukorepa2022": {
         "short": "Vukorepa 2022", "year": 2022,
@@ -572,6 +585,9 @@ GEOMETRIC_ORDER256_EXCLUSIONS = frozenset({"16.16", "8.32", "2.8.16"})
 EXPONENT64_ALLOWED = frozenset({"64", "2.64"})
 # On a geometrically split surface, 56 | #torsion forces splitting over ℚ and torsion [56], [2,28] or [2,56].
 QSPLIT_56_ALLOWED = frozenset({"56", "2.28", "2.56"})
+# Corollary 7 of the 27-torsion proof gives necessary conditions on the full group.
+SPLIT_81_ORDER_ALLOWED = frozenset({"81", "3.27", "9.9"})
+SPLIT_27_POINT_ALLOWED = frozenset({"27", "54", "108", "2.54", "3.27", "81"})
 
 
 def exclusions_record(key: str) -> dict:
@@ -686,6 +702,20 @@ def exclusions_record(key: str) -> dict:
         exclusions["gsplit"] = record("Geometric256Obstruction", GSPLIT_REASON["16.16"], GSPLIT_SOURCES["16.16"])
     elif exponent % 64 == 0 and key not in EXPONENT64_ALLOWED:
         exclusions["gsplit"] = record("GeometricExponent64Obstruction", GSPLIT_REASON["2.2.64"], GSPLIT_SOURCES["2.2.64"])
+    # Keep earlier proofs for overlapping exclusions. The combined split side is
+    # still open for [54], even though the simple-over-Q case is impossible.
+    if ((order % 81 == 0 and key not in SPLIT_81_ORDER_ALLOWED) or
+            (exponent % 27 == 0 and key not in SPLIT_27_POINT_ALLOWED)):
+        reason = ("On a geometrically split genus-2 Jacobian, divisibility of the torsion order by 81 "
+                  "forces the full group to be [81], [3,27] or [9,9]. A point of order 27 allows only "
+                  "[27], [54], [108], [2,54], [3,27] or [81].")
+        for cls in ("qsplit", "gsplit"):
+            exclusions.setdefault(cls, record("GeometricPrimary3", reason, ["Mazur1977", "NajmanSextic2026", "BBDN2014"]))
+    elif (exponent % 27 == 0 or order % 81 == 0) and key not in {"27", "81"}:
+        exclusions.setdefault("gsplit", record(
+            "GeometricPrimary3",
+            "On a genus-2 Jacobian simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81]. If 81 divides the torsion order, only [81] is possible.",
+            ["NajmanSextic2026", "BBDN2014", "Kamienny1992", "KenkuMomose1988", "SerreTate1968"]))
     return exclusions
 
 
@@ -919,6 +949,10 @@ _SPLIT_EXACT = {
     ),
 }
 _SPLIT_OPEN_NOTES = {
+    "54": ("The case split over ℚ remains open. It is equivalent to finding geometrically nonisogenous "
+           "elliptic curves E and F over ℚ with torsion [9] and [6], a Galois-equivariant anti-isometry "
+           "E[3] → F[3] and a fixed sign δ = ±1 such that #E(𝔽ₚ) ≡ 3δ #F(𝔽ₚ) (mod 27) at every common "
+           "good prime p > 3. No pair has both parameter heights at most 25,000 in the proof’s models."),
     # split [11] (2026-10-19, torsion_jac notes/split11_2026_10_19.md)
     "11": "a single curve is known, 11.b (BNSS2026): the (2,2)-gluing of an elliptic curve E over ℚ(√11) with a point of order 11 to its Galois conjugate E^σ. The gluing needs E[2] ≅ E^σ[2] over the quadratic field, which is not automatic. The curves E over quadratic fields with a point of order 11 are parametrised by s ∈ ℚ (via X₁(11)), and the s for which E[2] ≅ E^σ[2] are the images of the rational points of a curve Y of genus at least 8 (a degree-6 cover of the s-line whose reductions modulo 101, 103 and 107 are absolutely irreducible of genus 8). So this construction gives only finitely many curves; to height 400 in s the only one is 11.b (split_11_remark.log; a remark, not a certificate)",
     # necessary conditions for the open split-over-Q groups (2026-11-15, proofs/qsplit-necessary-conditions.html)
@@ -1054,6 +1088,8 @@ def infinite_record(side: str, key: str) -> dict:
     if key in notes:
         if side == "split" and key == "11":
             src = ["BNSS2026", "ThisSite"]
+        elif side == "split" and key == "54":
+            src = ["GeometricPrimary3"]
         elif side == "split" and key in QSPLIT_CONDITION_KEYS:
             src = ["QSplitConditions"]
         elif side == "simple" and key == "2.22":

@@ -141,7 +141,12 @@ split abelian surface simple over ℚ, with no polarization hypothesis
 [2,2,24] and [2,2,2,12], the census groups of order divisible by 96, impossible in the
 **geometrically split, simple over ℚ** class. [2,48] and [2,2,24] have split-over-ℚ examples and
 exact split grades, which are unchanged; for [2,2,2,12] the split-over-ℚ class is still open.
-The five groups with neither an example nor an exclusion in the **split over ℚ** class, [25], [32],
+The [27-torsion theorem](proofs/geometric-primary-3.html) bounds rational 3-primary torsion on
+geometrically split abelian surfaces by 81. A genus-2 Jacobian simple over ℚ and split over ℚ̄
+with a point of order 27 has full torsion [27] or [81]. This excludes [54] in that class.
+The **split over ℚ** case of [54] is open. The proof gives a gluing criterion and a
+[reproducible search](data/knowledge/sources/split-54-verification.zip) through height 25,000 in each parameter.
+The five other groups with neither an example nor an exclusion in the **split over ℚ** class, [25], [32],
 [2,28], [2,2,20] and [2,2,2,12], carry notes with proved necessary conditions for a genus-2 Jacobian
 split over ℚ with that torsion (`proofs/qsplit-necessary-conditions.html`, with PDF/LaTeX and a Magma
 certificate). These are not exclusions and do not change any grade.

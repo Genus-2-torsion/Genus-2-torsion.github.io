@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 07:38 UTC",
+  "generated": "2026-12-14 13:51 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -7240,7 +7240,20 @@
         "gsplit": false,
         "undecided": false
       },
-      "exclusions": {},
+      "exclusions": {
+        "gsplit": {
+          "reason": "On a genus-2 Jacobian simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81]. If 81 divides the torsion order, only [81] is possible.",
+          "sources": [
+            "GeometricPrimary3",
+            "NajmanSextic2026",
+            "BBDN2014",
+            "Kamienny1992",
+            "KenkuMomose1988",
+            "SerreTate1968"
+          ],
+          "proof_url": "proofs/geometric-primary-3.html"
+        }
+      },
       "n_curves": 1,
       "infinite": {
         "simple": {
@@ -7251,8 +7264,10 @@
         },
         "split": {
           "grade": "open",
-          "sources": [],
-          "note": "",
+          "sources": [
+            "GeometricPrimary3"
+          ],
+          "note": "The case split over ℚ remains open. It is equivalent to finding geometrically nonisogenous elliptic curves E and F over ℚ with torsion [9] and [6], a Galois-equivariant anti-isometry E[3] → F[3] and a fixed sign δ = ±1 such that #E(𝔽ₚ) ≡ 3δ #F(𝔽ₚ) (mod 27) at every common good prime p > 3. No pair has both parameter heights at most 25,000 in the proof’s models.",
           "inherited_from": null
         }
       }

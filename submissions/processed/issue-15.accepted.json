@@ -1,0 +1,29 @@
+{
+  "schema": "genus-2-torsion/submission/1",
+  "f": "-2975*x^6 - 6755*x^5 + 26815*x^4 + 45566*x^3 - 92843*x^2 - 78785*x + 123025",
+  "h": "x^2 + x",
+  "group": [
+    54
+  ],
+  "class": "simple",
+  "generators": [
+    [
+      "x^2 + 39/10*x + 16/5",
+      "-294*x - 882",
+      2
+    ]
+  ],
+  "submitter": "Ari Shnidman",
+  "affiliation": "Temple University",
+  "github": "arishnidman",
+  "reference": "new",
+  "discoverer": "Adam Logan and Ari Shnidman",
+  "year": 2026,
+  "notes": "Found with help of GPT 6.3 Astra",
+  "date": "2026-12-13",
+  "source": {
+    "kind": "issue",
+    "number": 15,
+    "url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/15"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "paper": "https://arxiv.org/abs/2608.28543v1",
   "paper_groups": 95,
-  "census_groups": 98,
-  "new_groups": 3,
+  "census_groups": 99,
+  "new_groups": 4,
   "discoveries": [
     {
       "date": "2026-09-18",
@@ -196,6 +196,18 @@
       "curve_url": "https://genus-2-torsion.github.io/curve.html?id=2.2.20.b",
       "source_url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/13",
       "conductor": "759150"
+    },
+    {
+      "date": "2026-12-13",
+      "date_basis": "Reported",
+      "scope": "New group",
+      "group": "[54]",
+      "jacobian_class": "geometrically simple",
+      "person": "Adam Logan and Ari Shnidman",
+      "model": null,
+      "curve_id": "54.a",
+      "curve_url": "https://genus-2-torsion.github.io/curve.html?id=54.a",
+      "source_url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/15"
     }
   ]
 }

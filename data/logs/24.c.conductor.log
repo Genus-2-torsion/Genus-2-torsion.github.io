@@ -1,0 +1,5 @@
+[0.0200000 s] minimal model y^2 + (x) y = -x^5 + 3*x^4 - 3*x^3 + 3*x + 1, discriminant 3104000
+[0.0200000 s] discriminant factored: 2^8 * 5^3 * 97
+[0.0200000 s] MINIMAL_MODEL_DONE
+[0.170000 s] conductor 970 = 2 * 5 * 97
+[0.170000 s] CONDUCTOR_DONE

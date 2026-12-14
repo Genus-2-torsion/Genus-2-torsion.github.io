@@ -1,0 +1,32 @@
+{
+  "schema": "genus-2-torsion/submission/1",
+  "f": "x^6 - 3*x^5 + 3*x^3 + 3*x^2 + x",
+  "h": "x^2",
+  "group": [
+    24
+  ],
+  "class": "simple",
+  "generators": [
+    [
+      "x^2 + x + 1/2",
+      "-2*x - 3/2",
+      2
+    ]
+  ],
+  "submitter": "Filip Najman",
+  "affiliation": "University of Zagreb",
+  "github": "F-Najman",
+  "reference": "LMFDB extended genus 2 database (Booker–Sutherland), curve 970.b.1 (table g2c_curves_new, label 970.b1 on devmirror.lmfdb.xyz, read 2026-12-14)",
+  "discoverer": "Booker–Sutherland (extended database)",
+  "year": 2026,
+  "notes": "A geometrically simple curve with torsion [24] and conductor 970 = 2 * 5 * 97, smaller than the conductor 1908 of the census curve 24.a. In the LMFDB extended genus 2 data (devmirror.lmfdb.xyz, g2c_curves_new: is_simple_geom = true, torsion_subgroup = [24]) it is the curve of smallest conductor with this group. It is also Q-isomorphic (Magma's IsIsomorphic) to the member a = 9 of the [24] family C_a of A. Logan and A. Shnidman (note, December 2026, Section 2); its model there reduces to y^2 + x*y = x^5 + 3*x^4 + 3*x^3 - 3*x + 1. Checked locally with pipeline/magma/prepare_submission.m (Magma V2.30-1): J(Q)_tors = [24]; the gcd of #J(F_p) over the 25 primes 3 <= p <= 107 with p != 5, 97 is 24 (sharp); strict prime 7, chi = x^4 - x^3 + 6*x^2 - 7*x + 49, so J is geometrically simple. Minimal discriminant 3104000 = 2^8 * 5^3 * 97: v_2 < 12, so Magma's conductor exponent at 2 does not come from Ogg's formula. Submitted by F. Najman; the curve is due to the database cited under Reference.",
+  "date": "2026-12-14",
+  "source": {
+    "kind": "file",
+    "path": "submissions/inbox/simple_24_970.json"
+  },
+  "sources": [
+    "BookerSutherland"
+  ],
+  "lmfdb_label": "970.b.1"
+}

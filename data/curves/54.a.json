@@ -1,0 +1,222 @@
+{
+  "schema": "genus-2-torsion/curve/1",
+  "id": "54.a",
+  "group": [
+    54
+  ],
+  "group_key": "54",
+  "group_bracket": "[54]",
+  "order": 54,
+  "class": "simple",
+  "class_certified": true,
+  "class_text": "geometrically simple",
+  "status": "certified",
+  "new_group": true,
+  "new_for_class": true,
+  "accepted_because": "new group",
+  "curve": {
+    "f": [
+      "123025",
+      "-78785",
+      "-92843",
+      "45566",
+      "26815",
+      "-6755",
+      "-2975"
+    ],
+    "h": [
+      "0",
+      "1",
+      "1"
+    ],
+    "f_str": "-2975*x^6 - 6755*x^5 + 26815*x^4 + 45566*x^3 - 92843*x^2 - 78785*x + 123025",
+    "h_str": "x^2 + x",
+    "g": [
+      "492100",
+      "-315140",
+      "-371371",
+      "182266",
+      "107261",
+      "-27020",
+      "-11900"
+    ],
+    "g_str": "-11900*x^6 - 27020*x^5 + 107261*x^4 + 182266*x^3 - 371371*x^2 - 315140*x + 492100",
+    "g_scale": "1",
+    "discriminant": "-627304865309250595698896106946560000000000000",
+    "discriminant_digits": 45,
+    "igusa_clebsch": [
+      "2582704277832",
+      "168074575523283997764",
+      "144144421072537046824883773779912",
+      "-627304865309250595698896106946560000000000000"
+    ],
+    "g2_invariants": [
+      "-51090105640070084554330309347979460049922402307/2231166775470252480000000000000",
+      "-354649363753270740106847093637481816229857/371861129245042080000000000",
+      "-273431828630466774835197922789672201/5164737906181140000000"
+    ],
+    "rational_weierstrass_points": 0,
+    "minimal_model": {
+      "f": [
+        "123025",
+        "-78785",
+        "-92843",
+        "45566",
+        "26815",
+        "-6755",
+        "-2975"
+      ],
+      "h": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    "minimal_discriminant": "-153150601882141258715550807360000000000000",
+    "minimal_discriminant_factored": "-1 * 2^18 * 3^11 * 5^13 * 7^22 * 691",
+    "conductor": "1865700",
+    "conductor_factored": "2^2 * 3^3 * 5^2 * 691",
+    "conductor_note": "the exponent of 2 in the conductor was computed with Ogg's formula, for which Magma gives no correctness guarantee when v_2(disc) >= 12; odd exponents are rigorous",
+    "conductor_source": "magma"
+  },
+  "lmfdb": {
+    "label": "",
+    "kind": "jump",
+    "url": "https://www.lmfdb.org/Genus2Curve/Q/?jump=%5B%5B123025%2C-78785%2C-92843%2C45566%2C26815%2C-6755%2C-2975%5D%2C%5B0%2C1%2C1%5D%5D",
+    "snapshot_label": ""
+  },
+  "torsion": {
+    "invariants": [
+      54
+    ],
+    "order": 54,
+    "generators": [
+      {
+        "order": 54,
+        "mumford": [
+          "x^2 + 39/10*x + 16/5",
+          "-294*x - 882",
+          "2"
+        ]
+      }
+    ],
+    "method": "generators",
+    "generators_note": "",
+    "generators_submitted": 1,
+    "point_count_gcd": 54,
+    "point_count_primes": [
+      11,
+      13,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113
+    ],
+    "claimed": [
+      54
+    ],
+    "claim_matches": true
+  },
+  "simplicity": {
+    "geometrically_simple": true,
+    "strict_prime": 23,
+    "chi": "T^4 - 4*T^3 - 2*T^2 - 92*T + 529",
+    "primes_tried_below": 500,
+    "admissible_primes": 4,
+    "reducible_chi": 2
+  },
+  "q_simple": {
+    "certified": true,
+    "prime": 13,
+    "chi": "T^4 - 8*T^2 + 169"
+  },
+  "split": {
+    "geometrically_split": false,
+    "split_over_Q": false,
+    "certificate": null,
+    "isogenous_product": null,
+    "weil_restriction": null,
+    "cover_submitted": false,
+    "cover_accepted": false,
+    "cover_error": "",
+    "signature": {
+      "all_good_primes_fail_strictness": false,
+      "primes_checked": 41,
+      "reducible_chi": 11
+    }
+  },
+  "geometrically_isomorphic_to": [],
+  "discovery": {
+    "by": "Adam Logan and Ari Shnidman",
+    "year": 2026,
+    "historical": false
+  },
+  "reference": "new",
+  "sources": [],
+  "rm": false,
+  "notes": "Found with help of GPT 6.3 Astra",
+  "submitter": {
+    "name": "Ari Shnidman",
+    "github": "arishnidman",
+    "affiliation": "Temple University"
+  },
+  "submitted": {
+    "f": [
+      "123025",
+      "-78785",
+      "-92843",
+      "45566",
+      "26815",
+      "-6755",
+      "-2975"
+    ],
+    "h": [
+      "0",
+      "1",
+      "1"
+    ],
+    "claimed_group": [
+      54
+    ],
+    "claimed_class": "simple",
+    "cover": null,
+    "lmfdb_label_given": ""
+  },
+  "source": {
+    "kind": "issue",
+    "number": 15,
+    "url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/15"
+  },
+  "dates": {
+    "submitted": "2026-12-13",
+    "verified": "2026-12-14 07:38:30 UTC"
+  },
+  "verification": {
+    "host": "Mordell (Dept. of Mathematics, Univ. of Zagreb)",
+    "magma_version": "2.30-1",
+    "cputime_seconds": "0.260000",
+    "verify_lib_sha256": "ea7e783cb70f074211e1009d5aa6277f7c28d9b6eaac7647b9f0e373b9961c8b",
+    "log": "data/logs/54.a.log",
+    "conductor_log": "data/logs/54.a.conductor.log",
+    "conductor_cputime_seconds": 0.68
+  }
+}

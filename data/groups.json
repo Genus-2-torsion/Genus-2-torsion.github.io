@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12 22:18 UTC",
+  "generated": "2026-12-14 07:38 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -30,12 +30,12 @@
     "exclusions": "proved impossibility, indexed by class; each entry has a reason, sources and a proof_url; an absent entry makes no impossibility claim",
     "order": "groups are listed as in the paper's tables: by number of invariant factors, then lexicographically"
   },
-  "n_groups": 98,
-  "n_curves": 200,
-  "n_certified": 200,
+  "n_groups": 99,
+  "n_curves": 202,
+  "n_certified": 202,
   "n_verified": 0,
   "n_groups_by_class": {
-    "simple": 81,
+    "simple": 82,
     "qsplit": 75,
     "gsplit": 38,
     "undecided": 0
@@ -45,14 +45,14 @@
     "simple": {
       "exact": 64,
       "family": 0,
-      "open": 34,
+      "open": 35,
       "finite": 0,
       "impossible": 0
     },
     "split": {
       "exact": 70,
       "family": 0,
-      "open": 12,
+      "open": 13,
       "finite": 1,
       "impossible": 15
     }
@@ -4601,6 +4601,60 @@
       "classes": {
         "simple": [
           {
+            "id": "24.c",
+            "class": "simple",
+            "class_certified": true,
+            "status": "certified",
+            "class_text": "geometrically simple",
+            "f": [
+              "0",
+              "1",
+              "3",
+              "3",
+              "0",
+              "-3",
+              "1"
+            ],
+            "h": [
+              "0",
+              "0",
+              "1"
+            ],
+            "equation": {
+              "f": "x^6 - 3*x^5 + 3*x^3 + 3*x^2 + x",
+              "h": "x^2",
+              "text": "y^2 + x^2*y = x^6 - 3*x^5 + 3*x^3 + 3*x^2 + x"
+            },
+            "conductor": "970",
+            "conductor_sort": 970,
+            "conductor_note": "",
+            "discriminant_digits": 11,
+            "lmfdb": {
+              "label": "970.b.1",
+              "kind": "alpha-snapshot",
+              "url": "https://alpha.lmfdb.org/Genus2Curve/Q/?jump=%5B%5B0%2C1%2C3%2C3%2C0%2C-3%2C1%5D%2C%5B0%2C0%2C1%5D%5D",
+              "snapshot_label": "970.b.1"
+            },
+            "sources": [
+              "BookerSutherland"
+            ],
+            "rm": false,
+            "discovered_by": "Booker–Sutherland (extended database)",
+            "credit_differs": false,
+            "year": 2026,
+            "historical": false,
+            "first_source": "BookerSutherland",
+            "first_source_year": 2026,
+            "torsion_method": "generators",
+            "reference": "LMFDB extended genus 2 database (Booker–Sutherland), curve 970.b.1 (table g2c_curves_new, label 970.b1 on devmirror.lmfdb.xyz, read 2026-12-14)",
+            "new_group": false,
+            "new_for_class": false,
+            "certificate": "geometrically simple: Frobenius at p = 7 is strict (χ = T^4 - T^3 + 6*T^2 - 7*T + 49)",
+            "verified": "2026-12-14 07:38:33 UTC",
+            "submitted": "2026-12-14",
+            "source_kind": "file"
+          },
+          {
             "id": "24.a",
             "class": "simple",
             "class_certified": true,
@@ -4713,7 +4767,7 @@
         "undecided": []
       },
       "first_dated": {
-        "simple": null,
+        "simple": 0,
         "qsplit": null,
         "gsplit": null,
         "undecided": null
@@ -4731,7 +4785,7 @@
         "undecided": false
       },
       "exclusions": {},
-      "n_curves": 2,
+      "n_curves": 3,
       "infinite": {
         "simple": {
           "grade": "exact",
@@ -7096,6 +7150,109 @@
             "HLP2000"
           ],
           "note": "Howe 2015, Theorems 3.1 and 3.2: the Howe–Leprévost–Poonen (2,2)-gluing (HLP 2000, Prop. 4) of the fixed curve F = 42a1: y² = x³ − 31x² + 256x (Q = (32, 96) of order 8) with E_s: y² = x(x² + a_s x + b_s) (P of order 6), Howe's C^s₂₄: d y² = x⁶ + c₄x⁴ + c₂x² + c₀; (x, y) ↦ (x², y) and (x, y) ↦ (1/x², y/x³) map it onto F and E_s, so J is isogenous over ℚ to E_s × F, and the image of (2P, Q) has order 24 over ℚ(s). On Howe's curve D: w² = z³ + 14z² + 196z (9408q1, rank 2), s = −21[(z² + 196)(z² + 56z + 196) + 32(z + 14)(z − 14)w]/(z⁴ − 896z³ − 24696z² − 175616z + 38416), the identity A(B − 32) = ℓ²n² in ℚ(√−7)(D) and HLP Prop. 12 give a rational point of order 16 whose double is the image of (3P, Q), so ℤ/48 ⊂ J(ℚ). For R_k = (1 + 8k)P₂, P₂ = (7, −49), s(R_k) ≡ 3 (mod 5), where J(𝔽₅) = ℤ/48, so J(ℚ)_tors is exactly [48]; the G2-invariants at s = 3 and s = 21/31 differ. The members over P₁, P₂, P₃ are Howe's Corollary 3.5 curves; the census curve 48.a is not a member (its Jacobian has no factor 42a1) (family_48_split_certificate.log)",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "key": "54",
+      "group": [
+        54
+      ],
+      "bracket": "[54]",
+      "label": "ℤ/54",
+      "order": 54,
+      "rank": 1,
+      "classes": {
+        "simple": [
+          {
+            "id": "54.a",
+            "class": "simple",
+            "class_certified": true,
+            "status": "certified",
+            "class_text": "geometrically simple",
+            "f": [
+              "123025",
+              "-78785",
+              "-92843",
+              "45566",
+              "26815",
+              "-6755",
+              "-2975"
+            ],
+            "h": [
+              "0",
+              "1",
+              "1"
+            ],
+            "equation": {
+              "f": "-2975*x^6 - 6755*x^5 + 26815*x^4 + 45566*x^3 - 92843*x^2 - 78785*x + 123025",
+              "h": "x^2 + x",
+              "text": "y^2 + (x^2 + x)*y = -2975*x^6 - 6755*x^5 + 26815*x^4 + 45566*x^3 - 92843*x^2 - 78785*x + 123025"
+            },
+            "conductor": "1865700",
+            "conductor_sort": 1865700,
+            "conductor_note": "the exponent of 2 in the conductor was computed with Ogg's formula, for which Magma gives no correctness guarantee when v_2(disc) >= 12; odd exponents are rigorous",
+            "discriminant_digits": 45,
+            "lmfdb": {
+              "label": "",
+              "kind": "jump",
+              "url": "https://www.lmfdb.org/Genus2Curve/Q/?jump=%5B%5B123025%2C-78785%2C-92843%2C45566%2C26815%2C-6755%2C-2975%5D%2C%5B0%2C1%2C1%5D%5D",
+              "snapshot_label": ""
+            },
+            "sources": [],
+            "rm": false,
+            "discovered_by": "Adam Logan and Ari Shnidman",
+            "credit_differs": false,
+            "year": 2026,
+            "historical": false,
+            "first_source": null,
+            "first_source_year": null,
+            "torsion_method": "generators",
+            "reference": "new",
+            "new_group": true,
+            "new_for_class": true,
+            "certificate": "geometrically simple: Frobenius at p = 23 is strict (χ = T^4 - 4*T^3 - 2*T^2 - 92*T + 529)",
+            "verified": "2026-12-14 07:38:30 UTC",
+            "submitted": "2026-12-13",
+            "source_kind": "issue"
+          }
+        ],
+        "qsplit": [],
+        "gsplit": [],
+        "undecided": []
+      },
+      "first_dated": {
+        "simple": 0,
+        "qsplit": null,
+        "gsplit": null,
+        "undecided": null
+      },
+      "first_source": {
+        "simple": null,
+        "qsplit": null,
+        "gsplit": null,
+        "undecided": null
+      },
+      "known": {
+        "simple": true,
+        "qsplit": false,
+        "gsplit": false,
+        "undecided": false
+      },
+      "exclusions": {},
+      "n_curves": 1,
+      "infinite": {
+        "simple": {
+          "grade": "open",
+          "sources": [],
+          "note": "",
+          "inherited_from": null
+        },
+        "split": {
+          "grade": "open",
+          "sources": [],
+          "note": "",
           "inherited_from": null
         }
       }

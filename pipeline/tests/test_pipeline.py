@@ -256,6 +256,7 @@ class KnowledgeTests(unittest.TestCase):
             "63": "QSimple63Obstruction",
             "45": "QSimple45Obstruction",
             "54": "GeometricPrimary3",
+            "8.8": "QSimple88Obstruction",
             "55": "Geometric11MixedObstruction",
             "2.2.14": "QSimple2214Obstruction",
             "2.28": "QSimple228Obstruction",
@@ -274,6 +275,26 @@ class KnowledgeTests(unittest.TestCase):
         rec = knowledge.infinite_record("split", "13")
         self.assertIn("Mazur1977", rec["sources"])
         self.assertTrue(rec["note"].startswith(knowledge.exclusions_record("13")["qsplit"]["reason"]))
+
+    def test_qsimple_eight_pair(self):
+        proof = "QSimple88Obstruction"
+        self.assertIn(proof, knowledge.QSIMPLE_ONLY)
+        group = next(g for g in read_json(ROOT / "data" / "groups.json")["groups"] if g["key"] == "8.8")
+        self.assertTrue(group["known"]["qsplit"])
+        self.assertEqual(group["infinite"]["split"]["grade"], "exact")
+        self.assertEqual(group["exclusions"], knowledge.exclusions_record("8.8"))
+        for key in ("8.8", "8.16", "2.8.8", "2.2.8.8", "2.2.4.16", "2.2.4.32"):
+            rec = knowledge.exclusions_record(key)
+            self.assertEqual(set(rec), {"gsplit"}, key)
+            self.assertEqual(rec["gsplit"]["sources"][0], proof)
+            self.assertEqual(rec["gsplit"]["proof_url"], knowledge.SOURCES[proof]["url"])
+        for key in ("4.8", "2.4.8", "2.4.16", "2.2.4.8", "2.2.2.16", "2.4.32", "2.2.2.32"):
+            self.assertNotIn("gsplit", knowledge.exclusions_record(key), key)
+        sources = KNOWLEDGE_DIR / "sources"
+        for name in ("split-88.pdf", "split-88.tex", "split-88-verification.zip", "check88.m", "check88.py"):
+            self.assertTrue((sources / name).is_file(), name)
+        for log in ("check88.log", "check88-python.log"):
+            self.assertTrue((sources / log).read_text().rstrip().endswith("ALL CHECKS PASSED"))
 
     def test_geometric_primary_three(self):
         """The class-specific exclusion for [54] and the two lists of Corollary 7."""
@@ -728,8 +749,8 @@ class KnowledgeTests(unittest.TestCase):
                 self.assertEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
         self.assertNotIn("Geometric256Obstruction", knowledge.QSIMPLE_ONLY)
         self.assertNotIn("GeometricExponent64Obstruction", knowledge.QSIMPLE_ONLY)
-        # neither proved nor excluded: [64], [2,64]; [2,4,32] is open in the Q-simple class; [2,2,8,8] not recorded
-        for key in ("64", "2.64", "4.32", "2.2.2.32", "2.2.4.16"):
+        # [2,2,4,16] and [2,2,8,8] are covered by the [8,8] theorem.
+        for key in ("64", "2.64", "4.32", "2.2.2.32"):
             self.assertEqual(knowledge.exclusions_record(key), {}, key)
         self.assertNotIn("gsplit", knowledge.exclusions_record("2.4.32"))
         sources = KNOWLEDGE_DIR / "sources"

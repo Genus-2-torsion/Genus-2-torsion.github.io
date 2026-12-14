@@ -83,6 +83,11 @@ split over ℚ̄ (`GEOMETRIC_ORDER256_EXCLUSIONS` and the exponent-64 rule in `p
 [2,2,4,12] for Jacobians split over ℚ (its ℚ-simple case is the 3-torsion bound), and show that a rational point of
 order 64 on a geometrically split Jacobian forces full torsion [64] or [2,64], so [128] is impossible on both sides.
 [2,4,32] remains open for Jacobians simple over ℚ.
+The [8-torsion theorem](proofs/qsimple-88-obstruction.html) excludes subgroups [8,8] and [2,2,4,16]
+for Jacobians simple over ℚ and split over ℚ̄. In this class the only remaining possibilities for
+a full 2-primary group of order 256 are [2,4,32] and [2,2,2,32]. The split-over-ℚ family of [8,8]
+retains its exact grade. The [verification package](data/knowledge/sources/split-88-verification.zip)
+contains the paper, Magma and Python checks, and logs.
 The groups [17], [22], [23], [26], [29], [31], [33], [34], [39], [55], [2,22], and [2,26] are excluded
 for all **geometrically split** abelian surfaces over ℚ. Complete proofs and downloadable LaTeX
 are available from `proofs/geometric-17-obstruction.html`, `proofs/geometric-22-obstruction.html`,

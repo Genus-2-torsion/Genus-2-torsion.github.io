@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 13:51 UTC",
+  "generated": "2026-12-14 14:45 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -13035,7 +13035,18 @@
         "gsplit": false,
         "undecided": false
       },
-      "exclusions": {},
+      "exclusions": {
+        "gsplit": {
+          "reason": "A geometrically split principally polarized abelian surface over ℚ with rational torsion containing [8,8] or [2,2,4,16] splits over ℚ. Neither subgroup can occur when the surface is simple over ℚ.",
+          "sources": [
+            "QSimple88Obstruction",
+            "Geometric256Obstruction",
+            "Najman2010",
+            "SerreTate1968"
+          ],
+          "proof_url": "proofs/qsimple-88-obstruction.html"
+        }
+      },
       "n_curves": 1,
       "infinite": {
         "simple": {

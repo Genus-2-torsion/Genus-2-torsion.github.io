@@ -1,0 +1,13 @@
+Rank bounds over Q: 0 0
+Rank bounds over Q: 0 0
+p, #D, #C, #J: 5 4 6 16
+p, #D, #C, #J: 13 20 14 144
+p, #D, #C, #J: 17 16 30 576
+Local descent rows in Q2 square classes (-1,2,5) for x,x-1,x+1:
+[1 0 0 1 0 0 0 0 0]
+[0 0 0 0 0 0 0 1 0]
+[1 0 0 1 1 0 0 0 0]
+[0 0 0 0 0 1 0 0 1]
+[1 0 1 0 1 1 1 0 1]
+Involutions including identity with a primitive fixed vector: 4
+ALL CHECKS PASSED

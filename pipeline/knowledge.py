@@ -102,6 +102,13 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "QSimple88Obstruction": {
+        "short": "[8,8] and [2,2,4,16] force splitting over ℚ (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Two independent rational points of order eight on a geometrically split abelian surface, census proof of 14 December 2026.",
+        "url": "proofs/qsimple-88-obstruction.html",
+        "used_for": "Theorem 1 excludes subgroups [8,8] and [2,2,4,16] for principally polarized surfaces simple over ℚ and split over ℚ̄. Corollary 2 leaves [2,4,32] and [2,2,2,32] as the only possible 2-primary groups of order 256 in this class.",
+    },
     "GeometricPrimary3": {
         "short": "rational 27-torsion and the [54] exclusion (2026)", "year": 2026,
         "kind": "proof",
@@ -566,7 +573,7 @@ GSPLIT_SOURCES = {"16.16": ["QSplitOrder256Obstruction", "Najman2010", "Mazur197
 
 # gsplit proofs that need simplicity over ℚ (the others apply to every geometrically split surface)
 QSIMPLE_ONLY = {"QSimple13Obstruction", "QSimple2210Obstruction", "QSimple2214Obstruction", "QSimple28Obstruction", "QSimple40Obstruction", "QSimple612Obstruction", "QSimple96Obstruction", "QSimple45Obstruction", "QSimple228Obstruction", "QSimple30Obstruction", "QSimple35Obstruction", "QSimple63Obstruction",
-                "QSimpleRankTwoObstruction"}
+                "QSimpleRankTwoObstruction", "QSimple88Obstruction"}
 
 
 # These exact groups need no census row for the exclusion to apply to a future entry.
@@ -716,6 +723,12 @@ def exclusions_record(key: str) -> dict:
             "GeometricPrimary3",
             "On a genus-2 Jacobian simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81]. If 81 divides the torsion order, only [81] is possible.",
             ["NajmanSextic2026", "BBDN2014", "Kamienny1992", "KenkuMomose1988", "SerreTate1968"]))
+    # Invariant factors are in divisibility order. Preserve existing proofs.
+    if rank(8) >= 2 or (rank(2) >= 4 and rank(4) >= 2 and exponent % 16 == 0):
+        exclusions.setdefault("gsplit", record(
+            "QSimple88Obstruction",
+            "A geometrically split principally polarized abelian surface over ℚ with rational torsion containing [8,8] or [2,2,4,16] splits over ℚ. Neither subgroup can occur when the surface is simple over ℚ.",
+            ["Geometric256Obstruction", "Najman2010", "SerreTate1968"]))
     return exclusions
 
 

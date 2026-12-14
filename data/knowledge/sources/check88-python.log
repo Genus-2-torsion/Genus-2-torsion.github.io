@@ -1,0 +1,8 @@
+Subgroups of [8,8]: 37
+Surviving (H,S) types: ([2,2],[4,4]), ([4,4],[2,2])
+Remaining order-256 groups: [(2, 2, 2, 32), (2, 4, 32)]
+Local descent classes: 32, compatible with rational components: 8
+p = 5   #D, #C, #J = (4, 6, 16)
+p = 13   #D, #C, #J = (20, 14, 144)
+p = 17   #D, #C, #J = (16, 30, 576)
+ALL CHECKS PASSED

@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two independent rational points of order eight on a geometrically split abelian surface}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tors}{\mathrm{tors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Two independent rational points of order eight\\[3pt]
+on a geometrically split abelian surface\par}
+\medskip
+{\small Research note \quad 14 December 2026}
+\end{center}
+
+We write $[d_1,\ldots,d_r]=\bigoplus_j\Z/d_j\Z$. An abelian surface is
+geometrically split if it is isogenous over $\Qb$ to a product of elliptic
+curves. All polarizations on abelian surfaces in this note are defined over $\Q$.
+
+\begin{theorem}\label{main}
+Let $A/\Q$ be a geometrically split principally polarized abelian surface.
+If $A(\Q)$ contains $[8,8]$ or $[2,2,4,16]$, then $A$ is isogenous
+over $\Q$ to a product of elliptic curves over $\Q$.
+\end{theorem}
+
+In particular the \href{https://genus-2-torsion.github.io/group.html?g=8.8}{census group $[8,8]$}
+is impossible for Jacobians simple over $\Q$ and split over $\Qb$.
+There are infinitely many geometrically distinct curves realizing $[8,8]$
+in the class split over $\Q$ \cite{census}. The second assertion concerns
+a group of order $256$ and leaves its occurrence in the latter class open.
+
+We use the reduction to two elliptic curves over $\Q(i)$ from \cite[\S\S1--3]{pairs}.
+For $[8,8]$, after considering the intersections of the given subgroup
+with the two elliptic curves, the main case is that of an elliptic curve
+over $\Q(i)$ with full $4$-torsion. We prove that the Galois action on its
+$8$-torsion cannot satisfy the trace relation imposed by the gluing.
+
+\begin{corollary}\label{order256}
+If an abelian surface $A/\Q$ is simple over $\Q$ and geometrically split, with a principal
+polarization over $\Q$, and $|A(\Q)[2^\infty]|=256$, then
+\[
+          A(\Q)[2^\infty]\simeq[2,4,32]\quad\text{or}\quad[2,2,2,32].
+\]
+\end{corollary}
+\begin{proof}
+By \cite[Theorem 1]{exp64} a point of order $64$ would force the full
+torsion to be $[64]$ or $[2,64]$. Hence the largest invariant factor
+is at most $32$. There are at most four factors, at most two divisible
+by four. Indeed the doubles of independent rational $4$-points span
+an isotropic subspace of $A[2]$ by compatibility of Weil pairings.
+By Theorem~\ref{main} at most one factor is divisible by eight.
+The only additional possibility is $[2,2,4,16]$, also excluded by
+Theorem~\ref{main}.
+\end{proof}
+
+\section*{1. The two elliptic curves}
+Assume, towards a contradiction, that $A$ is simple over $\Q$.
+Write $W$ for a subgroup of $A(\Q)$ of either type in Theorem~\ref{main}.
+Put $K=\Q(i)$ and let $c$ denote complex conjugation.
+
+\begin{lemma}[{\cite[\S2]{pairs}}]\label{field}
+The two geometric elliptic subvarieties of $A$ are nonisogenous, defined
+over $K$ and exchanged by $c$.
+\end{lemma}
+\newpage
+\begin{proof}
+We recall the argument. Write $\chi$ for the $2$-adic cyclotomic character.
+In both cases
+\[
+           \tr(g\mid T_2A)\equiv 2(1+\chi(g))\pmod8,            \tag{1}
+\]
+and the $2$-adic image is pro-$2$. Indeed, take the generators of
+$[8,8]$ or, in the second case, lift two generators of $[4,4]$ to $A[8]$.
+Their reductions in $A[2]$ span a Lagrangian plane since the original
+pairing is rational, hence $\pm1$. Complete to a basis modulo $8$ with
+cross pairing $I$ and isotropic second plane. To do this, start with any
+dual pair $f_1,f_2$ with pairing $s$ in additive notation. If the first
+pair $e_1,e_2$ has pairing $r$, replace $f_1$ by
+$(1-sr)^{-1}(f_1-se_2)$. Here $r$ is even.
+With $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+the pairing and action matrices are
+\[
+ \Omega=\begin{pmatrix}rJ&I\\-I&0\end{pmatrix},\qquad
+ M=\begin{pmatrix}I+4X&B\\4Y&D\end{pmatrix}.
+\]
+In the first case $X=Y=0$ and $4\mid r$. In the second $B$ is even
+since $W$ contains all of $A[2]$. In either case
+$M^t\Omega M=\chi(g)\Omega$ gives
+$D=\chi(g)(I-4X^t)-rJB$ modulo $8$. Thus $D$ is scalar modulo $4$,
+and the lower right block gives $B^t=B$ modulo $4$.
+This proves (1) on taking traces. The image modulo $2$ is upper
+block unipotent, as required.
+
+Since $|W|\ge64>(1+\sqrt3)^4$, $A$ cannot have potentially good
+reduction at $3$. Otherwise it acquires good reduction over a totally
+ramified extension \cite[\S2]{ST}, and $W$ injects into the special
+fibre over $\F_3$. In particular $A$ cannot be a geometric square of
+a CM elliptic curve.
+
+If the two factors are nonisogenous, they give the only elliptic
+subvarieties, since an elliptic curve cannot map nontrivially to both.
+They are exchanged over a quadratic field by simplicity. Every element
+exchanging them has trace zero, so by (1) it moves $i$. This identifies
+the field as $K$.
+
+In the remaining case let $L$ be the field of definition of all
+geometric endomorphisms. The group $\Gamma=\Gal(L/\Q)$ is a finite
+$2$-group by the action on $T_2A$, and is nontrivial by simplicity.
+It acts by conjugation on $\End^0(A_{\Qb})=M_2(\Q)$. A nontrivial
+involution is represented by a nonscalar $R$ with scalar square, so
+$\tr R=0$. Every lift acts on the rational Tate module as $R\otimes U$,
+since removing $R$ leaves an operator centralizing the matrix algebra.
+All such lifts move $i$ by (1). Thus $\Gamma$ has no element of order
+four and every nonidentity element is an involution. Hence $L=K$.
+
+Take an elliptic subvariety $E$ over $K$, using an idempotent of
+$M_2(\Q)$ after clearing denominators. Its conjugate $F$ is distinct.
+The matrix algebra gives a $K$-isogeny $f:E\to F$, say of degree $d$.
+As $3$ is inert, the valuations of $j(E)$ and $j(F)$ coincide and
+are negative. By Tate uniformization a prime-degree isogeny of degree
+$\ell$ multiplies the valuation of the Tate parameter by $\ell$ or
+$1/\ell$, according to its kernel. Factoring $f$ shows that $d=k^2$
+is a square. Also $f^c f=[d]$, since its degree gives $[\pm d]$ and
+on complex tangent spaces the multiplier is positive in conjugate
+bases. The image of $P\mapsto [k]P+f(P)$ in $A_K$ is then stable under
+$c$, since composing the conjugate map with $f$ gives $[k]$ times the
+map. This contradicts simplicity.
+\end{proof}
+\newpage
+\section*{2. Intersections and projections}
+
+Denote the elliptic curves by $E$ and $F=E^c$. They are complementary
+under the polarization, as $\operatorname{Hom}(E,F)=0$. Write $\pi_E$
+for the polarized dual of the inclusion of $E$. Its kernel is connected
+by duality and hence equals $F$. Similarly $\ker\pi_F=E$. The restrictions
+of the projections to the corresponding curves are both multiplication
+by the same positive integer $n$, since their kernels there are both
+$E\cap F$. Thus, using the inclusions to view the images in $A$,
+\[
+   E\cap F=E[n]=F[n],\qquad \pi_E+\pi_F=[n]_A.                  \tag{2}
+\]
+The second equality follows on restricting to both curves. The kernel
+of addition $E\times F\to A_K$ is the graph of an anti-isometry on
+$n$-torsion. Indeed the pullback of the polarization is $n$ times the
+product polarization, and the graph is isotropic for its pairing.
+
+Put $T=E(K)[2^\infty]$, $H=W\cap E=W\cap F$ and $S=\pi_E(W)$.
+The equality for $H$ follows by conjugation. We have
+\[
+  H,S\subseteq T,\qquad W/H\simeq S,\qquad
+  \exp H\mid n,\qquad nW=(1+c)S.                                \tag{3}
+\]
+The last formula uses $\pi_F(P)=c\pi_E(P)$ for $P\in W$.
+By \cite[Theorem 2(i)]{Naj}, $|T|\le16$, with equality only for
+$[2,8]$ and $[4,4]$.
+
+If $W=[2,2,4,16]$, then $H=S=T$, since $|W|=256$.
+Thus $nW=2T$. For $T=[2,8]$ this is impossible since $8\mid n$
+and $|8W|=2$. For $T=[4,4]$ it is impossible since $4\mid n$
+and $4W$ is cyclic. This proves the second assertion of Theorem~\ref{main}.
+
+Suppose henceforth that $W=[8,8]$. We will use the following observation.
+If $4\mid n$ and $H$ has a point of order four, then $c$ acts on
+$E[4]=F[4]$ by an involution $C$ of determinant one modulo four,
+allowing $C=I$. Indeed the identification via the intersection reverses
+the Weil pairing, as it is minus the gluing map. The graph pairing
+at level $n$ also gives an anti-isometry at level $4$ by compatibility
+of Weil pairings under multiplication by $n/4$. Complex conjugation
+also reverses the pairing. In a basis starting with the fixed point
+of order four, $C$ is upper unipotent, and its upper right entry is even
+since $C^2=I$. Consequently
+\[
+               \ker(1+C\mid E[4])=E[2].                        \tag{4}
+\]
+
+\begin{lemma}\label{poss}
+We have $T=E[4]$, $4\mid n$, and
+$(H,S)=(E[4],E[2])$ or $(E[2],E[4])$.
+\end{lemma}
+\begin{proof}
+Both $H$ and $S$ have order between $4$ and $16$. Their possible
+types follow from elementary divisors in $(\Z/8)^2$.
+More explicitly, if $H$ has invariant factors $2^a,2^b$ with
+$0\le a\le b\le3$, then $S\simeq[2^{3-b},2^{3-a}]$, omitting
+trivial factors.
+If $H$ is cyclic of order four, $S=[2,8]$. For $x\in S$ of order
+eight, $(1+c)2x\in 2nW=0$, contradicting (4).
+If $H=[2,8]$, then $S$ is cyclic of order four and is contained in
+$H=T$. Thus $nW=2S\ne0$, contrary to $8\mid n$.
+\newpage
+If $H$ is cyclic of order eight, so is $S$. They intersect in at
+least four points since $|T|\le16$. Again $8\mid n$, whereas
+$(1+c)$ is multiplication by two on $S\cap H$.
+If $H=[2,4]$, then $S=[2,4]$ as well. If $S=H$ then $|nW|=2$,
+impossible since $|nW|$ is a square. Otherwise the two subgroups
+of order eight in $E[4]$ generate $E[4]$. Since $E[2]\subset S$,
+(4) gives $|(1+c)S|=2$, the same contradiction.
+
+This leaves $H=[4,4]$ with $S=[2,2]$, or the reverse. In the latter
+case $H=E[2]\subset S$, so $|nW|\le4$ by (3), giving $4\mid n$.
+\end{proof}
+
+\section*{3. A trace relation at level eight}
+
+For an elliptic curve $F/K$ with $F[4]\subset F(K)$, write
+\[
+ B_\tau=\frac{\rho_{F,2}(\tau)-I}{4}\pmod2
+ \quad\text{for }\tau\in G_K=\Gal(\Qb/K),
+\]
+where $\rho_{F,2}$ acts on $T_2F$. Changing the basis conjugates all
+the $B_\tau$ by the same matrix.
+
+\begin{lemma}\label{trace}
+In both cases of Lemma~\ref{poss} there exists $Z\in\GL_2(\F_2)$
+such that $\tr(B_\tau Z)=0$ for every $\tau\in G_K$.
+\end{lemma}
+\begin{proof}
+Write $q=2^{v_2(n)}$. On $2$-primary torsion, addition identifies
+$A[2^\infty]$ with the quotient of $E[2^\infty]\times F[2^\infty]$
+by the restricted graph. Indeed the odd part of the kernel has no
+effect on this group. Choose Tate bases matching via the graph modulo
+$q$. In these bases $(X,Y)$ is taken modulo the pairs $(t,t)$ with
+$qt=0$. Coordinates on the quotient are
+\[
+           (x,z)=(qX,Y-X)\in(\Q_2^2/\Z_2^2)^2.
+\]
+To invert this, choose $X$ with $qX=x$ and take $Y=X+z$.
+Since $\pi_E$ is $(n/q)x$, the $x$-image of $W$ is $S$.
+
+Write $S=E[2^s]$, where $s=1$ or $2$. Lift $e_j/2^s$ to
+$R_j=(e_j/2^s,z_j)\in W$ for $j=1,2$ and write $z_j=Z_j/8$.
+The $R_j$ generate $W$ since the kernel is $H=2^sW$.
+Thus $4R_1,4R_2$ are independent. In our coordinates these are
+$(0,Z_j/2)$, so $Z=(Z_1,Z_2)$ is invertible modulo two.
+
+For $\tau\in G_K$ write $g,h$ for its matrices on the two curves,
+$V=(h-g)/q$ and $B=(h-I)/4$. These are integral by stability of the
+graph and rationality of the $4$-torsion over $K$. Since $\det g=\det h$,
+\[
+     0=\tr(\operatorname{adj}(g)V)+q\det V,\qquad
+     \tr V\equiv0\pmod4.
+\]
+Here $g\equiv I\bmod4$ and $4\mid q$. The new $z$-coordinate is
+$Vx+hz$. Applying this to the two fixed lifts gives
+\[
+                  V+2^{s-1}BZ\equiv0\pmod {2^s}.
+\]
+Taking traces and dividing by $2^{s-1}$ proves the lemma.
+\end{proof}
+\newpage
+\section*{4. Full elliptic four-torsion over $\Q(i)$}
+
+\begin{lemma}\label{no}
+Let $F/K$ be an elliptic curve with all its $4$-torsion defined
+over $K=\Q(i)$. For every $Z\in\GL_2(\F_2)$ there exists $\tau\in G_K$
+with $\tr(B_\tau Z)=1$.
+\end{lemma}
+\begin{proof}
+Suppose $\tr(B_\tau Z)=0$ for all $\tau$. By changing the basis we
+may assume that $Z$ is one of
+\[
+  I,\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+  \begin{pmatrix}0&1\\1&1\end{pmatrix},
+\]
+representing the three conjugacy classes in $\GL_2(\F_2)$.
+Write $P,Q$ for the resulting basis of $F[4]$. Since all the
+$2$-points are divisible by two over $K$, the differences of the
+roots of a monic cubic model are squares in $K$. Translating and scaling,
+we obtain
+\[
+   F:\ y^2=x(x-1)(x-\lambda),\qquad 2P=(0,0),\quad 2Q=(1,0).
+\]
+Duplication gives $x(P)=u$, $x(Q)=1+v$, where
+$u^2=\lambda$, $v^2=1-\lambda$. In particular $uv\ne0$.
+
+For $a\in K^\times$ write $[a]$ for the additive quadratic character
+of $\sqrt a$ on $G_K$. We use the usual $2$-descent formula.
+For a root $e$, pairing the Kummer cocycle of a point $R$ with
+$(e,0)$ gives $[x(R)-e]$ away from that root and infinity. This
+follows from the function $x-e$ with divisor $2(e,0)-2\infty$.
+For $R=P,Q$ choose the halves given by the same basis at level eight.
+Their differences under $\tau$ are the columns of $B_\tau$ in the
+basis $2P,2Q$ of $F[2]$. Pairing with $2P$ reads the second coordinate
+and pairing with $2Q$ reads the first. Thus, as a matrix of characters,
+\[
+               B=\begin{pmatrix}
+                    [u-1]&[v]\\ [u]&[1+v]
+                  \end{pmatrix}.
+\]
+In particular $\tr B=[2]$, also immediate from the determinant
+since $K(\zeta_8)=K(\sqrt2)$. This is nonzero, excluding $Z=I$.
+
+For the second matrix the relation is $[u]=[2]=[i]$, since
+$2/i=(1-i)^2$. Write $u=iw^2$. Then $v^2=1+w^4$, so
+$(w^2,wv)$ is a point with nonzero ordinate on $D:y^2=x^3+x$.
+For the third matrix the relation is $[uv(1+v)]=0$.
+Put $t=u/(1+v)$, so $u=2t/(1+t^2)$ and $v=(1-t^2)/(1+t^2)$.
+Then
+\[
+     uv(1+v)=t(1-t^4)\left(\frac{2}{(1+t^2)^2}\right)^2.
+\]
+Since $-1$ is a square in $K$, this gives a point with nonzero
+ordinate on $\mathcal C:y^2=x^5-x$. Both conclusions contradict
+Lemma~\ref{points} below.
+\end{proof}
+
+Lemmas~\ref{trace} and~\ref{no} are incompatible, proving
+Theorem~\ref{main} subject to the following calculation.
+
+\newpage
+\section*{5. Two small descents}
+
+\begin{lemma}\label{points}
+Every affine point over $K=\Q(i)$ on either
+$D:y^2=x^3+x$ or $\mathcal C:y^2=x^5-x$ has ordinate zero.
+\end{lemma}
+\begin{proof}
+Write $J=\operatorname{Jac}(\mathcal C)$. We first show that $D$ and
+$J$ have rank zero over $\Q$. For $D$ the ordinary $2$-isogeny descent
+uses the curves $D$ and $D':y^2=x^3-4x$. On $D$ the image of the
+$x$-coordinate map to square classes is trivial, as $x$ is positive
+away from the root and all its valuations are even. The class at
+$(0,0)$ is $1$. On $D'$ the image is contained in $\{\pm1,\pm2\}$
+since odd valuations can only occur at $2$, and the class at $(0,0)$
+is $-4$ modulo squares. The product of the image sizes is
+$2^{2+\operatorname{rank}D(\Q)}$, giving the claim.
+
+For $J$ we give the $2$-descent explicitly. Put $f=x^5-x$. The
+$x-\theta$ map \cite{Sch} injects $J(\Q)/2J(\Q)$ into square classes
+in $\Q^3\times K$, with $\theta=(0,1,-1,i)$. The image has even
+valuations away from $2$. Indeed the roots are distinct modulo odd
+primes, so for an integral abscissa at most one difference has positive
+valuation and this valuation is even. A negative valuation of $x$ is
+even by the equation. Taking norms gives the same assertion for
+closed points, using divisors away from the branch points. Hence the
+three rational components are generated by $-1,2$ and the last
+component by $i,1+i$ since $\Z[i]$ is principal. On this subgroup
+localization at $2$ is injective. In particular $1+i$ has odd valuation
+in $\Q_2(i)$ and $i$ is not a square there as $[\Q_2(\zeta_8):\Q_2]=4$.
+
+The dimension of $J(\Q_2)/2J(\Q_2)$ is $2+3=5$, since the Lie group
+has an open subgroup isomorphic to $\Z_2^2$ and the $2$-torsion has
+rank three. We need only the first three components of five local
+images, using the point at infinity as base point. At a root $a$ the
+zero entry is replaced by $f'(a)$. We omit square factors.
+\[
+\begin{array}{c|rrr}
+ x & x & x-1 & x+1\\ \hline
+ 0&-1&-1&1\\
+ 1&1&1&2\\
+ -1&-1&-2&1\\
+ 1/4&1&-3&5\\
+ 11&11&10&3
+\end{array}
+\]
+The last two abscissas give local points since $f(1/4)=-255/1024$
+and $f(11)=16\cdot10065$ are squares in $\Q_2$. The first three
+rows are independent. In the basis $-1,2,5$ of $\Q_2^\times$ modulo
+squares the coefficients of $5$ in the last two rows are $(0,1,1)$
+and $(1,1,1)$. Thus all five rows are independent, and only the
+span of the first three can occur globally. Injectivity of localization
+on the candidates now gives $\dim J(\Q)/2J(\Q)\le3$. As
+$\dim J[2](\Q)=3$, the rank is zero.
+\newpage
+Both curves are isomorphic over $\Q$ to their $-1$ twists by changing
+$x$ to $-x$. Hence $D$ and $J$ have rank zero over $K$ by quadratic
+descent. All three primes in the following table split in $K$ and
+give good reduction.
+\[
+\begin{array}{c|rrr}
+ p&5&13&17\\ \hline
+ \#D(\F_p)&4&20&16\\
+ \#\mathcal C(\F_p)&6&14&30\\
+ \#J(\F_p)&16&144&576
+\end{array}
+\]
+For the last row one may count points on $\mathcal C$ over the
+quadratic extension and use
+$\#J(\F_p)=(\#\mathcal C(\F_p)^2+\#\mathcal C(\F_{p^2}))/2-p$
+by the degree-two Abel map. Reduction at $17$ for $D$ and $13$ for
+$J$ excludes $5$-torsion. Thus reduction at $5$ is injective on the
+two groups over $K$. All the $2$-torsion is defined over $K$, so
+$D(K)=D[2]$ and $J(K)=J[2]$. Finally the embedding
+$R\mapsto[R-\infty]$ on $\mathcal C$ takes the hyperelliptic involution
+to negation. Each $K$-point is therefore fixed by this involution.
+\end{proof}
+
+\medskip
+\textbf{Verification.} The accompanying \texttt{check88.m} independently
+computes both rank bounds over $\Q$, the point counts and the local
+square-class matrix. It also checks the conjugacy classes, the trace
+identities over $\F_2$, the conic parametrization and (4).
+The script \texttt{check88.py} enumerates the subgroup possibilities in
+Lemma~\ref{poss} and Corollary~\ref{order256} and checks the descent
+matrix and point counts using integer arithmetic. The arguments
+concerning elliptic subvarieties and the Galois action are given in the text.
+
+\begin{thebibliography}{9}
+\bibitem{census} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/group.html?g=8.8}{group $[8,8]$},
+split family and curve $8.8.\mathrm a$.
+\bibitem{pairs} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-order-256-obstruction.html}{Rational $8$-torsion pairs on geometrically split abelian surfaces},
+12 December 2026, \S\S1--3.
+\bibitem{exp64} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-exponent-64-obstruction.html}{Two more exclusions for geometrically split abelian surfaces},
+12 December 2026, Theorem 1.
+\bibitem{Naj} F.~Najman,
+\href{https://arxiv.org/abs/1005.0560}{Complete classification of torsion of elliptic curves over quadratic cyclotomic fields},
+J. Number Theory \textbf{130} (2010), 1964--1968, Theorem 2(i).
+\bibitem{Sch} E.~F.~Schaefer,
+\href{https://www.sciencedirect.com/science/article/pii/S0022314X8571044X}{2-descent on the Jacobians of hyperelliptic curves},
+J. Number Theory \textbf{51} (1995), 219--232.
+\bibitem{ST} J.-P.~Serre and J.~Tate,
+\href{https://wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf}{Good reduction of abelian varieties},
+Ann. of Math. (2) \textbf{88} (1968), 492--517, \S2.
+\end{thebibliography}
+\end{document}

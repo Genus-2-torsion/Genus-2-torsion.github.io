@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={An exclusion of order 98 for geometrically split genus-two Jacobians}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\sech}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries An exclusion of order $98$ for geometrically split\\[3pt]
+genus-two Jacobians\par}
+\medskip
+{\small Research note \quad 14 December 2026}
+\end{center}
+
+\begin{theorem}\label{main}
+Let $C/\Q$ be a smooth projective curve of genus two. If $\Jac(C)$
+has a rational point of order $98$, then $\Jac(C)$ is geometrically simple.
+\end{theorem}
+Here a geometrically split abelian surface is one isogenous over $\Qb$ to
+a product of elliptic curves. Write $[d_1,\ldots,d_r]$ for the group
+$\bigoplus_i\Z/d_i\Z$.
+
+\begin{corollary}
+If $A=\Jac(C)$ is geometrically split and $49$ divides the order of
+$G=A(\Q)_{\tors}$, then $G$ is $[49]$ or $[7,7]$.
+If $A$ is also simple over $\Q$ and $7\mid |G|$, then
+\[
+                        G=[7],\ [14],\ [21]\ \text{or}\ [49].
+\]
+\end{corollary}
+\begin{proof}
+In both lists in \cite[Theorems 1 and 2]{seven} the only further
+candidate was $[98]$.
+\end{proof}
+
+The November calculation \cite{draft} reduced the problem to finding the
+rational points on a plane quartic. It found four points and a subgroup
+of rank one on the Jacobian. We use a different model of the same
+quartic and determine its full set of rational points.
+
+\begin{theorem}\label{quartic}
+Let $D$ be the plane quartic
+\[
+ X^3Y+X^2Y^2-2XY^3-Y^4-5Y^3Z-XZ^3+2YZ^3=0.
+\]
+Then $\Jac(D)(\Q)$ has rank one and
+\[
+ D(\Q)=\{P=(1:0:0),\ B=(0:0:1),\ R=(10:5:7),\ S=(-2:1:-1)\}.
+\]
+\end{theorem}
+We first deduce Theorem~\ref{main} from Theorem~\ref{quartic}. The main
+step for the latter is a $2$-descent using the $28$ bitangents. To prove
+that the bitangent field has odd class number we use the explicit formula
+for a hypothetical unramified quadratic extension. This avoids any
+assumption on zeros of zeta functions. The last step uses only the
+reduction of the quartic modulo $9$.
+
+\newpage
+\section*{1. The two elliptic curves and a seventh power}
+
+Suppose a geometrically split $A=\Jac(C)$ has a rational point of order
+$98$. Theorem 1 of \cite{seven} implies that $A$ is simple over $\Q$
+and that the two geometric elliptic subvarieties $E,F$ are nonisogenous.
+Indeed the split case with $49$ dividing the torsion order forces
+order $49$, and the geometric square case admits no $49$-point.
+These two subvarieties are exchanged over a quadratic field $K$ with
+nontrivial automorphism $\sigma$.
+
+By duality, as in \cite[\S4]{gluing}, the addition map
+$f:E\times F\to A_K$ has polarized adjoint $h=(\pi_E,\pi_F)$ with
+$\ker\pi_E=F$, $\ker\pi_F=E$ and $fh=hf=[n]$ on the respective surfaces.
+The kernel of $f$ is the graph of an anti-isometry
+$\psi_n:E[n]\to F[n]$. Both maps descend using the Weil restriction
+of $E$.
+
+Let $U\in A(\Q)$ have order $49$. The kernel and image of
+$\pi_E$ on $\langle U\rangle$ both have order at most seven by the
+classification of quadratic elliptic torsion, so both have order
+seven. The same holds for $F$. Thus $\langle7U\rangle=E(K)[7]=F(K)[7]$
+inside $A$. Applying the kernel and image argument to a rational
+point of order two and conjugating gives a point of order two on each
+factor. We obtain $E(K)_{\tors}\simeq [14]$.
+
+Write $h(U)=(P_0,\sigma P_0)$. Since $P_0\in\langle7U\rangle$ in
+$A$, we have $nU=2P_0$, $v_7(n)=1$ and
+$\psi_n(P_0)=-\sigma P_0$. The restriction $\psi$ of $\psi_n$ to
+$E[7]$ is an anti-isometry for the $7$-pairing by compatibility of Weil
+pairings and $7\nmid n/7$. Quotienting by its graph gives a surface
+mapping to $A$ by an isogeny over $\Q$ of degree prime to seven.
+Thus $U$ lifts to a rational point of order $49$ on this quotient.
+
+Represent the lift by $(V,W)$. Multiplication by seven on the product
+takes it to $(Q,\sigma Q)$ with $Q$ a nonzero multiple of $P_0$, since
+the kernel of the induced map is killed by seven. For every $\tau\in G_K$,
+\[
+                  \tau W-W=\psi(\tau V-V).
+\]
+Pairing with $\sigma Q$ and using $\psi(Q)=-\sigma Q$ cancels the sign
+from the anti-isometry. Hence the self Tate pairing of $Q$ in
+$K^\times/K^{\times7}$ is invariant under $\sigma$. This holds for
+every generator by bilinearity.
+
+Use the Tate normal form $y^2+(1-c)xy-by=x^3-bx^2$ with $Q=(0,0)$,
+$b=t^3-t^2$ and $c=t^2-t$. The function
+\[
+ t^2(y-x^2)+(2t+1)xy-(t+1)x^3+x^2y
+\]
+has divisor $7(Q)-7(O)$ by expansion at $Q$. Its values at $3Q,2Q$
+are $-t^2(t-1)^4,t^6(t-1)^5$. Evaluating on $(3Q)-(2Q)$ therefore gives
+\[
+                   u/\sigma u\in K^{\times7},\qquad u=t^4(t-1).       \tag{1}
+\]
+\newpage
+\section*{2. Passage to the quartic}
+
+By \cite[Lemma 4 and the following discussion]{fourteen} we can choose
+the marking so that on $X_1(14): y^2+xy+y=x^3-x$ there is a nonrational
+$z=(x,y)\in X_1(14)(K)$ with $t=1-x(x-1)^2/y^2$ and
+\[
+ \begin{array}{c|c|c}
+  &\sigma z &\text{parameter }m\in\Q\\ \hline
+  \mathrm A&-z &x=m\\
+  \mathrm B&T-z &y=m(x+1)
+ \end{array}
+ \qquad T=(-1,0).
+\]
+Indeed translating by $(0,0)$ of order three changes $z+\sigma z$
+by twice this point and preserves the isomorphism class of $E$.
+This explains the freedom in the marking used in (1).
+
+Put
+\[
+ a=\frac{x(x-1)}{x+1},\qquad
+ w=\frac{x^2y+2xy-2x-y-2}{(x+1)^2}+3a+2,\qquad
+ f_0=\frac{w}{w-5a-1}.
+\]
+These are coordinates from the isogeny with kernel $\langle T\rangle$.
+We have $a=m(m-1)/(m+1)$ in A and $a=m(m+1)$ in B. In both cases
+$a\in\Q^\times$, $w(w-5a-1)=a^3$ and $\sigma f_0=1/f_0$.
+The two identities in the function field of $X_1(14)$ are
+\[
+ \frac{u(z)}{u(-z)} f_0^2=1,\qquad
+ \frac{u(z)}{u(T-z)} f_0^2=\left(\frac{1-x}{x(x+1)}\right)^7.
+\]
+They follow by substitution, as checked in \texttt{reduction.m}.
+All functions used here are defined and nonzero at the point in question
+when they occur as denominators. In particular $x=0,\pm1$ and $y=0$
+give only rational cusps. It follows from (1) that $f_0=d^7$ for
+$d\in K^\times$. Then $\Nm d=1$ and $r=d+1/d\in\Q$.
+
+Set $l=1/a$ and $g(r)=r^3+r^2-2r-1$. We get
+\[
+  (r-2)g(r)^2+2=r^7-7r^5+14r^3-7r
+     =f_0+1/f_0=2+l(l+5)^2.
+\]
+The case $l=-5$ is impossible since neither $5m^2-4m+1$ nor
+$5m^2+5m+1$ has a rational root. Put $v=g(r)/(l+5)$. Then
+$l=(r-2)v^2$ and $g(r)=5v+(r-2)v^3$. Thus $(r:1:v)\in D(\Q)$.
+Theorem~\ref{quartic} leaves $R$ and $S$. At $R$ we have $l=0$,
+which is impossible. At $S$ we get $a=-1/4$. In A this requires
+$4m^2-3m+1=0$. In B it gives $m=-1/2$, $K=\Q(\sqrt{-7})$ and
+$\Nm(\Delta_E)=7^3/2^{27}$ for the displayed model, integral at $5$.
+Since $5$ is inert, the Weil restriction and hence $A$ have good
+reduction there and
+$\#A(\F_5)=\#E(\F_{25})\le36$. This contradicts injection of
+$\langle U\rangle$ and proves Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\section*{3. Odd class number of the bitangent field}
+
+Write $J=\Jac(D)$ and let $\Delta$ be the set of geometric bitangents
+of $D$. The quartic is smooth away from $2,7$, including in
+characteristic zero. Indeed at $Y=0$ the two points $P,B$ are smooth.
+On $Y=1$ the equation is $g(r)-5v-(r-2)v^3=0$. A singularity would
+give $v^3=g'(r)$ and $5v=-3(r-2)g'(r)$. Consequently
+\[
+  g+2(r-2)g'=125g'+27(r-2)^3(g')^3=0.
+\]
+The two polynomials have resultant of absolute value $2^3\,7^{15}$.
+
+Substituting $X=kY+bZ$ in the quartic and requiring its restriction
+to be a scalar times the square of a quadratic gives a single orbit
+of $28$ bitangents. Their field of definition, meaning the residue
+field of one bitangent, will be denoted by $L$. The code in
+\texttt{rank.m} checks the square identity in $L$, including the
+nonzero leading coefficient, and proves irreducibility of the
+degree-$28$ polynomial for $b$. This accounts for all bitangents.
+We have
+\[
+     |\operatorname{disc}L|=2^{54}7^{30},\qquad (r_1,r_2)=(4,12).
+\]
+
+\begin{lemma}\label{class}
+The class number of $L$ is odd.
+\end{lemma}
+\begin{proof}
+Suppose it is even. By class field theory there is a quadratic
+extension $H/L$ unramified at finite primes and split at all real
+places. Its degree over $\Q$ is $56$, its real proportion is
+$4/28=1/7$ and its root discriminant is
+$\delta=(2^{54}7^{30})^{1/28}$.
+
+Let $\mathcal P$ be the $909$ prime ideals of $L$ of norm at most
+$7500$. The certificate \texttt{classes.m} takes $909$ algebraic
+integers, checks that their principal ideals are supported on
+$\mathcal P$ and forms the matrix of valuations modulo two.
+The rank is $909$. Applying the quadratic class group character
+associated with $H$ to these relations shows that every prime in
+$\mathcal P$ splits in $H$. This uses only the displayed witnesses,
+without a class group computation.
+
+We apply the explicit formula for $\zeta_H$ in the general signature
+form of \cite[\S4]{Miller} with
+\[
+                  F(x)=e^{-(x/9)^2}/\cosh(x/2).
+\]
+The contribution from zeros has nonnegative real part. Indeed for
+$|\eta|<1/2$ the Fourier transform of
+$\cosh(\eta x)/\cosh(x/2)$ is nonnegative, by the transform of
+$\sech(x/2)$ and translation by $\pm i\eta$. Multiplication by
+the Gaussian preserves this property by convolution. Taking
+$\eta=\Re\rho-1/2$ gives the assertion at each nontrivial zero $\rho$.
+\newpage
+
+Divide the formula by $56$ and retain the prime terms for the two primes
+above each $\mathfrak p\in\mathcal P$ and powers $1\le m\le5$. We get
+\begin{align*}
+ 0&\ge \log(4\pi)+\gamma+\tfrac17-\log\delta
+              -I-\frac{9\sqrt\pi}{28}+\mathcal S,\\
+ I&=\int_0^\infty (1-e^{-4t^2/81})
+     \left(\frac{1}{\sinh t\cosh t}+\frac{1}{7\cosh^2 t}\right)\,dt,\\
+ \mathcal S&=\frac17\sum_{\mathfrak p\in\mathcal P}\sum_{m=1}^5
+        \frac{\log q}{q^m+1}\exp\left(-\left(\frac{m\log q}{9}\right)^2\right),
+       \qquad q=\Nm\mathfrak p.
+\end{align*}
+Here we put $x=2t$ in the archimedean integrals and used
+\[
+ \int_0^\infty\frac{1-\sech t}{\sinh t}\,dt=\log2,\qquad
+ \int_0^\infty\frac{1-\sech t}{\cosh t}\,dt=\pi/2-1 .
+\]
+By $1-e^{-x}\le x$ for $x\ge0$ and expansion in exponentials,
+\[
+ I\le \frac4{81}\left(\frac78\zeta(3)+\frac{\pi^2}{84}\right)<0.058.
+\]
+The rational arithmetic in \texttt{bound.py} gives $\mathcal S>0.846$.
+For clarity, we bound $\log q$ by writing $q=2^k u$, $1\le u<2$,
+and using the first thirteen terms of
+\[
+          \log u=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1},
+              \qquad z=\frac{u-1}{u+1}.
+\]
+The same series applies to $2$. Since $0\le z\le1/3$, a geometric
+series bounds the tail. For the exponential we round down at every
+squaring in $(1-x/2^{16})^{2^{16}}\le e^{-x}$.
+Using $\log(4\pi)>2.530$, $\gamma>0.577$, $\log\delta<3.422$ and
+$9\sqrt\pi/28<0.570$, the right hand side of the inequality for
+$0$ is greater than
+\[
+        2.530+0.577+1/7-3.422-0.058-0.570+0.846
+               =321/7000>0 .
+\]
+This contradiction proves the lemma.
+\end{proof}
+
+\noindent\textbf{The role of the witnesses.}
+To find the relations we reduced bases of prime ideals by LLL and
+kept elements whose norms factored over small primes. For each
+element the certificate checks that the valuations at the listed
+prime ideals account for the full absolute norm. The bound $7500$
+controls only the positive contribution we retained in the explicit
+formula. We do not use it as a bound for generators of $\Cl(L)$.
+\newpage
+\section*{4. A rank bound by bitangent descent}
+
+Use $M=\F_2^\Delta$, $M_1$ its constant submodule and
+$G$ the image of Galois on $\Delta$. The bitangent construction
+of Bruin, Poonen and Stoll \cite[\S\S6,12]{BPS} gives an injection
+\[
+                   J[2]\longrightarrow M/M_1.
+\]
+Indeed the bitangents give the $28$ odd theta characteristics. Their
+differences generate $J[2]$, and the map pairs a point of $J[2]$
+with the differences from a fixed one by the Weil pairing. Changing
+the fixed one adds a constant. Write $M_7$ for the inverse image of
+$J[2]$ in $M$.
+
+The following computations are in \texttt{rank.m}. Magma gives
+$G\simeq\operatorname{PSL}_2(\F_8)\rtimes C_3$ of order $1512$,
+with the descent in the Galois group computation certified by
+\texttt{GaloisProof}. The complete list of submodule dimensions,
+with multiplicity, is
+\[
+                         0,1,7,9,19,21,27,28 .
+\]
+In particular $M_7$ is identified uniquely, and
+$(M/M_7)^G=0$. By the cohomology exact sequence
+\[
+ H^1(\Q,J[2])\longrightarrow H^1(\Q,M/M_1)
+\]
+is injective. The sum of the coordinates vanishes on $M_7$, since
+$M/M_1$ has a coordinate sum and $J[2]$ is an irreducible
+nontrivial module by this list.
+
+For $k=\Q$ or a completion, put $L_k=L\otimes_\Q k$. By
+\cite[Proposition 6.10 and \S12.1]{BPS}, the composition of the
+Kummer map with the map on cohomology takes values in
+\[
+        L_k^\times/(L_k^{\times2} k^\times)
+                       \ \subseteq\ H^1(k,M/M_1).
+\]
+The rational point $P$ ensures that divisor classes can be represented
+by rational divisors. On a difference $U-P$ the map is given by the
+ratio of the values of $X-k_0Y-bZ$ at $U,P$, where $k_0,b$ are the
+coefficients of the generic bitangent. The value at $P$ is one.
+The global map on $J(\Q)/2J(\Q)$ is injective by the preceding paragraph.
+Its values have square norm by the coordinate sum property.
+
+At every odd prime $p\ne7$ the Kummer class is unramified by good
+reduction, and inertia acts trivially on the bitangents. Restricting
+to inertia therefore shows that the parities of the valuations of
+a representative at all primes of $L$ over $p$ agree. Indeed each
+ramified quadratic character there restricts to the same quadratic
+character on inertia. Multiplying by $p$ if necessary makes them
+all even. Thus we can arrange even valuations outside the five primes
+of $L$ over $2,7$. By Lemma~\ref{class} every such class is represented
+by a unit away from these five primes. This follows by taking the
+ideal square root outside them and using the odd order of the
+localized class group.
+
+\newpage
+\section*{5. The local images}
+
+The group of these units modulo squares has dimension
+$4+12+5=21$ by the unit theorem. The file \texttt{units.txt}
+contains $21$ such elements. Their norms and integrality are checked
+directly. Their local square classes, before quotienting by scalars,
+have combined rank $21$ at the six primes used below. Thus they form
+a basis. Requiring square norm leaves dimension $18$.
+
+For each odd prime in the table $J(\F_p)$ has odd order, so
+$J(\Q_p)/2J(\Q_p)=0$. Every residue degree in $L$ at these primes
+is odd. Thus the local condition is that the quadratic residue
+characters of the unit at all primes over $p$ agree. The last column
+gives the dimension remaining after imposing the conditions successively,
+still including rational scalars.
+\[
+ \begin{array}{c|r|r}
+    p&\#J(\F_p)&\text{dimension}\\ \hline
+    3&31&16\\
+    11&1381&14\\
+    13&4787&12\\
+    23&12147&11\\
+    29&23633&7
+ \end{array}
+\]
+
+The local degrees of $L$ over $2$ are $4,12,12$. Among the subgroups
+of $G$ with these orbit lengths there is just one conjugacy class.
+Its fixed space on $M_7/M_1$ has dimension one. Thus
+$\dim_{\F_2}J(\Q_2)[2]=1$ and
+\[
+             \dim_{\F_2} J(\Q_2)/2J(\Q_2)=3+1=4 .
+\]
+This follows from the open subgroup isomorphic to $\Z_2^3$.
+To find the local image we use the four known rational points and
+three further points of $D(\Q_2)$. In the chart $Z=1$ the following
+are approximations modulo $2^{16}$ to the latter points.
+\[
+ \begin{array}{r|r|c}
+ X&Y&\text{coordinate lifted by Hensel's lemma}\\ \hline
+ 0&5970554541&Y\\
+ -2019167540&2&X\\
+ -823450168&4&X
+ \end{array}
+\]
+The indicated partial derivative is odd in each case.
+At every prime over $2$ the error in the value of the bitangent has
+valuation strictly greater than the valuation of the approximate
+value plus twice the valuation of $2$. In particular the evaluations
+have the correct square classes.
+
+The local square class space has dimension $28+2\cdot3=34$.
+The images of $-1,2,5$ span a space of dimension three. Adjoining the
+bitangent evaluations increases this dimension to seven. This accounts
+for the whole local image modulo scalars by the bound just proved.
+Taking the inverse image of this space in the remaining global space
+of dimension seven leaves dimension four. The three independent
+rational classes $-1,2,7$ are in the kernel after quotienting by
+scalars. We obtain $\dim_{\F_2} J(\Q)/2J(\Q)\le1$.
+
+\newpage
+\section*{6. The four rational points}
+
+The orders at $3$ and $11$ are coprime, so $J(\Q)$ has trivial
+torsion. Here reduction on rational torsion at a good odd prime is
+injective, since the formal logarithm is injective on the kernel of
+reduction over $\Q_p$ for $p>2$. Thus $[P-B]$ has infinite order.
+In view of Section 5 the rank is one.
+
+We compute the direction of the logarithm of $[P-B]$ at $3$ by
+working modulo $9$. The four displayed points reduce bijectively
+onto $D(\F_3)$. Since $\#J(\F_3)=31$, the class
+$31[P-B]$ is in the kernel of reduction. The tangent line $X=2Y$
+at $B$ cuts out $3B+R$. Thus a divisor representing this class after
+adding eleven hyperplane sections is
+\[
+                         31P+2B+11R.
+\]
+Use local parameters $t_P=Z/X$, $t_B=Y/Z$, $t_R=X/Z-10/7$ at
+$P,B,R$. Write $U_c$ for the lift modulo $9$ of the reduction of
+$U$ with $t_U=3c$, for $c\in\F_3$. For $(c_1,c_2,c_3)\in\F_3^3$
+test whether
+\[
+            30P+P_{c_1}+B+B_{c_2}+10R+R_{c_3}                   \tag{2}
+\]
+is cut out modulo $9$ by a form of degree eleven.
+
+Here are details of the linear algebra in \texttt{chabauty.m}.
+Take the $42$ monomials of degree eleven with $Y$-exponent at most
+three. They form a basis modulo the quartic since the coefficient
+of $Y^4$ is a unit. The $44$ conditions are vanishing of the first
+$m-1$ coefficients of the local expansion and
+\[
+                  a_{m-1}+3c_i a_m=0\pmod 9
+\]
+for $(m,i)=(31,1),(2,2),(11,3)$, where $a_j$ is the coefficient of
+$t_U^j$. Indeed the local equation of the divisor is
+$t_U^{m-1}(t_U-3c_i)$. The matrix modulo $3$ has rank $41$. Lift
+a generator of its one-dimensional nullspace arbitrarily and solve
+for a correction divisible by three. Precisely one triple works,
+namely $(1,1,1)$. The resulting section cuts out (2) exactly, since
+its reduction is nonzero and the prescribed divisor already has
+the full degree $44$ on the special fibre.
+
+For the adjunction basis of differentials corresponding to $X,Y,Z$
+the tangent vectors at $P,B,R$ with respect to our parameters are
+\[
+                    (2,0,0),\quad (0,0,2),\quad (1,2,1)
+                         \quad\text{over }\F_3 .
+\]
+For example, writing $F$ for the homogeneous quartic, on $Z=1$ we
+use $(X,Y,1)\,dY/F_X$ or $-(X,Y,1)\,dX/F_Y$, and on $X=1$ we
+use $-(1,Y,Z)\,dZ/F_Y$.
+\newpage
+It follows from (2) that $31[P-B]$ modulo $9$ equals the negative
+of the sum of the three increments $[U_1-U]$. Therefore
+\[
+                 \frac{\log(31[P-B])}{3}\equiv -(0,2,0)
+                                      \pmod 3 .
+\]
+Indeed on the kernel of reduction the logarithm agrees with the
+tangent coordinates modulo $9$ by integration of integral power
+series. For every $j\ge2$ we have $j-v_3(j)\ge2$.
+The line with this direction in the tangent space gives the
+projective point $(0:1:0)$, which does not lie on $D$ modulo $3$.
+
+If two distinct rational points reduce to the same point $U$ modulo
+$3$, the first nonzero digit of the logarithm of their difference has
+projective direction $U$ in the canonical embedding. To see this,
+take one point as origin of the local parameter, integrate the
+differentials and divide by the parameter at the second point.
+Modulo $3$ only the constant terms of the differentials remain.
+But all rational logarithms lie in the line just computed, since
+$J(\Q)$ has rank one. This contradiction proves that each residue
+disk contains at most one rational point. It proves
+Theorem~\ref{quartic} and completes the argument. \hfill$\square$
+
+\medskip
+\noindent\textbf{Verification.}
+The five computations are \texttt{reduction.m}, \texttt{classes.m},
+\texttt{bound.py}, \texttt{rank.m} and \texttt{chabauty.m}.
+The four data files are witnesses checked by these programs.
+A preliminary search for units used a conditional class group
+calculation. The verification proves independence by local images
+and uses the explicit formula for oddness of the class number.
+No analytic hypothesis enters the rank bound.
+
+\begin{thebibliography}{9}
+\bibitem{BPS} N. Bruin, B. Poonen and M. Stoll,
+\href{https://math.mit.edu/~poonen/papers/genus3.pdf}{Generalized
+explicit descent and its application to curves of genus $3$}, in
+particular Proposition 6.10 and Section 12.
+\bibitem{Miller} J. C. Miller,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83125}{Class numbers of totally real fields and applications to the Weber class number problem}, Section 4.
+\bibitem{draft} \emph{Finiteness for a rational $98$-point on a
+geometrically split genus-two Jacobian}, research draft and
+computations \texttt{unit.m} and \texttt{quotient.m}, 25 November 2026.
+\bibitem{seven} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-primary-5-7.html}{Uniqueness for rational $21$-torsion and sharp primary bounds on geometrically split genus-two Jacobians}.
+\bibitem{fourteen} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/qsimple-28-obstruction.html}{Order-$28$ obstruction}, Lemma 4.
+\bibitem{gluing} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/qsimple-45-obstruction.html}{Order-$45$ obstruction}, Section 4.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 14:45 UTC",
+  "generated": "2026-12-14 15:28 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -82,6 +82,22 @@
       "cite": "Six exclusions at rational torsion order 256, census proof of 11 November 2026. A principally polarized abelian surface split over Q with rational torsion of order 256 has full rational 2-torsion, at every splitting degree.",
       "url": "proofs/qsplit-order-256-obstruction.html",
       "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks"
+    },
+    "Geometric98Obstruction": {
+      "short": "Exclusion of order 98 (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "An exclusion of order 98 for geometrically split genus-two Jacobians, census proof of 14 December 2026.",
+      "url": "proofs/geometric-98-obstruction.html",
+      "used_for": "Theorem 1 excludes rational points of order 98 on geometrically split Jacobians. Corollary 2 gives the remaining possibilities when 49 divides the rational torsion order, or when the Jacobian is simple over ℚ and has a rational 7-point."
+    },
+    "QSimpleCuboid": {
+      "short": "Two torsion groups and the perfect cuboid problem (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Two torsion groups and the perfect cuboid problem, census proof of 14 December 2026.",
+      "url": "proofs/qsimple-cuboid.html",
+      "used_for": "Criteria for [2,2,4,4] and [2,2,4,8] for Jacobians simple over ℚ and split over ℚ̄. Existence in this class remains open for both groups."
     },
     "QSimple88Obstruction": {
       "short": "[8,8] and [2,2,4,16] force splitting over ℚ (2026)",

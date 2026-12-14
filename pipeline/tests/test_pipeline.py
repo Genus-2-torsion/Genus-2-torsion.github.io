@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -276,6 +277,38 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn("Mazur1977", rec["sources"])
         self.assertTrue(rec["note"].startswith(knowledge.exclusions_record("13")["qsplit"]["reason"]))
 
+    def test_order_98_and_cuboid_criteria(self):
+        proof = "Geometric98Obstruction"
+        for key in ("98", "147", "7.14", "2.98", "196", "7.7.7"):
+            self.assertEqual(set(knowledge.exclusions_record(key)), {"qsplit", "gsplit"}, key)
+            self.assertEqual(knowledge.infinite_record("split", key)["grade"], "impossible", key)
+        for cls in ("qsplit", "gsplit"):
+            self.assertEqual(knowledge.exclusions_record("98")[cls]["sources"][0], proof)
+        self.assertNotIn(proof, knowledge.QSIMPLE_ONLY)
+        self.assertNotIn("qsplit", knowledge.exclusions_record("7.7"))
+        self.assertEqual(knowledge.exclusions_record("49"), {})
+        self.assertEqual(set(knowledge.exclusions_record("42")), {"gsplit"})
+        self.assertEqual(knowledge.exclusions_record("42")["gsplit"]["sources"][0], proof)
+        groups = {g["key"]: g for g in read_json(ROOT / "data" / "groups.json")["groups"]}
+        for key in ("2.2.4.4", "2.2.4.8"):
+            self.assertNotIn("gsplit", knowledge.exclusions_record(key))
+            self.assertTrue(groups[key]["known"]["qsplit"])
+            self.assertEqual(groups[key]["infinite"]["split"]["grade"], "exact")
+        base = KNOWLEDGE_DIR / "sources"
+        for src, stem in ((proof, "order98"), ("QSimpleCuboid", "cuboid")):
+            page = (ROOT / knowledge.SOURCES[src]["url"]).read_text()
+            with zipfile.ZipFile(base / f"{stem}-verification.zip") as archive:
+                self.assertIsNone(archive.testzip())
+                for suffix in ("pdf", "tex"):
+                    name = f"{stem}.{suffix}"
+                    self.assertIn(name, page)
+                    self.assertEqual(archive.read(f"{stem}/{name}"), (base / name).read_bytes())
+                if stem == "order98":
+                    self.assertIn(b"Rank upper bound 1", archive.read("order98/rank.log"))
+                    self.assertIn(b"909 909", archive.read("order98/classes.log"))
+                else:
+                    self.assertIn(b"ALL CHECKS PASSED", archive.read("cuboid/cuboid-check.log"))
+
     def test_qsimple_eight_pair(self):
         proof = "QSimple88Obstruction"
         self.assertIn(proof, knowledge.QSIMPLE_ONLY)
@@ -346,7 +379,7 @@ class KnowledgeTests(unittest.TestCase):
                 self.assertIn("QSimple228Obstruction", knowledge.QSIMPLE_ONLY)
                 self.assertNotEqual(knowledge.infinite_record("split", key)["grade"], "impossible")
         # [28] and [2,14] fall to the sharper bound of 14 November 2026 (test_qsimple_seven_two_primary_sharp)
-        for key in ("7", "14", "21", "42"):
+        for key in ("7", "14", "21", "49"):
             self.assertNotIn("gsplit", knowledge.exclusions_record(key), key)
         # Keep the older proof for groups that already had an exclusion.
         self.assertEqual(knowledge.exclusions_record("2.2.14")["gsplit"]["sources"][0], "QSimple2214Obstruction")
@@ -375,8 +408,8 @@ class KnowledgeTests(unittest.TestCase):
                 self.assertTrue((ROOT / rec["gsplit"]["proof_url"]).exists())
                 self.assertIn("principal", rec["gsplit"]["reason"])
         self.assertIn("QSimple28Obstruction", knowledge.QSIMPLE_ONLY)
-        # groups with 7-torsion and 2-primary part of order at most 2 stay open or known in this class
-        for key in ("7", "14", "21", "42"):
+        # Corollary 2 of the order-98 proof gives the full candidate list.
+        for key in ("7", "14", "21", "49"):
             self.assertNotIn("gsplit", knowledge.exclusions_record(key), key)
         # keep the older proofs for groups that already had an exclusion
         for key, proof in (("2.28", "QSimple228Obstruction"), ("56", "QSimple228Obstruction"),

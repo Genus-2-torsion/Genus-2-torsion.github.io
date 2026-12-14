@@ -102,6 +102,20 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "Geometric98Obstruction": {
+        "short": "Exclusion of order 98 (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "An exclusion of order 98 for geometrically split genus-two Jacobians, census proof of 14 December 2026.",
+        "url": "proofs/geometric-98-obstruction.html",
+        "used_for": "Theorem 1 excludes rational points of order 98 on geometrically split Jacobians. Corollary 2 gives the remaining possibilities when 49 divides the rational torsion order, or when the Jacobian is simple over ℚ and has a rational 7-point.",
+    },
+    "QSimpleCuboid": {
+        "short": "Two torsion groups and the perfect cuboid problem (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Two torsion groups and the perfect cuboid problem, census proof of 14 December 2026.",
+        "url": "proofs/qsimple-cuboid.html",
+        "used_for": "Criteria for [2,2,4,4] and [2,2,4,8] for Jacobians simple over ℚ and split over ℚ̄. Existence in this class remains open for both groups.",
+    },
     "QSimple88Obstruction": {
         "short": "[8,8] and [2,2,4,16] force splitting over ℚ (2026)", "year": 2026,
         "kind": "proof",
@@ -723,6 +737,17 @@ def exclusions_record(key: str) -> dict:
             "GeometricPrimary3",
             "On a genus-2 Jacobian simple over ℚ and split over ℚ̄, a rational point of order 27 forces the full torsion group to be [27] or [81]. If 81 divides the torsion order, only [81] is possible.",
             ["NajmanSextic2026", "BBDN2014", "Kamienny1992", "KenkuMomose1988", "SerreTate1968"]))
+    # Corollary 2 of the order-98 proof. Preserve earlier proofs for overlaps.
+    if order % 49 == 0 and key not in {"49", "7.7"}:
+        reason = ("A geometrically split genus-2 Jacobian whose rational torsion order is divisible "
+                  "by 49 has full torsion [49] or [7,7]. In particular it has no rational point of order 98.")
+        for cls in ("qsplit", "gsplit"):
+            exclusions.setdefault(cls, record("Geometric98Obstruction", reason, ["QSimple28Obstruction"]))
+    elif order % 7 == 0 and key not in {"7", "14", "21", "49"}:
+        exclusions.setdefault("gsplit", record(
+            "Geometric98Obstruction",
+            "For a geometrically split genus-2 Jacobian simple over ℚ, a rational 7-point forces full torsion [7], [14], [21] or [49].",
+            ["QSimple28Obstruction"]))
     # Invariant factors are in divisibility order. Preserve existing proofs.
     if rank(8) >= 2 or (rank(2) >= 4 and rank(4) >= 2 and exponent % 16 == 0):
         exclusions.setdefault("gsplit", record(

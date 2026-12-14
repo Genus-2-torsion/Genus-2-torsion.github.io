@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two torsion groups and the perfect cuboid problem}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tors}{\mathrm{tors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two torsion groups and the perfect cuboid problem\par}
+\medskip
+{\small Research note \quad 14 December 2026}
+\end{center}
+
+Write $[d_1,\ldots,d_r]=\bigoplus_j\Z/d_j\Z$. Throughout, $A/\Q$ is a
+principally polarized abelian surface with the polarization defined over $\Q$.
+We say that $A$ is geometrically split if it is isogenous over $\Qb$ to a
+product of elliptic curves. A perfect cuboid is a rectangular box with
+positive rational edges, face diagonals and space diagonal. The existence
+of such a box is an open problem \cite{ST}.
+
+\begin{theorem}\label{box}
+The following are equivalent.
+\begin{enumerate}
+\item There exists a perfect cuboid.
+\item There is a geometrically split $A$ simple over $\Q$ with
+      $[2,2,4,4]\subseteq A(\Q)$.
+\item There is a smooth genus-two curve over $\Q$ whose Jacobian is
+      geometrically split and simple over $\Q$, with full rational
+      torsion group $[2,2,4,4]$. One may require a degree-two map over $\Q(i)$ to a curve of genus one.
+\end{enumerate}
+In (2) the full torsion group is $[2,2,4,4]$ or $[2,2,4,8]$.
+The elliptic factors are nonisogenous over $\Qb$ and conjugate over
+$\Q(i)$. Both have split multiplicative reduction at every prime of
+$\Q(i)$ over $3$ and $5$. In particular $A$ has conductor exponent
+two at both primes, and cannot have potentially good reduction at either.
+\end{theorem}
+
+The class matters here. Both
+\href{https://genus-2-torsion.github.io/group.html?g=2.2.4.4}{$[2,2,4,4]$}
+and
+\href{https://genus-2-torsion.github.io/group.html?g=2.2.4.8}{$[2,2,4,8]$}
+occur for Jacobians split over $\Q$. In the class simple over $\Q$ and
+geometrically split, Theorem~\ref{box} gives local exclusions and settles the equivalence
+for exact $[2,2,4,4]$. We give a
+separate test for $[2,2,4,8]$ in Theorem~\ref{eight}.
+
+\section*{1. The rational subgroup}
+
+Put $K=\Q(i)$, let $c$ be complex conjugation, and write $\bar a=c(a)$
+and $\Nm a=a\bar a$ for $a\in K$. Assume (2), and fix
+$W=[2,2,4,4]\subset A(\Q)$. Then $W$ contains $A[2]$ and two independent
+points of order four. By \cite[\S2]{pairs}, in the version with full
+rational $2$-torsion, $A$ has two geometrically nonisogenous elliptic
+subvarieties $E,F=E^c$ defined over $K$.
+
+Let $\pi_E,\pi_F$ be the polarized duals of their inclusions. Their
+kernels are $F,E$ respectively. Identifying the curves with their
+images, write $n$ for the common degree of the restricted polarizations
+as line bundles. Then
+\[
+  E\cap F=E[n]=F[n],\qquad \pi_E+\pi_F=[n]_A.
+\]
+Addition has kernel the graph of an anti-isometry $E[n]\to F[n]$.
+These facts follow by duality and the absence of homomorphisms between
+the curves, as in \cite[\S2]{eightpair}.
+\newpage
+\begin{lemma}\label{four}
+We have $2\mid n$, $E(K)_{\tors}=E[4]$, and
+\[
+  \rho_{E,8}(\tau)=\rho_{E,8}(c\tau c)
+        \qquad(\tau\in G_K=\Gal(\Qb/K)),                      \tag{1}
+\]
+where $\rho_{E,8}$ denotes the action on $E[8]$.
+\end{lemma}
+\begin{proof}
+Put $H=W\cap E=W\cap F$ and $S=\pi_E(W)$. Both lie in $E(K)[4]$
+and contain $E[2]$, since $\pi_E$ is surjective on geometric
+$2$-torsion by connectedness of its kernel. Moreover
+\[
+       |H||S|=64,\qquad \exp H\mid n,\qquad nW=(1+c)S.          \tag{2}
+\]
+If one of $H,S$ has order $16$, all of $E[4]$ is defined over $K$.
+Otherwise both have order eight. If they are different they generate
+$E[4]$. If they are equal, $4\mid n$ whereas $(1+c)S=2S\ne0$,
+a contradiction. The torsion classification over $K$ \cite[Theorem 2(i)]{Naj}
+now gives $E(K)_{\tors}=E[4]$.
+
+Write $q=2^{v_2(n)}$. On $2$-primary torsion choose Tate bases matching
+under the graph modulo $q$. Write the coordinates of a class represented
+by $(X,Y)$ as $(x,z)=(qX,Y-X)$ in two copies of $(\Q_2/\Z_2)^2$.
+The kernel on $2$-primary torsion consists of the pairs $(t,t)$ with
+$qt=0$, so these coordinates give an isomorphism. The $x$-image of
+$W$ is $S$ since $\pi_E=(n/q)x$. For $\tau\in G_K$ write $g,h$
+for its matrices on the two Tate modules. The new $z$-coordinate is
+\[
+                         hz+\frac{h-g}{q}x.                  \tag{3}
+\]
+Here $h\equiv I\bmod4$, and $4z=0$ on $W$. Therefore $(h-g)/q$
+kills $S$. If $4\mid n$, use $S\supseteq E[2]$ to get $g\equiv h\bmod8$.
+If $q=2$, then $H=E[2]$, so $S=E[4]$ and again $g\equiv h\bmod8$.
+
+Both matrices are $I\bmod4$, so changes of basis trivial modulo two
+do not affect them modulo eight. On $E[2]$ the graph is precisely
+$c:E[2]\to F[2]$, since the embedded points are rational. We can
+therefore compute $h\bmod8$ in the basis conjugate to the one on $E$.
+This gives (1).
+\end{proof}
+
+All of $A(\Q)_{\tors}$ has exponent dividing $16$ by the projection
+sequence with kernel $F$. It contains $W$. At most two invariant
+factors are divisible by four by the Weil pairing. The exclusions
+of $[8,8]$ and $[2,2,4,16]$ in \cite[Theorem 1]{eightpair} leave just
+$[2,2,4,4]$ and $[2,2,4,8]$.
+\newpage
+\section*{2. Getting a cuboid from the elliptic factor}
+
+For $E/K$ with full $4$-torsion choose a basis $P,Q$ of $E[4]$.
+As the differences of the roots of a monic cubic model are squares,
+we may normalize
+\[
+  E:\ y^2=x(x-1)(x-u^2),\quad 2P=(0,0),\quad 2Q=(1,0).
+\]
+Duplication gives $x(P)=u$ with a suitable sign of $u$ and
+$x(Q)=1+v$, with $u^2+v^2=1$. Thus
+\[
+      t=\frac{u}{1+v},\qquad u=\frac{2t}{1+t^2},\qquad
+      v=\frac{1-t^2}{1+t^2}.                                 \tag{4}
+\]
+Conversely every $t\in K\setminus\{0,\pm1,\pm i\}$ gives such a curve
+$E_t$, with a basis $P=(u,iu(u-1))$, $Q=(1+v,v(1+v))$.
+
+\begin{lemma}\label{norms}
+Condition (1) is equivalent to the three numbers
+\[
+                 \Nm t,\qquad \Nm(1+t^2),\qquad \Nm(1-t^2)    \tag{5}
+\]
+being squares in $\Q$.
+\end{lemma}
+\begin{proof}
+For $a\in K^\times$ denote by $[a]$ the quadratic character of $\sqrt a$
+on $G_K$. In a Tate basis lifting $P,Q$, the matrix of characters
+$(\rho_{E,8}-I)/4\bmod 2$ is
+\[
+                    \begin{pmatrix}
+                    [u-1]&[v]\\ [u]&[1+v]
+                    \end{pmatrix}.
+\]
+Indeed its columns are the Kummer cocycles for halves of $P,Q$,
+in the basis $2P,2Q$. Pairing with $2P$ and $2Q$ gives the square
+classes of $x$ and $x-1$ respectively \cite[Lemma 6]{eightpair}.
+A character $[a]$ is unchanged by $\tau\mapsto c\tau c$ precisely
+when $a/\bar a$, or equivalently $\Nm a$, is a square in $K$.
+A positive rational square in $K$ is a square in $\Q$.
+Using (4), $1+v=2/(1+t^2)$ and $u-1=-(t-1)^2/(1+t^2)$ proves the claim.
+\end{proof}
+
+Set
+\[
+  X=2\Re t,\quad Y=2\Im t,\quad Z=1-\Nm t,\quad D=1+\Nm t .
+\]
+Then $D^2=X^2+Y^2+Z^2$ and
+\[
+   X^2+Y^2=4\Nm t,\qquad X^2+Z^2=\Nm(1+t^2),\qquad
+   Y^2+Z^2=\Nm(1-t^2).                                        \tag{6}
+\]
+Thus (5) gives a perfect cuboid with edges $|X|,|Y|,|Z|$ if $XYZ\ne0$.
+When $XYZ=0$ we have $\bar t=t,-t$ or $1/t$, so $E_t=E_{\bar t}$
+in the displayed model. This is impossible for our nonisogenous pair.
+This proves the implication from the subgroup to the cuboid in Theorem~\ref{box}.
+
+\newpage
+\section*{3. Why the factors from a cuboid are nonisogenous}
+
+Conversely, start with a perfect cuboid of edges $X,Y,Z$ and space
+diagonal $D$. Taking $t=(X+iY)/(D+Z)$ recovers these four numbers up
+to a common scale by (6) and the formulas above it. In this section
+$t$ is any parameter satisfying (5) and $XYZ\ne0$.
+
+\begin{lemma}\label{bad}
+The curves $E_t$ and $E_{\bar t}$ have split multiplicative reduction
+at every prime over $3$ and $5$, and have distinct $j$-invariants.
+\end{lemma}
+\begin{proof}
+We have
+\[
+     j(E_t)=16\frac{(t^8+14t^4+1)^3}{t^4(t^4-1)^4}.
+\]
+At an odd prime the valuation is negative if $t$ reduces to
+$0,\infty,\pm1$ or $\pm i$. These are all the points of the
+projective line over $\F_5$. At the prime over $3$, a unit $t$
+has residue in $\F_9^\times$ with norm one, since $\Nm t$ is a rational
+square unit. Hence $t^4\equiv1$ there. Thus reduction is potentially
+multiplicative at all the indicated places. It is split multiplicative
+because the full $4$-torsion is rational. Indeed the action on the
+toric subgroup of order four of a potentially multiplicative curve
+is the cyclotomic character times the quadratic splitting character.
+The former is trivial modulo four over $K$, so the latter is trivial too.
+
+Put $\lambda=u^2$. Writing $A_1,A_2,A_3$ for the positive face diagonals
+in the order of (6), we have
+\[
+ u=\frac{XD+iYZ}{X^2+Z^2},\qquad
+ |\lambda|=\frac{A_1^2}{A_2^2},\qquad
+ |1-\lambda|=\frac{A_3^2}{A_2^2}.
+\]
+The three edges are pairwise unequal, since two equal rational edges
+could not have rational face diagonal. Hence the triangle in $\mathbb C$
+with vertices $0,1,\lambda$ has three distinct side lengths and
+$\lambda$ is nonreal. If the two $j$-invariants were equal, an
+isomorphism of the two monic cubic models over $\mathbb C$ would
+give a complex affine map between the triples of roots
+$\{0,1,\lambda\}$ and $\{0,1,\bar\lambda\}$. This would be a
+similarity of scale one. The distinct lengths force the correspondence
+$0\mapsto0$, $1\mapsto1$, $\lambda\mapsto\bar\lambda$, which is impossible.
+\end{proof}
+
+\begin{lemma}\label{cyclic}
+No elliptic curve over $K$ with full $4$-torsion over $K$ admits a
+$K$-rational cyclic isogeny of degree eight.
+\end{lemma}
+\begin{proof}
+Let $R$ generate its kernel and take $P=2R$ in the normalization (4).
+Since $P$ is rational, the differences $\tau R-R$ lie in
+$\langle 2P\rangle$. Pairing with $2P$ shows that $u=x(P)$ is a
+square in $K$, say $u=w^2$. Then $v^2=1-w^4$, so
+$(w^2,iwv)$ lies on $L:y^2=x^3-x$.
+\newpage
+The curve $L$ has rank zero over $\Q$ by the classical theorem of
+Fermat that $1$ is not a congruent number. Its $-1$ twist is isomorphic
+to itself, so its rank over $K$ is zero. At split primes $5$ and $13$
+the group orders are $8$ and $8$, respectively. Thus $|L(K)|\le8$,
+by injectivity of reduction on prime-to-residue-characteristic torsion.
+The four points of $L[2]$ and the four points of abscissa $i,-i$
+already give eight points. Neither $i$ nor $-i$ is a square in $K$.
+As $wv\ne0$ we have a contradiction.
+\end{proof}
+
+\begin{lemma}\label{noniso}
+The curves $E_t$ and $E_{\bar t}$ are geometrically nonisogenous.
+\end{lemma}
+\begin{proof}
+Write $E=E_t$, $F=E_{\bar t}$. Both have nonintegral $j$ by
+Lemma~\ref{bad}, so neither has CM. If they are geometrically isogenous,
+a generator $f$ of $\operatorname{Hom}_{\Qb}(E,F)$ has cyclic kernel,
+say of order $d$. Indeed a noncyclic kernel would contain $E[\ell]$
+for some prime $\ell$, making $f$ divisible by $\ell$.
+The action of $G_K$ on $f$ is by signs. The negative sign is impossible
+since both $4$-torsion groups are rational and $f(E[4])$ is not killed
+by two. Thus $f$ is defined over $K$.
+
+In Tate bases in which $f$ has matrix $\operatorname{diag}(1,d)$,
+the upper right entry of the matrix on $T_2F$ is the upper right
+entry on $T_2E$ divided by $d$. Both matrices are $I\bmod4$, so
+the latter entry is divisible by $4d$ in $\Z_2$. If $d$ is even,
+the second basis vector generates a stable line modulo eight,
+contradicting Lemma~\ref{cyclic}.
+
+At the inert prime $3$ let $q_E,q_F\in K_3$ be the two Tate parameters.
+They have the same valuation by conjugacy. For clarity we give the
+cyclic isogeny argument. Let the kernel on the Tate curve meet the
+roots of unity in a group of order $a$ and have image of order $b$
+under the valuation modulo $v(q_E)$, so $d=ab$. Choose a generator
+represented by $w$ with $v(w)=v(q_E)/b$, replacing the generator by
+a prime-to-$d$ multiple and changing the representative as necessary.
+After dividing by $\mu_a$ via $z\mapsto z^a$, the quotient by the
+remaining group has parameter $w^a$ since $w^b/q_E\in\mu_a$.
+By uniqueness of the Tate parameter, $q_F=w^a$. Hence $a=b$, and
+$q_F/q_E=w^b/q_E$ has exact order $a$ by cyclicity.
+As $d$ is odd this root of unity has odd order. The unramified
+quadratic extension $K_3/\Q_3$ has no nontrivial odd-order roots of
+unity, since its residue field has order nine and it does not contain
+$\zeta_3$. Thus $d=1$, contrary to Lemma~\ref{bad}.
+\end{proof}
+\newpage
+\section*{4. A bielliptic curve with exact torsion $[2,2,4,4]$}
+
+Given a perfect cuboid, take $E=E_t$ and $F=E_{\bar t}$ as in
+Section 3. On $E[2]$ the map $c:E[2]\to F[2]$ is a Galois-equivariant
+anti-isometry over $K$, since the two modules are trivial and the
+pairing has values in $\mu_2$. Its graph is stable under the action
+on the Weil restriction, including exchange by $c$. Form the quotient
+over $\Q$
+\[
+        A_2=\Res_{K/\Q}E\,/\,\{(U,cU): U\in E[2]\}.
+\]
+It has a principal polarization pulling back to twice the product
+polarization, by the maximal isotropic property of the graph
+\cite[\S5]{glue}. This polarization descends by uniqueness.
+By Lemma~\ref{noniso} the images of $E,F$ are the only geometric
+elliptic subvarieties and are exchanged. In particular $A_2$ is
+simple over $\Q$. Both restricted polarizations have degree two as
+line bundles, so the principal polarization is geometrically
+indecomposable. Thus $A_2$ is a genus-two Jacobian over $\Q$ by
+Torelli and descent. In particular the automorphism acting by $+1$ on $E$ and $-1$ on
+$F$ descends through the graph on $2$-torsion and preserves the
+polarization. By Torelli it gives an involution of the curve over $K$.
+Its quotient has genus one by the dimension of the invariant differentials.
+
+We determine the rational torsion directly. The projection with
+kernel $F$ sends $[X,Y]$ to $2X$. Its kernel on rational points is
+the embedded $F[2]$, since rational points on $F$ also lie on $E$
+and the intersection is $F[2]$, fixed pointwise.
+For any $P\in E[4]$, choose $X\in E[8]$ with $2X=P$. Then
+\[
+                            R=[X,cX]
+\]
+is fixed by $c$. For $\tau\in G_K$, (1) gives
+$(c\tau c-1)X=(\tau-1)X\in E[2]$. Thus $R$ is also fixed by
+$\tau$, and maps to $P$. It follows that $|A_2(\Q)_{\tors}|=4\cdot16$.
+Also $4R=[2P,c(2P)]=0$, so the exponent divides four. As the
+$2$-rank is at most four and the $4$-rank at most two, the full group
+is $[2,2,4,4]$.
+
+This proves the equivalence in Theorem~\ref{box}. For every $A$ as in (2), Section 2
+recovers a cuboid and Lemma~\ref{bad} applies to its factors.
+Over $K$ the surface is isogenous to their product. Since $K/\Q$
+is unramified at $3$ and $5$, at each prime the two multiplicative
+factors give conductor exponent $1+1=2$. This finishes the proof.
+\hfill$\square$
+
+\medskip
+\textbf{Infinitude.} There are infinitely many geometrically distinct
+curves in (3) if and only if there are infinitely many perfect cuboids up
+to similarity. Indeed (4) and the formula for $j$ have finite fibres, and
+the two nonisogenous factors are intrinsic to the Jacobian. Conversely a
+finite set of cuboids up to similarity gives only finitely many $t$ after
+allowing signs and permutations. Each $A$ in (2) receives an isogeny over
+$\Q$ from $\Res_{K/\Q}E_t$ by addition. Faltings' finiteness theorem for
+principally polarized abelian varieties with good reduction outside a
+fixed finite set \cite{Fal} and Torelli give the assertion.
+\newpage
+\section*{5. An additional test for $[2,2,4,8]$}
+
+\begin{theorem}\label{eight}
+There exists a genus-two Jacobian simple over $\Q$ and split over
+$\Qb$ with exact rational torsion $[2,2,4,8]$ if and only if there is
+$t\in K\setminus\{0,\pm1,\pm i\}$ satisfying (5), with $XYZ\ne0$ and
+\[
+   \boxed{\quad -4u(u-1)^2,\quad (u-1)(iu-1-v)^2
+                  \ \in\ \Q^\times K^{\times4}.\quad}           \tag{7}
+\]
+Here $u,v$ are as in (4), and the ordering and signs of the edges
+in the parametrization may be chosen freely. Any such Jacobian has
+$2$-part of the elliptic subcover degree equal to four. The existence
+of such a Jacobian already implies the existence of a bielliptic
+example with exact group $[2,2,4,4]$ in the same class.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $G=A(\Q)_{\tors}=[2,2,4,8]$. The kernel and image
+of the projection to $E$ have orders at most $16$ by Lemma~\ref{four}.
+The kernel is contained in $E[4]$. In fact it is all of $E[4]$.
+Otherwise the image is all of $E[4]$ and the kernel has type $[2,4]$.
+Then $4\mid n$ and $c$ acts on the common $E[4]$ by a matrix $C$
+with determinant one modulo four. Indeed complex conjugation and
+the identification of the two elliptic $4$-torsion groups by the
+intersection both reverse the Weil pairing. The identification is
+minus the graph map and the anti-isometry at level $n$ gives one
+at level four by compatibility of the pairings. In a basis starting
+with a fixed point of order four, $C$ is upper unipotent. Its upper
+right entry is even since $C^2=I$, so $1+C$ has image of order four.
+This contradicts $nG=(1+c)E[4]$, since $|4G|=2$.
+
+Thus $E[4]$ is pointwise rational in $A$, $4\mid n$, and
+$nG=2\pi_E(G)$ has order two since $|\pi_E(G)|=8$.
+Consequently $v_2(n)=2$. The graph on $E[4]$ must be $-c$,
+and the quotient
+\[
+        A_4=\Res_{K/\Q}E\,/\,\{(U,-cU): U\in E[4]\}
+\]
+maps to $A$ by an odd-degree isogeny over $\Q$.
+Conversely, for any $t$ as in the theorem before imposing (7), this
+quotient exists over $\Q$ since $-c$ reverses the pairing and its
+graph is stable. As in Section 4 it is a genus-two Jacobian simple
+over $\Q$. The embedded $E[4]$ is pointwise rational. Also $A_4[2]$
+is rational. Indeed the classes $[X,-cX]$ for $X\in E[8]$ are
+fixed by $G_K$ by (1), and $c$ negates these classes, which are killed
+by two. They project onto $E[2]$ by $[X,Y]\mapsto4X$ and the kernel
+on $A_4[2]$ is the embedded $F[2]$. Thus the torsion of $A_4$ contains
+$[2,2,4,4]$.
+\newpage
+By Theorem~\ref{box}, it remains to test for a point of order eight.
+Such a point projects to a point $P$ of order four, since for a
+rational point $R$ we have $4R=2\pi_E(R)$ in the embedded $E[4]$.
+We may choose our basis starting with $P$ and normalize as in (4).
+Replacing $P$ by its negative if needed, take $P=(u,iu(u-1))$.
+Choose $X$ with $4X=P$. All classes above $P$ differ from $[X,cX]$
+by points of $F[4]$, which are rational in the quotient. Hence the
+test is exactly
+\[
+  \delta_P(c\tau c)=-\delta_P(\tau),\qquad
+  \delta_P(\tau)=(\tau-1)X,\qquad \tau\in G_K.                  \tag{8}
+\]
+
+For $T=P,Q$ put $f_T=\ell_T^2/(x-x(2T))$, with $\ell_T$ the tangent
+at $T$ of leading $y$-coefficient one. Its divisor is $4(T)-4(O)$
+and its leading coefficient at infinity is one. Pairing $\delta_P$
+against $T$ gives, up to inversion, the fourth-root character of
+$f_T(P)$ when defined. For $T=P$ use $f_P(-P)$ and invert.
+To recall the formula, $f_T\circ[4]=h_T^4$ for a function over $K$.
+Indeed $[4]^*((T)-(O))$ is principal and the leading coefficient
+of $h_T$ can be taken to be $1/4$ at $O$. Translation of $h_T$ by
+a $4$-point multiplies it by the Weil pairing with $T$, up to the
+convention for the order of the arguments. Evaluating at a fourth
+part of $P$ or $-P$ gives the formula.
+
+For a fourth-root character $\chi_a$ of $a\in K^\times$,
+$\chi_a(c\tau c)=\chi_{\bar a}(\tau)^{-1}$. Thus (8) holds precisely
+when each of the two function values $a$ satisfies $a/\bar a\in K^{\times4}$.
+This is equivalent to $a\in\Q^\times K^{\times4}$. Indeed if
+$a/\bar a=b^4$ then $\Nm b=1$, so $b=d/\bar d$ by Hilbert 90.
+Finally $f_P(-P)=-4u(u-1)^2$, and the tangent at $Q$ is
+$y=(1+v)(x-1)$, giving $f_Q(P)=(u-1)(iu-1-v)^2$.
+This proves (7) in both directions. The assertion on bielliptic
+examples follows from Section 4.
+\end{proof}
+\medskip
+\noindent\textbf{An additional local exclusion at $7$.}
+In the case $[2,2,4,8]$ the conductor exponent at $7$ is also two.
+If $t$ reduces away from $0,\infty,\pm1,\pm i$ at the inert prime
+above $7$, the model has good reduction there. Then $A$ has good
+reduction at $7$ since it is $\Q$-isogenous to the Weil restriction.
+The reduction has the same point count as the Weil restriction, hence
+at most $(1+7)^2=64$ points, contradicting injection of the $128$
+rational torsion points. Thus $j$ has negative valuation and the
+argument at $3$ applies. In particular
+\[
+  15^2\mid N_A\quad\text{for both groups},\qquad
+  105^2\mid N_A\quad\text{for }[2,2,4,8].
+\]
+
+\newpage
+\section*{6. Verification and scope}
+
+The accompanying \texttt{cuboid-check.m} verifies the models, the two
+tangent evaluations and the identities in (6) by exact arithmetic.
+It checks the rank and reductions used in Lemma~\ref{cyclic}. It also
+enumerates the fixed classes under complex conjugation at the two
+gluing levels and gives an independent small residue check at $3,5,7$.
+
+For the latter check, at the inert primes $p=3,7$ we work over
+$\F_{p^2}$. Away from $0,\infty,\pm1,\pm i$ the three quantities
+$t,1+t^2,1-t^2$ must be squares there by (5), since the norm to
+$\F_p$ detects squares. Both quantities in (7) must be fourth powers
+in $\F_{p^2}$ since $\F_p^\times$ consists of fourth powers there
+for these primes. The numbers of parameter residues satisfying these
+necessary conditions are
+\[
+\begin{array}{c|rr}
+ p & \text{condition (5)} & \text{conditions (5) and (7)}\\ \hline
+ 3 & 0 & 0\\
+ 7 & 12 & 0
+\end{array}
+\]
+The script does not assume the existence or nonexistence of a perfect
+cuboid. It does not check the geometric or descent arguments.
+The construction with $A_2$ shows why a general exclusion of
+$[2,2,4,4]$ in this class would settle the perfect cuboid problem.
+The additional conditions (7) leave open the possibility of excluding
+$[2,2,4,8]$ without settling that problem.
+
+\medskip
+\textbf{Related work.} The research draft \emph{A necessary
+perfect-cuboid condition for rational torsion $[2,2,4,8]$}
+(25 November 2026) obtained the necessity of a cuboid and the
+level-four gluing for that group with nonisogenous factors.
+The descent and Richelot calculations for $[2,4,32]$ motivated
+looking for a cuboid here. We obtain necessity already from the
+subgroup $[2,2,4,4]$, a converse for that exact group and the
+additional criterion (7) for $[2,2,4,8]$.
+
+\begin{thebibliography}{9}
+\bibitem{glue} R. Br\"oker, E. W. Howe, K. E. Lauter and P. Stevenhagen,
+\href{https://arxiv.org/abs/1403.6911}{Genus-$2$ curves and Jacobians
+with a given number of points}, \S5.
+\bibitem{Fal} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze
+f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math.
+\textbf{73} (1983), 349--366.
+\bibitem{pairs} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-order-256-obstruction.html}{Rational $8$-torsion pairs on geometrically split abelian surfaces},
+12 December 2026.
+\bibitem{eightpair} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/qsimple-88-obstruction.html}{Two independent rational points of order eight on a geometrically split abelian surface},
+14 December 2026.
+\bibitem{Naj} F. Najman,
+\href{https://arxiv.org/abs/1005.0560}{Complete classification of torsion of elliptic curves over quadratic cyclotomic fields},
+J. Number Theory \textbf{130} (2010), 1964--1968.
+\bibitem{ST} M. Stoll and D. Testa,
+\href{https://arxiv.org/abs/1009.0388}{Curves on the surface of cuboids}.
+\end{thebibliography}
+\end{document}

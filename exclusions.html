@@ -15,6 +15,26 @@
   <p class="src">14 December 2026</p>
   <p>The census lists groups with recorded curves. This page collects restrictions on rational torsion
     that also apply to groups beyond the census.</p>
+  <h3 id="geometric-98-obstruction">A point of order 98 forces geometric simplicity</h3>
+  <p>No geometrically split genus-2 Jacobian over ℚ has a rational point of order 98.
+    If 49 divides the order of its rational torsion group, the only possibilities are
+    <a href="group.html?g=7.7">[7,7]</a> and [49]. The proof determines all four rational points
+    on an auxiliary plane quartic by 2-descent and Chabauty at 3.</p>
+  <p><a href="proofs/geometric-98-obstruction.html">Read the proof</a> or download the
+    <a href="data/knowledge/sources/order98.pdf">PDF</a>,
+    <a href="data/knowledge/sources/order98.tex">LaTeX source</a> and
+    <a href="data/knowledge/sources/order98-verification.zip">verification package</a>.</p>
+  <h3 id="qsimple-cuboid">Two open groups and the perfect cuboid problem</h3>
+  <p>For Jacobians simple over ℚ and split over ℚ̄, exact torsion
+    <a href="group.html?g=2.2.4.4">[2,2,4,4]</a> occurs if and only if there is a perfect cuboid.
+    For <a href="group.html?g=2.2.4.8">[2,2,4,8]</a> the cuboid must also satisfy
+    <a href="proofs/qsimple-cuboid.html#eight">two fourth-power conditions</a>.
+    The conductor must be divisible by 15² in the first case and by 105² in the second.
+    Both questions remain open in this class. Both groups occur infinitely often for Jacobians split over ℚ.</p>
+  <p><a href="proofs/qsimple-cuboid.html">Read the proofs</a> or download the
+    <a href="data/knowledge/sources/cuboid.pdf">PDF</a>,
+    <a href="data/knowledge/sources/cuboid.tex">LaTeX source</a> and
+    <a href="data/knowledge/sources/cuboid-verification.zip">verification package</a>.</p>
   <h3 id="qsimple-88-obstruction">Two independent points of order eight force splitting over ℚ</h3>
   <p>If a geometrically split principally polarized abelian surface over ℚ has rational torsion containing
     <a href="group.html?g=8.8">[8,8]</a> or [2,2,4,16], it splits over ℚ. Thus neither subgroup can occur
@@ -76,11 +96,12 @@
     the curve is <strong>ℚ-isomorphic to the modular curve X₁(18)</strong> and its full torsion is [21].
     Its census model is <a href="curve.html?id=21.b">21.b</a>. This excludes every proper supergroup of [21]
     in this class, including [42].
-    More generally, in this class a rational 7-point leaves just five possibilities for the full group.
-    The census realizes [7], [14] and [21]. The remaining candidates are [49] and [98].</p>
+    More generally, in this class a rational 7-point leaves four possibilities for the full group
+    by the <a href="#geometric-98-obstruction">order-98 exclusion</a>.
+    The census realizes [7], [14] and [21]. The remaining candidate is [49].</p>
   <p>For every geometrically split abelian surface over ℚ, the rational 5-primary subgroup has order at most 25
     and the 7-primary subgroup has order at most 49. Both bounds occur on Jacobians.
-    Among geometrically split Jacobians, divisibility by 49 leaves only [7,7], [49] and [98].
+    Among geometrically split Jacobians, divisibility by 49 leaves only [7,7] and [49].
     A genus-2 Jacobian with a rational point of order 125, 147, 150 or 343 must therefore be geometrically simple,
     by the primary bounds and the cofactor restrictions in the proof.</p>
   <p><a href="proofs/geometric-primary-5-7.html">Read the primary bounds and the [21] uniqueness proof</a>,

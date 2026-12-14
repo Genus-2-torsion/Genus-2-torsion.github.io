@@ -340,6 +340,14 @@
           el("p", null, el("strong", null, "Impossible. "), exclusion.reason, " ",
             el("a", { href: exclusion.proof_url }, "Read the proof.")));
       }
+      if (cls === "gsplit" && !exclusion && !g.classes[cls].length && (key === "2.2.4.4" || key === "2.2.4.8")) {
+        const four = key === "2.2.4.4";
+        body.append(el("h3", null, name),
+          el("p", null, el("strong", null, "Open. "), four
+            ? "Exact torsion [2,2,4,4] occurs in this class if and only if a perfect cuboid exists. Any example has conductor divisible by 15². "
+            : "Exact torsion [2,2,4,8] occurs in this class if and only if a perfect cuboid satisfies two additional fourth-power conditions. Any example has conductor divisible by 105². ",
+          el("a", { href: sources.QSimpleCuboid.url + (four ? "#box" : "#eight") }, "Read the criterion and proof.")));
+      }
       if (!g.classes[cls].length) continue;
       const fs = g.first_source[cls], src = fs && sources[fs];
       body.append(el("h3", null, name),

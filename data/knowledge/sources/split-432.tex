@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={An exclusion for the exact torsion group [4,32]}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tors}{\mathrm{tors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries An exclusion for the exact torsion group $[4,32]$\par}
+\medskip
+{\small Research note \quad 14 December 2026}
+\end{center}
+
+Write $[d_1,\ldots,d_r]=\bigoplus_j\Z/d_j\Z$. Let $A/\Q$ be a
+principally polarized abelian surface, with polarization over $\Q$,
+simple over $\Q$ and isogenous over $\Qb$ to a product of elliptic
+curves. Write $G=A(\Q)[2^\infty]$.
+
+\begin{theorem}\label{main}
+If $G$ contains $[4,32]$, then
+\[
+                A(\Q)_{\tors}\simeq [2,4,32].
+\]
+In particular $[4,32]$ is impossible as the full rational torsion
+group of a genus-two Jacobian in this class.
+\end{theorem}
+
+The theorem does not decide the existence of $[2,4,32]$. We impose
+no restriction on the elliptic covering degree. The main point is to
+allow the quadratic splitting field to add a torsion point. In that
+case an action on the elliptic $8$-torsion which is consistent modulo
+eight fails to lift modulo sixteen.
+
+\section*{1. The two projections}
+Suppose $G$ contains $[4,32]$. We use the reduction of
+\cite[Sections 1--3]{exp} and specify the hypotheses it needs.
+The bound $(1+\sqrt3)^4<128$ excludes potentially good reduction
+at $3$ by good reduction over a totally ramified extension, as in
+\cite[Section 1]{exp}. This excludes a CM square. In the non-CM
+square case the proof of \cite[Section 2]{exp} gives a quadratic
+endomorphism field $K$. Indeed that proof only uses $64\mid |G|$
+in the determinant argument and $|A(\Q)_{\tors}|\ge128$ in the
+local argument. In the nonisogenous case the two elliptic curves are
+exchanged over a quadratic field $K$ by simplicity.
+
+In either case take complementary elliptic subvarieties $E,F$ over
+$K$. In the square case all geometric endomorphisms are defined
+over $K$, so one can take the image of a multiple of a rank-one
+idempotent and its polarized complement.
+Neither isogeny class over $K$ contains a curve with a $K$-point
+of order $16$. Such a curve would be a base change from $\Q$
+\cite[Theorem 1.1]{BN}, and adding a nonzero map into $A_K$ to its
+conjugate would contradict simplicity. The images are distinct by
+simplicity, so the sum is nonzero. The quadratic torsion list
+\cite[Section 3]{exp} now bounds the elliptic $2$-parts by $16$ in
+order and $8$ in exponent. The product of their orders is divisible
+by $|G|$, by the projection with connected kernel. Their exponents
+have product divisible by $32$.
+
+In fact the square is impossible. The characteristic polynomial of
+each $\tau\in G_K=\Gal(\Qb/K)$ on $V_2E$ annihilates $T_2A$, since
+$V_2A$ is a sum of two copies of $V_2E$. Evaluating at the fixed
+$32$-point gives $32\mid\det(1-\tau\mid T_2E)$ for every $\tau$.
+The lattice lemma \cite[Lemma 2]{lattice} gives a $K$-isogenous elliptic
+curve with $32$ dividing the order of its rational torsion over $K$,
+which is impossible.
+\newpage
+Consequently $E,F$ are geometrically nonisogenous and conjugate.
+Both have $2$-part $[2,8]$ over $K$ and no odd torsion, by the
+product and exponent bounds and the quadratic list. Therefore
+$A(\Q)_{\tors}=G$ and $|G|\mid256$. If $|G|=256$, the two choices
+in \cite[Corollary 2]{pair} are $[2,2,2,32]$ and $[2,4,32]$.
+Only the latter contains $[4,32]$. Assume henceforth that
+\[
+                             G=[4,32].
+\]
+
+Write $n$ for the common degree of the restricted polarizations as
+line bundles. The addition map has kernel the graph of an
+anti-isometry on $n$-torsion \cite[Section 1]{exp}. Put $q=2^{v_2(n)}$.
+Quotient the restriction of scalars of $E$ by just the graph on
+$q$-torsion, which is Galois stable as the $2$-primary part of the
+kernel. The resulting surface $B$ maps to $A$ by an odd-degree
+isogeny. We identify their $2$-primary groups and use the embeddings
+of $E,F$ in $B$. The projections $[X,Y]\mapsto qX,qY$ have respective
+kernels $F,E$. Set
+\[
+ T=E(K)[2^\infty],\qquad H=G\cap E=G\cap F,\qquad
+ S=\{qX:[X,Y]\in G\}.
+\]
+The equality of the intersections follows by conjugation. Then
+\[
+ H,S\subseteq T,\qquad G/H\simeq S,\qquad H\subset E[q],\qquad
+ (|H|,|S|)=(16,8)\ \text{or}\ (8,16).
+ \tag{1}
+\]
+In particular $4\mid q$. If $q=4$, then $H=E[4](K)=[2,4]$,
+so the common $E[2]=F[2]$ in $B$ is pointwise rational.
+For $R=[X,Y]\in G$ put $x=qX$, $y=qY$. The embedded $4x,4y$
+are conjugate and belong to this common $2$-torsion. Thus they
+are equal, giving $4qR=0$ for every $R$, a contradiction.
+Hence $8\mid q$.
+
+The two elliptic $2$-parts over $K$ now coincide in $B$ since
+$E[8]=F[8]$ there. Denote this common group by $T$ as well.
+The nonidentity element $\sigma\in\Gal(K/\Q)$ acts on $T$,
+with $T^\sigma=H$, and
+\[
+                 qR=(1+\sigma)x,\qquad qG=(1+\sigma)S. \tag{2}
+\]
+We next give the elliptic calculation used to control this action.
+
+\section*{2. Three quadratic characters}
+Let $P,U$ generate the group $F(K)[2^\infty]=[2,8]$, with $P$ of
+order eight and $U$ of order two. In the basis $4P,U$ of $F[2]$,
+write the Kummer cocycles for halves of $P,U$ as the two columns of
+\[
+                    M=\begin{pmatrix}a&b\\ c&d\end{pmatrix}.
+\]
+These entries are quadratic characters of $G_K$ in additive notation.
+Write $[w]$ for the character of $\sqrt w$.
+\newpage
+\begin{lemma}\label{chars}
+We have $d=[-1]$. Neither $b$ nor $c$ belongs to $\{0,d\}$.
+For every $u,v\in\F_2$,
+\[
+                     a+ub+vc+uvd\notin\{0,d\}.
+\]
+\end{lemma}
+\begin{proof}
+In a Tate basis lifting $P,U$ at levels eight and two respectively,
+the matrix $h$ of $\tau\in G_K$ satisfies
+$M(\tau)=(h-I)\diag(8,2)^{-1}\bmod2$. Thus
+$d(\tau)=(\det h-1)/2\bmod2$, giving $d=[-1]$.
+The last character of the lemma is the pairing of the Kummer
+cocycle of $P+uU$ with $U+v(4P)$. These points form another pair
+of generators of the same kind, so it suffices to treat $a,b,c$.
+
+Use the normalization in \cite[Section 6]{exp}. Over $K$ we have
+\[
+ \begin{gathered}
+ F:\quad y^2=x(x+r^4)(x+s^4),\quad 4P=(0,0),\quad U=(-r^4,0),\\
+ r=2t,\qquad s=t^2-1,\qquad w=t^2+1,\qquad r^2+s^2=w^2,\\
+                  x(P)=rs(r+w)(s+w).
+ \end{gathered}
+\]
+Indeed halving $4P$ and then $2P$ gives these fourth powers and
+the conic. The signed square roots $rs,rw,sw$ at $2P$ can be chosen
+to give the specified half, before parametrizing the conic.
+The root-difference formula for the Weil pairing with the Kummer
+cocycle gives
+\[
+ \begin{aligned}
+ a&=[x(P)+r^4]=[t(t^2+1)(t^2+2t-1)],\\
+ b&=[(-r^4)(s^4-r^4)]=[-(t^4-6t^2+1)],\\
+ c&=[x(P)]=[t(t^2-1)] .
+ \end{aligned}                                                    \tag{3}
+\]
+Here $b$ uses the product of the other two differences at the root
+$-r^4$. All representatives in (3) are nonzero by smoothness.
+
+If $a=0$, a half of $P$ maps to a $K$-point of order $16$ on
+$F/\langle U\rangle$, since the cocycle takes values in
+$\langle U\rangle$ and $4P\ne U$. If $a=d$, the point with
+abscissa $-t$ on $Y^2=X(X^2+1)(X^2-2X-1)$ has a nonzero ordinate
+in $K$. By \cite[Section 7, Lemma 2]{exp}, $t$ is rational.
+This would give $j(F)=j(E)$.
+
+If $c=0$ or $d$, then $t$ is the abscissa of a $K$-point on
+$L:y^2=x^3-x$, after changing $t$ to $-t$ if necessary.
+Fermat's theorem that one is not a congruent number and reduction at
+$3,7$ give $L(\Q)=L[2]$ (the two orders are $4,8$).
+The sum of the point and its conjugate lies in $L[2]$.
+The addition formulas therefore give
+\[
+            \sigma t\in\{t,-1/t,(t+1)/(t-1),(1-t)/(t+1)\}.
+\]
+The four substitutions preserve $r/s$ up to sign and inversion.
+Thus $j(F)=j(E)$, again impossible.
+\newpage
+Finally if $b=0$ or $d$, the pair $(t,Y)$ is a $K$-point on one of
+the genus-one curves
+\[
+             C_\epsilon:\quad Y^2=\epsilon(t^4-6t^2+1),
+                         \qquad \epsilon=\pm1.
+\]
+Each has a rational point, at $t=0$ for $\epsilon=1$ and at $t=1$
+for $\epsilon=-1$. Each has exactly four rational points.
+Indeed $(x,y)=(\epsilon t^2,tY)$ gives a nonconstant map to
+$y^2=x^3-6\epsilon x^2+x$. The quotient of the latter by
+$(0,0)$ has equation $y^2=x(x+4\epsilon)(x+8\epsilon)$, isomorphic
+to $L$ by translation and scaling. Thus the rank is zero and
+reduction at $3,7$ bounds the torsion order by four by isogeny.
+For the positive sign the two points above zero and the two at
+infinity are rational, and for the negative sign the four above
+$\pm1$ are rational.
+
+On either smooth projective model the following four involutions
+are defined over $\Q$ and each has a geometric fixed point.
+\[
+ (t,Y)\mapsto (t,-Y),\quad (-t,Y),\quad
+                      (1/t,Y/t^2),\quad (-1/t,-Y/t^2).
+\]
+The respective fixed points lie over the roots of the quartic,
+$0$, $1$ and $i$. With a rational origin, an involution with a
+fixed point has the form $Z\mapsto D-Z$ for a rational point $D$.
+The four distinct involutions exhaust all four choices of $D$.
+For $Z=(t,Y)$ take $D=Z+\sigma Z$. The corresponding involution
+sends $Z$ to $\sigma Z$, so $\sigma t\in\{t,-t,1/t,-1/t\}$.
+Once again the conjugate curve has the same $j$-invariant.
+\end{proof}
+
+\section*{3. The trace relation}
+Choose Tate bases with exactly opposite Weil pairings matching the
+graph modulo $q$, so its elements are $(t,t)$ for $qt=0$. Such
+bases exist by anti-isometry, by rescaling a lift by a unit
+congruent to one modulo $q$. Use the coordinates
+\[
+       [X,Y]\longmapsto(x,z)=(qX,Y-X),\qquad
+       x,z\in(\Q_2/\Z_2)^2.
+\]
+They are independent of representatives, and the inverse uses any
+$X$ with $qX=x$ and takes $Y=X+z$. Points of the common $T$ have
+opposite coordinates in the two factors. We may choose $T$ in both
+bases to be generated by $e_1/8,e_2/2$, where $e_1,e_2$ are the
+standard basis vectors.
+
+We shall apply the calculation when $S=T$ or $S=T[4]$. Set
+$D=\diag(8,2)$ and let $D'=D$ or $\diag(4,2)$ respectively.
+For $j=1,2$ take rational lifts $R_j=((D')^{-1}e_j,z_j)$ of the
+generators of $S$. Write $Z$ for a matrix of representatives of
+the $z_j$ and put
+\[
+                             C=DZD'.
+\]
+This matrix is integral since $D'_{jj}R_j$ lies in $H\subseteq T$
+in the second factor. Its columns give the coefficients of these
+two points in the indicated generators of $T$, in that factor.
+\newpage
+For $\tau\in G_K$, let $g,h$ be its two matrices. Then $h-g=qV$
+with $V$ integral by stability of the graph. The equality
+$\det h=\det g$ gives $\tr V\equiv0\bmod2$ since $g\equiv I\bmod2$.
+The new $z$-coordinate is $Vx+hz$. Fixing the two lifts gives
+\[
+  V(D')^{-1}+(h-I)Z\ \in M_2(\Z_2),\qquad
+  V+(h-I)D^{-1}C\equiv0\pmod2.
+\]
+Consequently
+\[
+                   \tr(MC)=0\qquad\text{over }\F_2              \tag{4}
+\]
+as a character on $G_K$, with $M$ as in Lemma~\ref{chars} for the
+second factor. In entries this is
+\[
+           C_{11}a+C_{21}b+C_{12}c+C_{22}d=0.
+\]
+In particular $C_{11}$ is even. Indeed if it were
+odd, taking $u=C_{21},v=C_{12}$ modulo two in (4) would give
+$a+ub+vc+uvd=(C_{22}+uv)d$, contrary to the lemma.
+
+\section*{4. The two possibilities for the kernel}
+\noindent\textbf{Suppose $|H|=16$.}
+Here $H=T$ and $G[2]=H[2]$ since both have order four.
+Let $R$ generate the order-$32$ summand of $G$. If $S$ is cyclic
+of order eight, $R$ maps to a generator $P$ of $S$, since the other
+summand has exponent four.
+By (2), $q=8$ and $8R=2P$. Hence $4R-P\in G[2]\subset H$,
+contradicting the order of $R$ modulo $H$.
+
+Otherwise $S=T[4]$. Take the two lifts of Section 3. Since
+$2R_2\in H$ and $H$ has exponent eight, we have $16R_2=0$.
+Now $G$ is generated by $R_1,R_2$ and $H$ and has exponent $32$.
+Thus $R_1$ has order $32$ and $4R_1$ has order eight in $T$.
+Hence $C_{11}$ is odd, contradicting (4).
+
+\medskip
+\noindent\textbf{Suppose $|H|=8$.}
+Here $S=T$. We have $2T\subseteq H$ and the reductions of the two
+columns of $C$ belong to the same line $H/2T\subset T/2T$.
+As $C_{11}$ is even, at most one of $C_{12},C_{21}$ is odd.
+If just one were odd, (4) would give $b$ or $c$ in $\{0,d\}$,
+contrary to Lemma~\ref{chars}. Thus both are even.
+
+The two columns represent $8R_1,2R_2$ and generate $H$ modulo
+$2H$. Indeed $G/2G\to S/2S$ is a surjection between groups of
+order four, so $H\subseteq 2G$. For $2R\in H$ the image of $R$
+lies in $S[2]$, generated by the images of $4R_1,R_2$. Doubling
+gives the assertion. In particular the columns span
+$H/2T$, so $C_{22}$ is odd and $H=T[4]$. Equation (4) now gives
+$d=0$, hence $K=\Q(i)$.
+\newpage
+\section*{5. Complex conjugation}
+Let $\iota$ be complex conjugation. In the common $T$ put $P=e_1/8$
+in the first factor. We have $\iota P=P+W$ for some nonzero
+$W\in T[2]$, since $2P\in H$ but $P\notin H$. Hence
+$(1+\iota)P=2P+W$ has order four. The norm kills $T[2]$,
+so (2) gives $q=8$ and $8R_1=2P+W$. The first column of $C$ is
+even, whence $8R_1\in 2T$. This forces $W=4P$, so $\iota P=5P$.
+
+In our bases write $\iota(X,Y)=(gY,hX)$. Then $h=g^{-1}$ and
+$\det g=1$ since the Weil pairings are opposite and $\iota$ inverts
+roots of unity. Both $-g$ and $-h$ induce $\iota$ on the common
+$T$. We obtain
+\[
+       g_{11}\equiv3,\quad g_{21}\equiv0,\quad
+       g_{22}=h_{11}\equiv3\pmod8,\qquad 2\mid g_{12}.
+\]
+The determinant thus implies $g_{11}g_{22}\equiv1\bmod16$.
+Every integer congruent to three modulo eight has square nine modulo
+sixteen, so
+\[
+                      h_{22}-g_{22}=g_{11}-g_{22}
+                                      \equiv8\pmod{16}.           \tag{5}
+\]
+On the other hand $R_2$ has $x=e_2/2$ and $2z_2\in H=T[4]$.
+Write $z_2=A_1 e_1/8+A_2 e_2/4$ with $A_1,A_2\in\Z_2$.
+Under $\iota$ the new $z$-coordinate is $hX-gY=(h-g)X-gz$.
+For $R_2$ we can take $X=e_2/16$. Invariance therefore gives
+\[
+                   (h-g)e_2\equiv16(g+I)z_2\pmod{16}.
+\]
+The second coordinate gives
+\[
+              h_{22}-g_{22}\equiv
+              2A_1g_{21}+4A_2(g_{22}+1)\equiv0\pmod{16}.
+\]
+This contradicts (5), proving Theorem~\ref{main}. \hfill$\square$
+
+\medskip
+The files \texttt{check432.m} and \texttt{check432.py} verify the
+elliptic calculations, the finite group cases and the final congruences.
+The proof is independent of bounds on parameters or conductors.
+\begin{thebibliography}{9}\small
+\bibitem{exp} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-exponent-64-obstruction.html}{Two more exclusions for geometrically split abelian surfaces}.
+\bibitem{lattice} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/geometric-primary-3.html}{Rational $27$-torsion on geometrically split abelian surfaces}.
+\bibitem{pair} Genus-2 torsion census,
+\href{https://genus-2-torsion.github.io/proofs/qsimple-88-obstruction.html}{Two independent rational points of order eight on a geometrically split abelian surface}.
+\bibitem{BN} P.~Bruin and F.~Najman,
+\href{https://arxiv.org/abs/1607.05394}{Fields of definition of elliptic curves with prescribed torsion}, Acta Arith. \textbf{181} (2017), 85--95.
+\end{thebibliography}
+\end{document}

@@ -82,7 +82,11 @@ extend five of these exclusions, [16,16], [8,32], [2,8,16], [2,2,64] and [4,64],
 split over ℚ̄ (`GEOMETRIC_ORDER256_EXCLUSIONS` and the exponent-64 rule in `pipeline/knowledge.py`). They also exclude
 [2,2,4,12] for Jacobians split over ℚ (its ℚ-simple case is the 3-torsion bound), and show that a rational point of
 order 64 on a geometrically split Jacobian forces full torsion [64] or [2,64], so [128] is impossible on both sides.
-[2,4,32] remains open for Jacobians simple over ℚ.
+For Jacobians simple over ℚ and split over ℚ̄, a rational subgroup [4,32] forces full torsion
+[2,4,32]. The [proof](proofs/qsimple-432-obstruction.html) therefore excludes exact [4,32] in this class.
+The [verification package](data/knowledge/sources/split-432-verification.zip) includes the
+proof, Magma and Python checks, and logs. The case [2,4,32] remains open in this class.
+
 The [8-torsion theorem](proofs/qsimple-88-obstruction.html) excludes subgroups [8,8] and [2,2,4,16]
 for Jacobians simple over ℚ and split over ℚ̄. In this class the only remaining possibilities for
 a full 2-primary group of order 256 are [2,4,32] and [2,2,2,32]. The split-over-ℚ family of [8,8]

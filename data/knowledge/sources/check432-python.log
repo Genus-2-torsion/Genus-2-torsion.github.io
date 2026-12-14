@@ -1,0 +1,3 @@
+Projection and kernel checks {'one off-diagonal entry odd': 192, 'last case': 64, 'cyclic image': 16, 'image T[4]': 8}
+Remaining matrices before the second lift 32
+ALL CHECKS PASSED

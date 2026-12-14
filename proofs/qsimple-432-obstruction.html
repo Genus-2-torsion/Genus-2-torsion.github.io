@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An exclusion for the exact torsion group [4,32] — Genus-2 torsion census</title>
+  <meta name="description" content="On a genus-2 Jacobian simple over ℚ and split over ℚ̄, a rational subgroup [4,32] forces full rational torsion [2,4,32]. Proof and verification files.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    main.proof { max-width: 1000px; }
+    .proof p { max-width: none; }
+    .proof .equation { overflow-x: auto; padding: 0.25rem 0; }
+    .proof .theorem { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .proof .theorem p { color: var(--fg); }
+    .proof .theorem p:first-child { margin-top: 0; }
+    .proof .theorem p:last-child { margin-bottom: 0; }
+    .proof .downloads, .proof .contents { padding-left: 1.4rem; }
+    .proof .downloads li, .proof .contents li { margin: 0.25rem 0; }
+    .proof section { scroll-margin-top: 1rem; }
+    .proof h4 { scroll-margin-top: 1rem; }
+    .proof mjx-container { color: var(--fg); }
+    .proof .math.display { display: block; max-width: 100%; overflow-x: auto; }
+    @media (max-width: 380px) {
+      .proof p { overflow-wrap: anywhere; }
+      .proof .math.inline { font-size: 90%; display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+    }
+    .proof mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    @media print {
+      header.site, footer.site, .page-nav, .contents { display: none; }
+      main.proof { max-width: none; padding: 0; }
+      .proof .equation, .proof .math.display { overflow: visible; }
+      .proof a { color: inherit; }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          Q: '\\mathbb{Q}', Z: '\\mathbb{Z}', F: '\\mathbb{F}', sd: '\\mathbin{\\rtimes}',
+          End: '\\operatorname{End}', Gal: '\\operatorname{Gal}',
+          GL: '\\operatorname{GL}', PGL: '\\operatorname{PGL}',
+          Hom: '\\operatorname{Hom}', Res: '\\operatorname{Res}',
+          Norm: '\\operatorname{N}', Ad: '\\operatorname{Ad}',
+          tr: '\\operatorname{tr}', Tr: '\\operatorname{Tr}'
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-page="proof">
+<header class="site">
+  <div class="inner">
+    <h1><a href="../index.html">Torsion of genus 2 Jacobians over ℚ</a></h1>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">groups</a>
+      <a href="../submit.html">submit a curve</a>
+      <a href="../about.html">about &amp; sources</a>
+      <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+<main class="proof">
+  <div class="page-nav"><a href="../index.html">groups</a><span class="sep">›</span><a href="../exclusions.html#qsimple-432-obstruction">exclusions beyond the census</a></div>
+<h2>An exclusion for the exact torsion group [4,32]</h2>
+<p class="src">14 December 2026</p>
+<p><a href="../data/knowledge/sources/split-432.pdf">Proof (PDF)</a> ·
+<a href="../data/knowledge/sources/split-432.tex">LaTeX source</a> ·
+<a href="../data/knowledge/sources/split-432-verification.zip">Verification package (ZIP)</a></p>
+<p><a href="#main">Theorem</a> · <a href="#the-two-projections">Projections</a> ·
+<a href="#three-quadratic-characters">Quadratic characters</a> ·
+<a href="#the-trace-relation">Trace relation</a> ·
+<a href="#the-two-possibilities-for-the-kernel">Kernel</a> ·
+<a href="#complex-conjugation">Complex conjugation</a> · <a href="#verification">Verification</a></p>
+<p>Write <span class="math inline">\([d_1,\ldots,d_r]=\bigoplus_j\mathbb Z/d_j\mathbb Z\)</span>. Let <span class="math inline">\(A/\mathbb Q\)</span> be a principally polarized abelian surface, with polarization over <span class="math inline">\(\mathbb Q\)</span>, simple over <span class="math inline">\(\mathbb Q\)</span> and isogenous over <span class="math inline">\(\overline{\mathbb Q}\)</span> to a product of elliptic curves. Write <span class="math inline">\(G=A(\mathbb Q)[2^\infty]\)</span>.</p>
+<div id="main" class="theorem">
+<p><strong>Theorem 1</strong>.  <em>If <span class="math inline">\(G\)</span> contains <span class="math inline">\([4,32]\)</span>, then <span class="math display">\[A(\mathbb Q)_{\mathrm{tors}}\simeq [2,4,32].\]</span> In particular <span class="math inline">\([4,32]\)</span> is impossible as the full rational torsion group of a genus-two Jacobian in this class.</em></p>
+</div>
+<p>The theorem does not decide the existence of <span class="math inline">\([2,4,32]\)</span>. We impose no restriction on the elliptic covering degree. The main point is to allow the quadratic splitting field to add a torsion point. In that case an action on the elliptic <span class="math inline">\(8\)</span>-torsion which is consistent modulo eight fails to lift modulo sixteen.</p>
+<h3 id="the-two-projections">1. The two projections</h3>
+<p>Suppose <span class="math inline">\(G\)</span> contains <span class="math inline">\([4,32]\)</span>. We use the reduction of [<a href="#ref-exp">1</a>, Sections 1–3] and specify the hypotheses it needs. The bound <span class="math inline">\((1+\sqrt3)^4&lt;128\)</span> excludes potentially good reduction at <span class="math inline">\(3\)</span> by good reduction over a totally ramified extension, as in [<a href="#ref-exp">1</a>, Section 1]. This excludes a CM square. In the non-CM square case the proof of [<a href="#ref-exp">1</a>, Section 2] gives a quadratic endomorphism field <span class="math inline">\(K\)</span>. Indeed that proof only uses <span class="math inline">\(64\mid |G|\)</span> in the determinant argument and <span class="math inline">\(|A(\mathbb Q)_{\mathrm{tors}}|\ge128\)</span> in the local argument. In the nonisogenous case the two elliptic curves are exchanged over a quadratic field <span class="math inline">\(K\)</span> by simplicity.</p>
+<p>In either case take complementary elliptic subvarieties <span class="math inline">\(E,F\)</span> over <span class="math inline">\(K\)</span>. In the square case all geometric endomorphisms are defined over <span class="math inline">\(K\)</span>, so one can take the image of a multiple of a rank-one idempotent and its polarized complement. Neither isogeny class over <span class="math inline">\(K\)</span> contains a curve with a <span class="math inline">\(K\)</span>-point of order <span class="math inline">\(16\)</span>. Such a curve would be a base change from <span class="math inline">\(\mathbb Q\)</span> [<a href="#ref-BN">4</a>, Theorem 1.1], and adding a nonzero map into <span class="math inline">\(A_K\)</span> to its conjugate would contradict simplicity. The images are distinct by simplicity, so the sum is nonzero. The quadratic torsion list [<a href="#ref-exp">1</a>, Section 3] now bounds the elliptic <span class="math inline">\(2\)</span>-parts by <span class="math inline">\(16\)</span> in order and <span class="math inline">\(8\)</span> in exponent. The product of their orders is divisible by <span class="math inline">\(|G|\)</span>, by the projection with connected kernel. Their exponents have product divisible by <span class="math inline">\(32\)</span>.</p>
+<p>In fact the square is impossible. The characteristic polynomial of each <span class="math inline">\(\tau\in G_K=\operatorname{Gal}(\overline{\mathbb Q}/K)\)</span> on <span class="math inline">\(V_2E\)</span> annihilates <span class="math inline">\(T_2A\)</span>, since <span class="math inline">\(V_2A\)</span> is a sum of two copies of <span class="math inline">\(V_2E\)</span>. Evaluating at the fixed <span class="math inline">\(32\)</span>-point gives <span class="math inline">\(32\mid\det(1-\tau\mid T_2E)\)</span> for every <span class="math inline">\(\tau\)</span>. The lattice lemma [<a href="#ref-lattice">2</a>, Lemma 2] gives a <span class="math inline">\(K\)</span>-isogenous elliptic curve with <span class="math inline">\(32\)</span> dividing the order of its rational torsion over <span class="math inline">\(K\)</span>, which is impossible. Consequently <span class="math inline">\(E,F\)</span> are geometrically nonisogenous and conjugate. Both have <span class="math inline">\(2\)</span>-part <span class="math inline">\([2,8]\)</span> over <span class="math inline">\(K\)</span> and no odd torsion, by the product and exponent bounds and the quadratic list. Therefore <span class="math inline">\(A(\mathbb Q)_{\mathrm{tors}}=G\)</span> and <span class="math inline">\(|G|\mid256\)</span>. If <span class="math inline">\(|G|=256\)</span>, the two choices in [<a href="#ref-pair">3</a>, Corollary 2] are <span class="math inline">\([2,2,2,32]\)</span> and <span class="math inline">\([2,4,32]\)</span>. Only the latter contains <span class="math inline">\([4,32]\)</span>. Assume henceforth that <span class="math display">\[G=[4,32].\]</span></p>
+<p>Write <span class="math inline">\(n\)</span> for the common degree of the restricted polarizations as line bundles. The addition map has kernel the graph of an anti-isometry on <span class="math inline">\(n\)</span>-torsion [<a href="#ref-exp">1</a>, Section 1]. Put <span class="math inline">\(q=2^{v_2(n)}\)</span>. Quotient the restriction of scalars of <span class="math inline">\(E\)</span> by just the graph on <span class="math inline">\(q\)</span>-torsion, which is Galois stable as the <span class="math inline">\(2\)</span>-primary part of the kernel. The resulting surface <span class="math inline">\(B\)</span> maps to <span class="math inline">\(A\)</span> by an odd-degree isogeny. We identify their <span class="math inline">\(2\)</span>-primary groups and use the embeddings of <span class="math inline">\(E,F\)</span> in <span class="math inline">\(B\)</span>. The projections <span class="math inline">\([X,Y]\mapsto qX,qY\)</span> have respective kernels <span class="math inline">\(F,E\)</span>. Set <span class="math display">\[T=E(K)[2^\infty],\qquad H=G\cap E=G\cap F,\qquad
+ S=\{qX:[X,Y]\in G\}.\]</span> The equality of the intersections follows by conjugation. Then <span class="math display">\[H,S\subseteq T,\qquad G/H\simeq S,\qquad H\subset E[q],\qquad
+ (|H|,|S|)=(16,8)\ \text{or}\ (8,16).
+ \tag{1}\]</span> In particular <span class="math inline">\(4\mid q\)</span>. If <span class="math inline">\(q=4\)</span>, then <span class="math inline">\(H=E[4](K)=[2,4]\)</span>, so the common <span class="math inline">\(E[2]=F[2]\)</span> in <span class="math inline">\(B\)</span> is pointwise rational. For <span class="math inline">\(R=[X,Y]\in G\)</span> put <span class="math inline">\(x=qX\)</span>, <span class="math inline">\(y=qY\)</span>. The embedded <span class="math inline">\(4x,4y\)</span> are conjugate and belong to this common <span class="math inline">\(2\)</span>-torsion. Thus they are equal, giving <span class="math inline">\(4qR=0\)</span> for every <span class="math inline">\(R\)</span>, a contradiction. Hence <span class="math inline">\(8\mid q\)</span>.</p>
+<p>The two elliptic <span class="math inline">\(2\)</span>-parts over <span class="math inline">\(K\)</span> now coincide in <span class="math inline">\(B\)</span> since <span class="math inline">\(E[8]=F[8]\)</span> there. Denote this common group by <span class="math inline">\(T\)</span> as well. The nonidentity element <span class="math inline">\(\sigma\in\operatorname{Gal}(K/\mathbb Q)\)</span> acts on <span class="math inline">\(T\)</span>, with <span class="math inline">\(T^\sigma=H\)</span>, and <span class="math display">\[qR=(1+\sigma)x,\qquad qG=(1+\sigma)S. \tag{2}\]</span> We next give the elliptic calculation used to control this action.</p>
+<h3 id="three-quadratic-characters">2. Three quadratic characters</h3>
+<p>Let <span class="math inline">\(P,U\)</span> generate the group <span class="math inline">\(F(K)[2^\infty]=[2,8]\)</span>, with <span class="math inline">\(P\)</span> of order eight and <span class="math inline">\(U\)</span> of order two. In the basis <span class="math inline">\(4P,U\)</span> of <span class="math inline">\(F[2]\)</span>, write the Kummer cocycles for halves of <span class="math inline">\(P,U\)</span> as the two columns of <span class="math display">\[M=\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}.\]</span> These entries are quadratic characters of <span class="math inline">\(G_K\)</span> in additive notation. Write <span class="math inline">\([w]\)</span> for the character of <span class="math inline">\(\sqrt w\)</span>.</p>
+<div id="chars" class="lemma">
+<p><strong>Lemma 2</strong>.  <em>We have <span class="math inline">\(d=[-1]\)</span>. Neither <span class="math inline">\(b\)</span> nor <span class="math inline">\(c\)</span> belongs to <span class="math inline">\(\{0,d\}\)</span>. For every <span class="math inline">\(u,v\in\mathbb F_2\)</span>, <span class="math display">\[a+ub+vc+uvd\notin\{0,d\}.\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In a Tate basis lifting <span class="math inline">\(P,U\)</span> at levels eight and two respectively, the matrix <span class="math inline">\(h\)</span> of <span class="math inline">\(\tau\in G_K\)</span> satisfies <span class="math display">\[M(\tau)=(h-I)\operatorname{diag}(8,2)^{-1}\bmod2.\]</span> Thus <span class="math inline">\(d(\tau)=(\det h-1)/2\bmod2\)</span>, giving <span class="math inline">\(d=[-1]\)</span>. The last character of the lemma is the pairing of the Kummer cocycle of <span class="math inline">\(P+uU\)</span> with <span class="math inline">\(U+v(4P)\)</span>. These points form another pair of generators of the same kind, so it suffices to treat <span class="math inline">\(a,b,c\)</span>.</p>
+<p>Use the normalization in [<a href="#ref-exp">1</a>, Section 6]. Over <span class="math inline">\(K\)</span> we have <span class="math display">\[\begin{gathered}
+ F:\quad y^2=x(x+r^4)(x+s^4),\quad 4P=(0,0),\quad U=(-r^4,0),\\
+ r=2t,\qquad s=t^2-1,\qquad w=t^2+1,\qquad r^2+s^2=w^2,\\
+                  x(P)=rs(r+w)(s+w).
+ \end{gathered}\]</span> Indeed halving <span class="math inline">\(4P\)</span> and then <span class="math inline">\(2P\)</span> gives these fourth powers and the conic. The signed square roots <span class="math inline">\(rs,rw,sw\)</span> at <span class="math inline">\(2P\)</span> can be chosen to give the specified half, before parametrizing the conic. The root-difference formula for the Weil pairing with the Kummer cocycle gives <span class="math display">\[\begin{aligned}
+ a&amp;=[x(P)+r^4]=[t(t^2+1)(t^2+2t-1)],\\
+ b&amp;=[(-r^4)(s^4-r^4)]=[-(t^4-6t^2+1)],\\
+ c&amp;=[x(P)]=[t(t^2-1)] .
+ \end{aligned}                                                    \tag{3}\]</span> Here <span class="math inline">\(b\)</span> uses the product of the other two differences at the root <span class="math inline">\(-r^4\)</span>. All representatives in (3) are nonzero by smoothness.</p>
+<p>If <span class="math inline">\(a=0\)</span>, a half of <span class="math inline">\(P\)</span> maps to a <span class="math inline">\(K\)</span>-point of order <span class="math inline">\(16\)</span> on <span class="math inline">\(F/\langle U\rangle\)</span>, since the cocycle takes values in <span class="math inline">\(\langle U\rangle\)</span> and <span class="math inline">\(4P\ne U\)</span>. If <span class="math inline">\(a=d\)</span>, the point with abscissa <span class="math inline">\(-t\)</span> on <span class="math inline">\(Y^2=X(X^2+1)(X^2-2X-1)\)</span> has a nonzero ordinate in <span class="math inline">\(K\)</span>. By [<a href="#ref-exp">1</a>, Section 7, Lemma 2], <span class="math inline">\(t\)</span> is rational. This would give <span class="math inline">\(j(F)=j(E)\)</span>.</p>
+<p>If <span class="math inline">\(c=0\)</span> or <span class="math inline">\(d\)</span>, then <span class="math inline">\(t\)</span> is the abscissa of a <span class="math inline">\(K\)</span>-point on <span class="math inline">\(L:y^2=x^3-x\)</span>, after changing <span class="math inline">\(t\)</span> to <span class="math inline">\(-t\)</span> if necessary. Fermat’s theorem that one is not a congruent number and reduction at <span class="math inline">\(3,7\)</span> give <span class="math inline">\(L(\mathbb Q)=L[2]\)</span> (the two orders are <span class="math inline">\(4,8\)</span>). The sum of the point and its conjugate lies in <span class="math inline">\(L[2]\)</span>. The addition formulas therefore give <span class="math display">\[\sigma t\in\{t,-1/t,(t+1)/(t-1),(1-t)/(t+1)\}.\]</span> The four substitutions preserve <span class="math inline">\(r/s\)</span> up to sign and inversion. Thus <span class="math inline">\(j(F)=j(E)\)</span>, again impossible. Finally if <span class="math inline">\(b=0\)</span> or <span class="math inline">\(d\)</span>, the pair <span class="math inline">\((t,Y)\)</span> is a <span class="math inline">\(K\)</span>-point on one of the genus-one curves <span class="math display">\[C_\epsilon:\quad Y^2=\epsilon(t^4-6t^2+1),
+                         \qquad \epsilon=\pm1.\]</span> Each has a rational point, at <span class="math inline">\(t=0\)</span> for <span class="math inline">\(\epsilon=1\)</span> and at <span class="math inline">\(t=1\)</span> for <span class="math inline">\(\epsilon=-1\)</span>. Each has exactly four rational points. Indeed <span class="math inline">\((x,y)=(\epsilon t^2,tY)\)</span> gives a nonconstant map to <span class="math inline">\(y^2=x^3-6\epsilon x^2+x\)</span>. The quotient of the latter by <span class="math inline">\((0,0)\)</span> has equation <span class="math inline">\(y^2=x(x+4\epsilon)(x+8\epsilon)\)</span>, isomorphic to <span class="math inline">\(L\)</span> by translation and scaling. Thus the rank is zero and reduction at <span class="math inline">\(3,7\)</span> bounds the torsion order by four by isogeny. For the positive sign the two points above zero and the two at infinity are rational, and for the negative sign the four above <span class="math inline">\(\pm1\)</span> are rational.</p>
+<p>On either smooth projective model the following four involutions are defined over <span class="math inline">\(\mathbb Q\)</span> and each has a geometric fixed point. <span class="math display">\[(t,Y)\mapsto (t,-Y),\quad (-t,Y),\quad
+                      (1/t,Y/t^2),\quad (-1/t,-Y/t^2).\]</span> The respective fixed points lie over the roots of the quartic, <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(i\)</span>. With a rational origin, an involution with a fixed point has the form <span class="math inline">\(Z\mapsto D-Z\)</span> for a rational point <span class="math inline">\(D\)</span>. The four distinct involutions exhaust all four choices of <span class="math inline">\(D\)</span>. For <span class="math inline">\(Z=(t,Y)\)</span> take <span class="math inline">\(D=Z+\sigma Z\)</span>. The corresponding involution sends <span class="math inline">\(Z\)</span> to <span class="math inline">\(\sigma Z\)</span>, so <span class="math inline">\(\sigma t\in\{t,-t,1/t,-1/t\}\)</span>. Once again the conjugate curve has the same <span class="math inline">\(j\)</span>-invariant. ◻</p>
+</div>
+<h3 id="the-trace-relation">3. The trace relation</h3>
+<p>Choose Tate bases with exactly opposite Weil pairings matching the graph modulo <span class="math inline">\(q\)</span>, so its elements are <span class="math inline">\((t,t)\)</span> for <span class="math inline">\(qt=0\)</span>. Such bases exist by anti-isometry, by rescaling a lift by a unit congruent to one modulo <span class="math inline">\(q\)</span>. Use the coordinates <span class="math display">\[[X,Y]\longmapsto(x,z)=(qX,Y-X),\qquad
+       x,z\in(\mathbb Q_2/\mathbb Z_2)^2.\]</span> They are independent of representatives, and the inverse uses any <span class="math inline">\(X\)</span> with <span class="math inline">\(qX=x\)</span> and takes <span class="math inline">\(Y=X+z\)</span>. Points of the common <span class="math inline">\(T\)</span> have opposite coordinates in the two factors. We may choose <span class="math inline">\(T\)</span> in both bases to be generated by <span class="math inline">\(e_1/8,e_2/2\)</span>, where <span class="math inline">\(e_1,e_2\)</span> are the standard basis vectors.</p>
+<p>We shall apply the calculation when <span class="math inline">\(S=T\)</span> or <span class="math inline">\(S=T[4]\)</span>. Set <span class="math inline">\(D=\operatorname{diag}(8,2)\)</span> and let <span class="math inline">\(D&#39;=D\)</span> or <span class="math inline">\(\operatorname{diag}(4,2)\)</span> respectively. For <span class="math inline">\(j=1,2\)</span> take rational lifts <span class="math inline">\(R_j=((D&#39;)^{-1}e_j,z_j)\)</span> of the generators of <span class="math inline">\(S\)</span>. Write <span class="math inline">\(Z\)</span> for a matrix of representatives of the <span class="math inline">\(z_j\)</span> and put <span class="math display">\[C=DZD&#39;.\]</span> This matrix is integral since <span class="math inline">\(D&#39;_{jj}R_j\)</span> lies in <span class="math inline">\(H\subseteq T\)</span> in the second factor. Its columns give the coefficients of these two points in the indicated generators of <span class="math inline">\(T\)</span>, in that factor. For <span class="math inline">\(\tau\in G_K\)</span>, let <span class="math inline">\(g,h\)</span> be its two matrices. Then <span class="math inline">\(h-g=qV\)</span> with <span class="math inline">\(V\)</span> integral by stability of the graph. The equality <span class="math inline">\(\det h=\det g\)</span> gives <span class="math inline">\(\operatorname{tr}V\equiv0\bmod2\)</span> since <span class="math inline">\(g\equiv I\bmod2\)</span>. The new <span class="math inline">\(z\)</span>-coordinate is <span class="math inline">\(Vx+hz\)</span>. Fixing the two lifts gives <span class="math display">\[V(D&#39;)^{-1}+(h-I)Z\ \in M_2(\mathbb Z_2),\qquad
+  V+(h-I)D^{-1}C\equiv0\pmod2.\]</span> Consequently <span class="math display">\[\operatorname{tr}(MC)=0\qquad\text{over }\mathbb F_2              \tag{4}\]</span> as a character on <span class="math inline">\(G_K\)</span>, with <span class="math inline">\(M\)</span> as in Lemma <a href="#chars" data-reference-type="ref" data-reference="chars">2</a> for the second factor. In entries this is <span class="math display">\[C_{11}a+C_{21}b+C_{12}c+C_{22}d=0.\]</span> In particular <span class="math inline">\(C_{11}\)</span> is even. Indeed if it were odd, taking <span class="math inline">\(u=C_{21},v=C_{12}\)</span> modulo two in (4) would give <span class="math inline">\(a+ub+vc+uvd=(C_{22}+uv)d\)</span>, contrary to the lemma.</p>
+<h3 id="the-two-possibilities-for-the-kernel">4. The two possibilities for the kernel</h3>
+<p><strong>Suppose <span class="math inline">\(|H|=16\)</span>.</strong> Here <span class="math inline">\(H=T\)</span> and <span class="math inline">\(G[2]=H[2]\)</span> since both have order four. Let <span class="math inline">\(R\)</span> generate the order-<span class="math inline">\(32\)</span> summand of <span class="math inline">\(G\)</span>. If <span class="math inline">\(S\)</span> is cyclic of order eight, <span class="math inline">\(R\)</span> maps to a generator <span class="math inline">\(P\)</span> of <span class="math inline">\(S\)</span>, since the other summand has exponent four. By (2), <span class="math inline">\(q=8\)</span> and <span class="math inline">\(8R=2P\)</span>. Hence <span class="math inline">\(4R-P\in G[2]\subset H\)</span>, contradicting the order of <span class="math inline">\(R\)</span> modulo <span class="math inline">\(H\)</span>.</p>
+<p>Otherwise <span class="math inline">\(S=T[4]\)</span>. Take the two lifts of Section 3. Since <span class="math inline">\(2R_2\in H\)</span> and <span class="math inline">\(H\)</span> has exponent eight, we have <span class="math inline">\(16R_2=0\)</span>. Now <span class="math inline">\(G\)</span> is generated by <span class="math inline">\(R_1,R_2\)</span> and <span class="math inline">\(H\)</span> and has exponent <span class="math inline">\(32\)</span>. Thus <span class="math inline">\(R_1\)</span> has order <span class="math inline">\(32\)</span> and <span class="math inline">\(4R_1\)</span> has order eight in <span class="math inline">\(T\)</span>. Hence <span class="math inline">\(C_{11}\)</span> is odd, contradicting (4).</p>
+<p><strong>Suppose <span class="math inline">\(|H|=8\)</span>.</strong> Here <span class="math inline">\(S=T\)</span>. We have <span class="math inline">\(2T\subseteq H\)</span> and the reductions of the two columns of <span class="math inline">\(C\)</span> belong to the same line <span class="math inline">\(H/2T\subset T/2T\)</span>. As <span class="math inline">\(C_{11}\)</span> is even, at most one of <span class="math inline">\(C_{12},C_{21}\)</span> is odd. If just one were odd, (4) would give <span class="math inline">\(b\)</span> or <span class="math inline">\(c\)</span> in <span class="math inline">\(\{0,d\}\)</span>, contrary to Lemma <a href="#chars" data-reference-type="ref" data-reference="chars">2</a>. Thus both are even.</p>
+<p>The two columns represent <span class="math inline">\(8R_1,2R_2\)</span> and generate <span class="math inline">\(H\)</span> modulo <span class="math inline">\(2H\)</span>. Indeed <span class="math inline">\(G/2G\to S/2S\)</span> is a surjection between groups of order four, so <span class="math inline">\(H\subseteq 2G\)</span>. For <span class="math inline">\(2R\in H\)</span> the image of <span class="math inline">\(R\)</span> lies in <span class="math inline">\(S[2]\)</span>, generated by the images of <span class="math inline">\(4R_1,R_2\)</span>. Doubling gives the assertion. In particular the columns span <span class="math inline">\(H/2T\)</span>, so <span class="math inline">\(C_{22}\)</span> is odd and <span class="math inline">\(H=T[4]\)</span>. Equation (4) now gives <span class="math inline">\(d=0\)</span>, hence <span class="math inline">\(K=\mathbb Q(i)\)</span>.</p>
+<h3 id="complex-conjugation">5. Complex conjugation</h3>
+<p>Let <span class="math inline">\(\iota\)</span> be complex conjugation. In the common <span class="math inline">\(T\)</span> put <span class="math inline">\(P=e_1/8\)</span> in the first factor. We have <span class="math inline">\(\iota P=P+W\)</span> for some nonzero <span class="math inline">\(W\in T[2]\)</span>, since <span class="math inline">\(2P\in H\)</span> but <span class="math inline">\(P\notin H\)</span>. Hence <span class="math inline">\((1+\iota)P=2P+W\)</span> has order four. The norm kills <span class="math inline">\(T[2]\)</span>, so (2) gives <span class="math inline">\(q=8\)</span> and <span class="math inline">\(8R_1=2P+W\)</span>. The first column of <span class="math inline">\(C\)</span> is even, whence <span class="math inline">\(8R_1\in 2T\)</span>. This forces <span class="math inline">\(W=4P\)</span>, so <span class="math inline">\(\iota P=5P\)</span>.</p>
+<p>In our bases write <span class="math inline">\(\iota(X,Y)=(gY,hX)\)</span>. Then <span class="math inline">\(h=g^{-1}\)</span> and <span class="math inline">\(\det g=1\)</span> since the Weil pairings are opposite and <span class="math inline">\(\iota\)</span> inverts roots of unity. Both <span class="math inline">\(-g\)</span> and <span class="math inline">\(-h\)</span> induce <span class="math inline">\(\iota\)</span> on the common <span class="math inline">\(T\)</span>. We obtain <span class="math display">\[g_{11}\equiv3,\quad g_{21}\equiv0,\quad
+       g_{22}=h_{11}\equiv3\pmod8,\qquad 2\mid g_{12}.\]</span> The determinant thus implies <span class="math inline">\(g_{11}g_{22}\equiv1\bmod16\)</span>. Every integer congruent to three modulo eight has square nine modulo sixteen, so <span class="math display">\[h_{22}-g_{22}=g_{11}-g_{22}
+                                      \equiv8\pmod{16}.           \tag{5}\]</span> On the other hand <span class="math inline">\(R_2\)</span> has <span class="math inline">\(x=e_2/2\)</span> and <span class="math inline">\(2z_2\in H=T[4]\)</span>. Write <span class="math inline">\(z_2=A_1 e_1/8+A_2 e_2/4\)</span> with <span class="math inline">\(A_1,A_2\in\mathbb Z_2\)</span>. Under <span class="math inline">\(\iota\)</span> the new <span class="math inline">\(z\)</span>-coordinate is <span class="math inline">\(hX-gY=(h-g)X-gz\)</span>. For <span class="math inline">\(R_2\)</span> we can take <span class="math inline">\(X=e_2/16\)</span>. Invariance therefore gives <span class="math display">\[(h-g)e_2\equiv16(g+I)z_2\pmod{16}.\]</span> The second coordinate gives <span class="math display">\[h_{22}-g_{22}\equiv
+              2A_1g_{21}+4A_2(g_{22}+1)\equiv0\pmod{16}.\]</span> This contradicts (5), proving Theorem <a href="#main" data-reference-type="ref" data-reference="main">1</a>. <span class="math inline">\(\square\)</span></p>
+<h3 id="verification">Verification</h3>
+<p>The proof applies at every elliptic covering degree and uses no height or conductor bound.
+Extract the <a href="../data/knowledge/sources/split-432-verification.zip">verification package</a>
+and run the following commands in the extracted directory.</p>
+<ul>
+  <li><a href="../data/knowledge/sources/check432.m"><code>magma -b check432.m</code></a>
+    checks the elliptic curves, Kummer formulas and trace identities
+    (<a href="../data/knowledge/sources/check432.log">Magma log</a>).</li>
+  <li><a href="../data/knowledge/sources/check432.py"><code>python3 check432.py</code></a>
+    checks the finite group cases and the final congruences
+    (<a href="../data/knowledge/sources/check432-python.log">Python log</a>).</li>
+</ul>
+<p>The earlier quadratic-point calculation used in Lemma 2 appears in
+<a href="geometric-exponent-64-obstruction.html#quadratic-points-on-the-twist">Section 7 of the exponent-64 proof</a>.</p>
+<h3 id="references">References</h3>
+<p id="ref-exp">[1] Genus-2 torsion census, <a href="../proofs/geometric-exponent-64-obstruction.html">Two more exclusions for geometrically split abelian surfaces</a>.</p>
+<p id="ref-lattice">[2] Genus-2 torsion census, <a href="../proofs/geometric-primary-3.html">Rational <span class="math inline">\(27\)</span>-torsion on geometrically split abelian surfaces</a>.</p>
+<p id="ref-pair">[3] Genus-2 torsion census, <a href="../proofs/qsimple-88-obstruction.html">Two independent rational points of order eight on a geometrically split abelian surface</a>.</p>
+<p id="ref-BN">[4] P. Bruin and F. Najman, <a href="https://arxiv.org/abs/1607.05394">Fields of definition of elliptic curves with prescribed torsion</a>, Acta Arith. <strong>181</strong> (2017), 85–95.</p>
+</main>
+<footer class="site">
+  <div class="links">
+    <a href="../index.html">groups</a><span class="sep">·</span>
+    <a href="../about.html">about &amp; sources</a><span class="sep">·</span>
+    <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/main/proofs/qsimple-432-obstruction.html">proof source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

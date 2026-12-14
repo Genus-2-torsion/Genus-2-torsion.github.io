@@ -309,6 +309,28 @@ class KnowledgeTests(unittest.TestCase):
                 else:
                     self.assertIn(b"ALL CHECKS PASSED", archive.read("cuboid/cuboid-check.log"))
 
+    def test_qsimple_exact_432(self):
+        proof = "QSimple432Obstruction"
+        self.assertIn(proof, knowledge.QSIMPLE_ONLY)
+        rec = knowledge.exclusions_record("4.32")
+        self.assertEqual(set(rec), {"gsplit"})
+        self.assertEqual(rec["gsplit"]["sources"][0], proof)
+        self.assertTrue(set(rec["gsplit"]["sources"]) <= set(knowledge.SOURCES))
+        self.assertEqual(rec["gsplit"]["proof_url"], knowledge.SOURCES[proof]["url"])
+        self.assertNotEqual(knowledge.infinite_record("split", "4.32")["grade"], "impossible")
+        for key in ("2.4.32", "2.2.2.32", "2.2.32", "4.16", "2.32", "32"):
+            self.assertNotIn("gsplit", knowledge.exclusions_record(key), key)
+        page = (ROOT / rec["gsplit"]["proof_url"]).read_text()
+        base = KNOWLEDGE_DIR / "sources"
+        with zipfile.ZipFile(base / "split-432-verification.zip") as archive:
+            self.assertIsNone(archive.testzip())
+            for name in ("split-432.pdf", "split-432.tex", "check432.py", "check432.m",
+                         "check432.log", "check432-python.log"):
+                self.assertIn(name, page)
+                self.assertEqual(archive.read(name), (base / name).read_bytes())
+                if name.endswith(".log"):
+                    self.assertTrue(archive.read(name).rstrip().endswith(b"ALL CHECKS PASSED"))
+
     def test_qsimple_eight_pair(self):
         proof = "QSimple88Obstruction"
         self.assertIn(proof, knowledge.QSIMPLE_ONLY)
@@ -783,7 +805,8 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("Geometric256Obstruction", knowledge.QSIMPLE_ONLY)
         self.assertNotIn("GeometricExponent64Obstruction", knowledge.QSIMPLE_ONLY)
         # [2,2,4,16] and [2,2,8,8] are covered by the [8,8] theorem.
-        for key in ("64", "2.64", "4.32", "2.2.2.32"):
+        # Exact [4,32] now has a separate exclusion in the Q-simple class.
+        for key in ("64", "2.64", "2.2.2.32"):
             self.assertEqual(knowledge.exclusions_record(key), {}, key)
         self.assertNotIn("gsplit", knowledge.exclusions_record("2.4.32"))
         sources = KNOWLEDGE_DIR / "sources"

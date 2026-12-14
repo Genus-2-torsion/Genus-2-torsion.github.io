@@ -102,6 +102,13 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "QSimple432Obstruction": {
+        "short": "Exclusion of exact [4,32] (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "An exclusion for the exact torsion group [4,32], census proof of 14 December 2026.",
+        "url": "proofs/qsimple-432-obstruction.html",
+        "used_for": "Theorem 1 shows that for a principally polarized surface simple over ℚ and split over ℚ̄, a rational subgroup [4,32] forces full rational torsion [2,4,32]. Whether [2,4,32] occurs in this class remains open.",
+    },
     "Geometric98Obstruction": {
         "short": "Exclusion of order 98 (2026)", "year": 2026,
         "kind": "proof",
@@ -587,7 +594,7 @@ GSPLIT_SOURCES = {"16.16": ["QSplitOrder256Obstruction", "Najman2010", "Mazur197
 
 # gsplit proofs that need simplicity over ℚ (the others apply to every geometrically split surface)
 QSIMPLE_ONLY = {"QSimple13Obstruction", "QSimple2210Obstruction", "QSimple2214Obstruction", "QSimple28Obstruction", "QSimple40Obstruction", "QSimple612Obstruction", "QSimple96Obstruction", "QSimple45Obstruction", "QSimple228Obstruction", "QSimple30Obstruction", "QSimple35Obstruction", "QSimple63Obstruction",
-                "QSimpleRankTwoObstruction", "QSimple88Obstruction"}
+                "QSimpleRankTwoObstruction", "QSimple88Obstruction", "QSimple432Obstruction"}
 
 
 # These exact groups need no census row for the exclusion to apply to a future entry.
@@ -754,6 +761,12 @@ def exclusions_record(key: str) -> dict:
             "QSimple88Obstruction",
             "A geometrically split principally polarized abelian surface over ℚ with rational torsion containing [8,8] or [2,2,4,16] splits over ℚ. Neither subgroup can occur when the surface is simple over ℚ.",
             ["Geometric256Obstruction", "Najman2010", "SerreTate1968"]))
+    # A subgroup [4,32] forces one specific full group in this class.
+    if rank(4) >= 2 and exponent % 32 == 0 and key != "2.4.32":
+        exclusions.setdefault("gsplit", record(
+            "QSimple432Obstruction",
+            "For a Jacobian simple over ℚ and split over ℚ̄, a rational subgroup [4,32] forces the full rational torsion group to be [2,4,32].",
+            ["GeometricExponent64Obstruction", "GeometricPrimary3", "QSimple88Obstruction", "BruinNajman2017"]))
     return exclusions
 
 

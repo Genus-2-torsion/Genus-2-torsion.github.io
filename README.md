@@ -146,7 +146,7 @@ geometrically split abelian surfaces by 81. A genus-2 Jacobian simple over ℚ a
 with a point of order 27 has full torsion [27] or [81]. This excludes [54] in that class.
 The **split over ℚ** case of [54] is open. The proof gives a gluing criterion and a
 [reproducible search](data/knowledge/sources/split-54-verification.zip) through height 25,000 in each parameter.
-The five other groups with neither an example nor an exclusion in the **split over ℚ** class, [25], [32],
+The **split over ℚ** case of [2,2,18] is also open. Five further open groups, [25], [32],
 [2,28], [2,2,20] and [2,2,2,12], carry notes with proved necessary conditions for a genus-2 Jacobian
 split over ℚ with that torsion (`proofs/qsplit-necessary-conditions.html`, with PDF/LaTeX and a Magma
 certificate). These are not exclusions and do not change any grade.

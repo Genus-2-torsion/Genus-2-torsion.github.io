@@ -1,0 +1,52 @@
+{
+  "schema": "genus-2-torsion/submission/1",
+  "coeffs": [
+    [
+      4519809,
+      1758183,
+      -7603701,
+      -5032825,
+      -461402,
+      -270806,
+      112502
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "f": "",
+  "h": "",
+  "group": [
+    3,
+    15
+  ],
+  "class": "simple",
+  "generators": [
+    [
+      "x^2 + 49/6*x + 251/42",
+      "-569711/12*x - 3381127/84",
+      2
+    ],
+    [
+      "x^2 - 1203/85*x - 639/17",
+      "1041033392/7225*x + 494630166/1445",
+      2
+    ]
+  ],
+  "submitter": "Ari Shnidman",
+  "affiliation": "Temple University",
+  "github": "arishnidman",
+  "reference": "new",
+  "discoverer": "A. Logan and A. Shnidman",
+  "year": 2026,
+  "notes": "With help from Codex (Astra 6.3)",
+  "date": "2026-12-15",
+  "source": {
+    "kind": "issue",
+    "number": 16,
+    "url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/16"
+  }
+}

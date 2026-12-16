@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 14:45 UTC",
+  "generated": "2026-12-16 17:25 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -30,12 +30,12 @@
     "exclusions": "proved impossibility, indexed by class; each entry has a reason, sources and a proof_url; an absent entry makes no impossibility claim",
     "order": "groups are listed as in the paper's tables: by number of invariant factors, then lexicographically"
   },
-  "n_groups": 99,
-  "n_curves": 202,
-  "n_certified": 202,
+  "n_groups": 100,
+  "n_curves": 203,
+  "n_certified": 203,
   "n_verified": 0,
   "n_groups_by_class": {
-    "simple": 82,
+    "simple": 83,
     "qsplit": 75,
     "gsplit": 38,
     "undecided": 0
@@ -45,14 +45,14 @@
     "simple": {
       "exact": 64,
       "family": 0,
-      "open": 35,
+      "open": 36,
       "finite": 0,
       "impossible": 0
     },
     "split": {
       "exact": 70,
       "family": 0,
-      "open": 13,
+      "open": 14,
       "finite": 1,
       "impossible": 15
     }
@@ -11423,6 +11423,111 @@
             "HLP2000"
           ],
           "note": "the Howe–Leprévost–Poonen (2,2)-gluing (HLP 2000, Prop. 4) of E₁ = 90c3 (torsion ℤ/12, non-rational 2-torsion over ℚ(√−15)) with the Kubert curve E₂ = E₆(u), u = (−15s² − 1)/(9 + 15s²) (a line through u = −1 on the conic Δ₁₂w² = (u + 1)(9u + 1) of HLP 2000, §3.5), along the Galois isomorphism of 2-torsion fixing the rational points. Up to scaling the HLP sextic is C_s: y² = F(x²), with (x, y) ↦ (x², y) onto E₂ and (x, y) ↦ (1/x², y/x³) onto E₁, so J is isogenous over ℚ to E₁ × E₂. Over ℚ(s) the pullbacks of the points of order 12 and 6 generate [3,12]. Here #J(𝔽_p) is always divisible by 72, so the group structure is used: every 7- and 11-integral s ≡ −9 (mod 77) has J(𝔽₇) ≅ [12,12] and J(𝔽₁₁) ≅ [3,24] (cyclic 2-part), so J(ℚ)_tors is exactly [3,12]; the G2-invariants of the members differ. The census curve 3.12.a is the member s = 1/3 (family_3_12_split_certificate.log)",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "key": "3.15",
+      "group": [
+        3,
+        15
+      ],
+      "bracket": "[3,15]",
+      "label": "ℤ/3 ⊕ ℤ/15",
+      "order": 45,
+      "rank": 2,
+      "classes": {
+        "simple": [
+          {
+            "id": "3.15.a",
+            "class": "simple",
+            "class_certified": true,
+            "status": "certified",
+            "class_text": "geometrically simple",
+            "f": [
+              "4519809",
+              "1758183",
+              "-7603701",
+              "-5032825",
+              "-461402",
+              "-270806",
+              "112502"
+            ],
+            "h": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            "equation": {
+              "f": "112502*x^6 - 270806*x^5 - 461402*x^4 - 5032825*x^3 - 7603701*x^2 + 1758183*x + 4519809",
+              "h": "x^3 + x^2 + x",
+              "text": "y^2 + (x^3 + x^2 + x)*y = 112502*x^6 - 270806*x^5 - 461402*x^4 - 5032825*x^3 - 7603701*x^2 + 1758183*x + 4519809"
+            },
+            "conductor": "9545813631900",
+            "conductor_sort": 9545813631900,
+            "conductor_note": "the exponent of 2 in the conductor was computed with Ogg's formula, for which Magma gives no correctness guarantee when v_2(disc) >= 12; odd exponents are rigorous",
+            "discriminant_digits": 71,
+            "lmfdb": {
+              "label": "",
+              "kind": "jump",
+              "url": "https://www.lmfdb.org/Genus2Curve/Q/?jump=%5B%5B4519809%2C1758183%2C-7603701%2C-5032825%2C-461402%2C-270806%2C112502%5D%2C%5B0%2C1%2C1%2C1%5D%5D",
+              "snapshot_label": ""
+            },
+            "sources": [],
+            "rm": false,
+            "discovered_by": "A. Logan and A. Shnidman",
+            "credit_differs": false,
+            "year": 2026,
+            "historical": false,
+            "first_source": null,
+            "first_source_year": null,
+            "torsion_method": "generators",
+            "reference": "new",
+            "new_group": true,
+            "new_for_class": true,
+            "certificate": "geometrically simple: Frobenius at p = 37 is strict (χ = T^4 + 8*T^3 + 36*T^2 + 296*T + 1369)",
+            "verified": "2026-12-16 17:23:52 UTC",
+            "submitted": "2026-12-15",
+            "source_kind": "issue"
+          }
+        ],
+        "qsplit": [],
+        "gsplit": [],
+        "undecided": []
+      },
+      "first_dated": {
+        "simple": 0,
+        "qsplit": null,
+        "gsplit": null,
+        "undecided": null
+      },
+      "first_source": {
+        "simple": null,
+        "qsplit": null,
+        "gsplit": null,
+        "undecided": null
+      },
+      "known": {
+        "simple": true,
+        "qsplit": false,
+        "gsplit": false,
+        "undecided": false
+      },
+      "exclusions": {},
+      "n_curves": 1,
+      "infinite": {
+        "simple": {
+          "grade": "open",
+          "sources": [],
+          "note": "",
+          "inherited_from": null
+        },
+        "split": {
+          "grade": "open",
+          "sources": [],
+          "note": "",
           "inherited_from": null
         }
       }

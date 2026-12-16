@@ -1,8 +1,8 @@
 {
   "paper": "https://arxiv.org/abs/2608.28543v1",
   "paper_groups": 95,
-  "census_groups": 99,
-  "new_groups": 4,
+  "census_groups": 100,
+  "new_groups": 5,
   "discoveries": [
     {
       "date": "2026-09-18",
@@ -208,6 +208,18 @@
       "curve_id": "54.a",
       "curve_url": "https://genus-2-torsion.github.io/curve.html?id=54.a",
       "source_url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/15"
+    },
+    {
+      "date": "2026-12-15",
+      "date_basis": "Reported",
+      "scope": "New group",
+      "group": "[3,15]",
+      "jacobian_class": "geometrically simple",
+      "person": "Adam Logan and Ari Shnidman",
+      "model": "Codex (Astra 6.3)",
+      "curve_id": "3.15.a",
+      "curve_url": "https://genus-2-torsion.github.io/curve.html?id=3.15.a",
+      "source_url": "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/issues/16"
     }
   ]
 }

@@ -1,0 +1,8 @@
+[0.000000 s] start
+[0.0100000 s] curve: y^2 + (x^3 + x^2 + x) y = 112502*x^6 - 270806*x^5 - 461402*x^4 - 5032825*x^3 - 7603701*x^2 + 1758183*x + 4519809; working model y^2 = 450009*x^6 - 1083222*x^5 - 1845605*x^4 - 20131298*x^3 - 30414803*x^2 + 7032732*x + 18079236
+[0.0600000 s] #J(Q)_tors divides gcd #J(F_p) = 45 (p = [ 11, 17, 19, 29, 31, 37, 41, 43, 53, 59, 61, 67, 71, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137 ])
+[0.0800000 s] J(Q)_tors = [ 3, 15 ]: the 2 submitted generators are independent torsion points generating a group of order 45 = gcd #J(F_p)
+[0.0800000 s] geometrically simple: strict prime 37, chi = T^4 + 8*T^3 + 36*T^2 + 296*T + 1369
+[0.0800000 s] Q-simple: chi irreducible at p = 29
+[0.140000 s] class: simple
+[0.350000 s] VERIFY_DONE

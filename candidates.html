@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="assets/style.css?v=6">
   <style>
     .candidates { max-width: 68rem; scroll-margin-top: 1rem; }
+    .torsion-bound { display: block; width: fit-content; margin: 0.8rem auto 0;
+      border: 1px solid currentColor; padding: 0.25rem 0.8rem; font-size: 1.3rem; }
     .overview { max-width: 44rem; }
     .overview table.data tbody th { font: inherit; letter-spacing: normal; text-transform: none; white-space: normal; }
     .overview table.data tbody td { vertical-align: middle; }
@@ -31,10 +33,10 @@
   <div class="page-nav"><a href="index.html">groups</a><span class="sep">›</span>possible groups</div>
   <h2>Possible torsion groups</h2>
   <p class="src">24 December 2026</p>
-  <p>These tables list candidates for the full rational torsion group of a geometrically split
-    genus-2 Jacobian over ℚ. An open group has no recorded example in the indicated class
-    and remains possible under the <a href="exclusions.html">published exclusions</a>.
-    The two lists overlap.</p>
+  <p id="torsion-bound">Every geometrically split genus-2 Jacobian <i>J</i> over ℚ satisfies
+    <span class="m torsion-bound" role="math" aria-label="The order of the rational torsion subgroup of J is at most 256">#<i>J</i>(ℚ)<sub>tors</sub> ≤ 256.</span>
+  </p>
+  <p>This bound holds in both classes below. Whether equality occurs remains open in each class.</p>
   <div class="table-wrap overview">
     <table class="data" aria-label="Possible full torsion groups by Jacobian class">
       <thead><tr><th scope="col">Jacobian class</th><th class="num" scope="col">Realized</th><th class="num" scope="col">Open</th><th class="num" scope="col">Total</th></tr></thead>
@@ -46,7 +48,9 @@
       </tbody>
     </table>
   </div>
-  <p>Brackets give the invariant factors. For example, <span class="m">[2,18] = ℤ/2 ⊕ ℤ/18</span>
+  <p>The lists overlap. An open group has no recorded example in the indicated class
+    and remains possible under the <a href="exclusions.html">published exclusions</a>.
+    Brackets give the invariant factors. For example, <span class="m">[2,18] = ℤ/2 ⊕ ℤ/18</span>
     has rank two. Linked groups have census entries.</p>
   <section class="candidates" id="qsplit-candidates" aria-labelledby="qsplit-title">
     <h3 id="qsplit-title">Jacobians split over ℚ</h3>

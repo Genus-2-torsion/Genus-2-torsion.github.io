@@ -149,6 +149,17 @@ class ValidateTests(unittest.TestCase):
 
 
 class KnowledgeTests(unittest.TestCase):
+    def test_exact_44_for_geometrically_split_q_simple_jacobians(self):
+        combined = knowledge.infinite_record("split", "4.4")
+        self.assertEqual(combined["grade"], "exact")
+        self.assertIn("ThisSite", combined["sources"])
+        rec = combined["by_class"]["gsplit"]
+        self.assertEqual(rec["grade"], "exact")
+        self.assertEqual(rec["proof_url"], knowledge.SOURCES[rec["sources"][0]]["url"])
+        self.assertTrue((ROOT / rec["proof_url"]).is_file())
+        self.assertIn(rec["proof_url"], (ROOT / "candidates.html").read_text(encoding="utf-8"))
+        self.assertNotIn("by_class", knowledge.infinite_record("simple", "4.4"))
+
     def test_sources_exist(self):
         for side in ("simple", "split"):
             for key in list(knowledge._SIMPLE_EXACT) + list(knowledge._SIMPLE_FAMILY) + list(knowledge._SPLIT_FAMILY) + list(knowledge._SPLIT_EXACT):

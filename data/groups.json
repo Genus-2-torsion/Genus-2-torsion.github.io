@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24 07:02 UTC",
+  "generated": "2026-12-24 08:00 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -11903,6 +11903,16 @@
             "ThisSite"
           ],
           "note": "the Howe–Leprévost–Poonen (2,2)-gluing (HLP 2000, Prop. 4) of the X₁(4) curve E: y² + xy − by = x³ − bx² (P = (0,0) of order 4) at b = t(t − 1)³/(3 − 4t), where E has a rational 3-isogeny (kernel over x = (t − 1)³/(3 − 4t)), with E₁ = E/C₃, along the isomorphism of 2-torsion induced by the isogeny. A model is C_t: y² = F(x²), with (x, y) ↦ (x², y) onto E and (x, y) ↦ (1/x², y/x³) onto E₁, so J is isogenous over ℚ to E × E₁. Over ℚ(t) the pullback of P has order 4, and the gain of the gluing (the Kummer maps commute with the isogeny), computed from a half Q of P over the quartic field ℚ(t)(x(Q)), is a class of order 4 with coefficients in ℚ(t) independent of it, so [4,4] is marked (the pullbacks alone give [2,4]). Every 7-integral t ≡ 2 (mod 7) has J(𝔽₇) ≅ [4,4], of order 16, so J(ℚ)_tors is exactly [4,4]; the G2-invariants of the members differ (family_4_4_split_certificate.log)",
+          "by_class": {
+            "gsplit": {
+              "grade": "exact",
+              "note": "Infinitely many geometrically distinct genus-2 curves have exact torsion [4,4] in this class. The construction glues an elliptic curve over a quadratic field to its conjugate using the conic 4m² + n² = 5.",
+              "sources": [
+                "Gsplit442026"
+              ],
+              "proof_url": "proofs/gsplit-4-4.html"
+            }
+          },
           "inherited_from": null
         }
       }

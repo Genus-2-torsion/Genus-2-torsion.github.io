@@ -192,6 +192,8 @@
     }
     if (c.rm) meta.push(el("span", { title: "the Jacobian has real multiplication" }, "RM"));
     if (c.status !== "certified") meta.push(chip(c.status));
+    const refinement = g.infinite.split.by_class?.[cls];
+    if (refinement && $("#show-inf").checked) meta.push(infBadge(refinement));
     if (list.length > 1) meta.push(el("a", { href: "group.html?g=" + g.key }, "+" + (list.length - 1) + " more"));
     const metaNodes = [];
     meta.forEach((m, i) => { if (i) metaNodes.push(el("span", { class: "sep" }, "·")); metaNodes.push(m); });
@@ -359,6 +361,11 @@
       body.append(el("h3", null, name),
         el("p", null, "Sorted by conductor. ", src ? ["First realisation credited to ", el("a", { href: "about.html#src-" + fs, title: src.cite }, src.short), srcYear(src),
           g.first_dated[cls] === null ? "; the curves below are the smallest-conductor examples, not necessarily the curve of that source." : "."] : null));
+      const refinement = g.infinite.split.by_class?.[cls];
+      if (refinement) {
+        body.append(el("p", null, infBadge(refinement), " ", refinement.note, " ",
+          el("a", { href: refinement.proof_url }, "Read the proof and verification.")));
+      }
       if (key === "11" && cls === "gsplit") {
         body.append(el("p", null,
           "Census curve 11.b is the unique geometrically bielliptic curve over ℚ with a rational 11-point on its Jacobian. Any further geometrically split example must have odd optimal elliptic covering degree. ",

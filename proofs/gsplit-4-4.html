@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinitely many [4,4] Jacobians simple over ℚ and geometrically split — Genus-2 torsion census</title>
+  <meta name="description" content="A conic gives infinitely many genus-2 curves with exact rational torsion [4,4] on Jacobians simple over ℚ and split over ℚ̄.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    main.proof { max-width: 1000px; }
+    .proof p { max-width: none; }
+    .proof .equation { overflow-x: auto; padding: 0.25rem 0; }
+    .proof .theorem { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .proof .theorem p { color: var(--fg); }
+    .proof .theorem p:first-child { margin-top: 0; }
+    .proof .theorem p:last-child { margin-bottom: 0; }
+    .proof .downloads, .proof .contents { padding-left: 1.4rem; }
+    .proof .downloads li, .proof .contents li { margin: 0.25rem 0; }
+    .proof section { scroll-margin-top: 1rem; }
+    .proof h4 { scroll-margin-top: 1rem; }
+    .proof mjx-container { color: var(--fg); }
+    .proof .math.display { display: block; max-width: 100%; overflow-x: auto; }
+    @media (max-width: 600px) {
+      .proof p { overflow-wrap: anywhere; }
+      .proof .math.inline { vertical-align: middle; font-size: 90%; display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+    }
+    .proof mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    @media print {
+      header.site, footer.site, .page-nav, .contents { display: none; }
+      main.proof { max-width: none; padding: 0; }
+      .proof .equation, .proof .math.display { overflow: visible; }
+      .proof a { color: inherit; }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          Q: '\\mathbb{Q}', Z: '\\mathbb{Z}', F: '\\mathbb{F}', sd: '\\mathbin{\\rtimes}',
+          End: '\\operatorname{End}', Gal: '\\operatorname{Gal}',
+          GL: '\\operatorname{GL}', PGL: '\\operatorname{PGL}',
+          Hom: '\\operatorname{Hom}', Res: '\\operatorname{Res}',
+          Norm: '\\operatorname{N}', Ad: '\\operatorname{Ad}',
+          tr: '\\operatorname{tr}', Tr: '\\operatorname{Tr}'
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-page="proof">
+<header class="site">
+  <div class="inner">
+    <h1><a href="../index.html">Torsion of genus 2 Jacobians over ℚ</a></h1>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">groups</a>
+      <a href="../candidates.html">possible groups</a>
+      <a href="../submit.html">submit a curve</a>
+      <a href="../about.html">about &amp; sources</a>
+      <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+<main class="proof">
+<div class="page-nav"><a href="../index.html">groups</a><span class="sep">›</span><a href="../group.html?g=4.4">[4,4]</a></div>
+<h2>Infinitely many Jacobians simple over ℚ with geometric splitting and exact torsion [4,4]</h2>
+<p class="src"><a href="../data/knowledge/sources/family_4_4_gsplit.pdf">Proof (PDF)</a> ·
+<a href="../data/knowledge/sources/family_4_4_gsplit.tex">LaTeX source</a> ·
+<a href="../pipeline/magma/family_4_4_gsplit_certificate.m" download>Magma checks</a> ·
+<a href="../data/knowledge/sources/family_4_4_gsplit_certificate.log">Verification log</a></p>
+<p>We write <span class="math inline">\([n_1,\ldots,n_k]\)</span> for <span class="math inline">\(\prod_i\mathbb Z/n_i\mathbb Z\)</span>. The census already gives an infinite family with torsion <span class="math inline">\([4,4]\)</span> whose Jacobians split over <span class="math inline">\(\mathbb Q\)</span>. Here we require simplicity over <span class="math inline">\(\mathbb Q\)</span>.</p>
+<div class="theorem" id="theorem">
+<p><strong>Theorem 1</strong>.  <em>There are infinitely many geometrically nonisomorphic curves <span class="math inline">\(C/\mathbb Q\)</span> of genus <span class="math inline">\(2\)</span> such that <span class="math inline">\(J=\mathop{\mathrm{Jac}}C\)</span> is simple over <span class="math inline">\(\mathbb Q\)</span>, is geometrically split and satisfies <span class="math inline">\(J(\mathbb Q)_{\mathrm{tors}}\simeq [4,4]\)</span>.</em></p>
+</div>
+<h3 id="gluing-an-elliptic-curve-to-its-conjugate">Gluing an elliptic curve to its conjugate</h3>
+<p>Let <span class="math inline">\(K\)</span> be a quadratic field and write <span class="math inline">\(x\mapsto\bar x\)</span> for conjugation and <span class="math inline">\(N\)</span> for the norm to <span class="math inline">\(\mathbb Q\)</span>. Let <span class="math inline">\(t\in K\)</span>, <span class="math inline">\(t\ne 0,\pm1\)</span>, and put <span class="math display">\[E=E_t\colon y^2=x(x+1)(x+t^2),\qquad
+ T=(0,0),\quad U=(-1,0),\quad R=(t,t(t+1)).\]</span> Note that <span class="math inline">\(2R=T\)</span>. Identify the three nonzero points of <span class="math inline">\(E[2]\)</span> with the indices <span class="math inline">\(1,2,3\)</span> in the order <span class="math inline">\(T,U,T+U\)</span>. Let <span class="math inline">\(\psi\colon E[2]\to\bar E[2]\)</span> be given by conjugating the points and interchanging the last two indices. The graph <span class="math inline">\(\Gamma\)</span> is defined over <span class="math inline">\(\mathbb Q\)</span> in <span class="math inline">\(A=\mathop{\mathrm{Res}}_{K/\mathbb Q}E\)</span> since <span class="math inline">\(\bar\psi\psi=1\)</span>. Let <span class="math inline">\(\phi\colon A\to J=A/\Gamma\)</span> be the quotient and <span class="math inline">\(\rho\colon J\to A\)</span> the isogeny satisfying <span class="math inline">\(\rho\phi=[2]\)</span>.</p>
+<p>Suppose that <span class="math inline">\(j(E)\notin\mathbb Q\)</span>. Then <span class="math inline">\(E\)</span> and <span class="math inline">\(\bar E\)</span> are not isomorphic over <span class="math inline">\(\overline{\mathbb Q}\)</span>. The graph is maximal isotropic, so the quotient has a principal polarization over <span class="math inline">\(\mathbb Q\)</span> and is geometrically a Jacobian by <a href="https://math.mit.edu/~poonen/papers/large.pdf#page=7">Howe, Leprévost and Poonen, Proposition 3</a>, applied over <span class="math inline">\(K\)</span>. The curve descends to <span class="math inline">\(\mathbb Q\)</span> by Torelli, since in genus <span class="math inline">\(2\)</span> the automorphisms of the curve and of its polarized Jacobian agree.</p>
+<div class="lemma">
+<p><strong>Lemma 1</strong>.  <em>Write <span class="math inline">\(B=E(K)_{\mathrm{tors}}=A(\mathbb Q)_{\mathrm{tors}}\)</span> and <span class="math inline">\(M=\rho(J(\mathbb Q)_{\mathrm{tors}})\subset B\)</span>. Then <span class="math display">\[\#J(\mathbb Q)_{\mathrm{tors}}=2\#M,\qquad 2J(\mathbb Q)_{\mathrm{tors}}\simeq M/\langle T\rangle .\]</span> If <span class="math inline">\(k_1,k_2,k_3\)</span> denote the usual <span class="math inline">\(2\)</span>-descent coordinates of <span class="math inline">\(P\in B\)</span> for the ordered roots above, then <span class="math display">\[P\in M\quad\Longleftrightarrow\quad k_1(P)N(k_2(P))\in K^{\times 2}.
+ \tag{1}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Over <span class="math inline">\(K\)</span>, <span class="math inline">\(\ker\rho=A[2]/\Gamma\)</span> is a constant group of order <span class="math inline">\(4\)</span>. Conjugation interchanges two of its nonzero elements, so its fixed subgroup has order <span class="math inline">\(2\)</span>. Also <span class="math inline">\(\ker\phi(\mathbb Q)=\langle T\rangle\)</span> under the identification with <span class="math inline">\(E(K)\)</span>, and <span class="math inline">\(T=2R\in M\)</span>. This proves both formulas.</p>
+<p>A lift of <span class="math inline">\((P,\bar P)\)</span> exists over <span class="math inline">\(K\)</span> precisely when the Kummer classes of <span class="math inline">\(P\)</span> and <span class="math inline">\(\bar P\)</span> agree under <span class="math inline">\(\psi\)</span>. Indeed, take halves in both factors and require their Galois differences to belong to <span class="math inline">\(\Gamma\)</span>. In descent coordinates this gives <span class="math inline">\(k_i(P)=\overline{k_{\pi(i)}(P)}\)</span> modulo squares, where <span class="math inline">\(\pi=(23)\)</span>. The product of the three coordinates is a square, so the condition for <span class="math inline">\(i=2\)</span> implies the other two by conjugation and multiplication, and gives (1). Finally <span class="math inline">\(H^1(\operatorname{Gal}(K/\mathbb Q),\ker\rho)=0\)</span>, since the kernel and image of <span class="math inline">\(1+\pi\)</span> agree. Thus a <span class="math inline">\(K\)</span>-rational lift gives a rational lift. ◻</p>
+</div>
+<h3 id="proof-of-the-theorem">Proof of the theorem</h3>
+<div class="proof">
+<p><em>Proof.</em> Take rational points <span class="math inline">\((m,n)\)</span> on the conic <span class="math display">\[4m^2+n^2=5,\qquad
+ s=\frac{4}{m^2-1}-6,\qquad t^2-st+9=0.\]</span> We take <span class="math inline">\((m,n)\)</span> congruent to <span class="math inline">\((1/2,2)\)</span> at <span class="math inline">\(5,11\)</span> and <span class="math inline">\(17\)</span> and omit the finitely many degenerate parameters. Such points are infinite in number by parametrizing the conic by lines through <span class="math inline">\((1/2,2)\)</span> and taking slopes sufficiently close to the tangent slope <span class="math inline">\(-1\)</span> at these primes.</p>
+<p>Here <span class="math inline">\(s\equiv -34/3\)</span> at the three primes. The polynomial for <span class="math inline">\(t\)</span> is irreducible modulo <span class="math inline">\(5\)</span> and <span class="math inline">\(11\)</span> and splits with distinct roots modulo <span class="math inline">\(17\)</span>. Let <span class="math inline">\(K=\mathbb Q(t)\)</span>. The elliptic curve <span class="math inline">\(E_t\)</span> has good reduction at these primes. Counting points gives the following table, with either prime over <span class="math inline">\(17\)</span>. <span class="math display">\[\begin{array}{c|ccc}
+ p&amp;5&amp;11&amp;17\\ \hline
+ \#k_{\mathfrak p}&amp;25&amp;121&amp;17\\
+ \#E_t(k_{\mathfrak p})&amp;16&amp;112&amp;24
+ \end{array}\]</span> The prime-to-<span class="math inline">\(5\)</span> part of <span class="math inline">\(B\)</span> has order dividing <span class="math inline">\(16\)</span>, and the prime-to-<span class="math inline">\(17\)</span> part has order dividing <span class="math inline">\(24\)</span>. Hence <span class="math inline">\(\#B\mid 8\)</span>. Thus <span class="math inline">\(B=\langle R,U\rangle\simeq [2,4]\)</span>. At the inert prime <span class="math inline">\(11\)</span> the trace over <span class="math inline">\(\mathbb F_{121}\)</span> is <span class="math inline">\(10\)</span>, so the Frobenius polynomial of <span class="math inline">\(A\)</span> over <span class="math inline">\(\mathbb F_{11}\)</span> is <span class="math inline">\(X^4-10X^2+121\)</span>. Indeed Frobenius exchanges the two factors, and its square on one factor has characteristic polynomial <span class="math inline">\(X^2-10X+121\)</span>. This is irreducible over <span class="math inline">\(\mathbb Q\)</span>, proving simplicity over <span class="math inline">\(\mathbb Q\)</span>.</p>
+<p>Now <span class="math inline">\(N(1+t)=s+10\)</span>, <span class="math inline">\(N(1-t)=10-s\)</span> and <span class="math display">\[\frac{s+10}{s+6}=m^2,\qquad \frac{s-10}{s+6}=n^2.\]</span> For <span class="math inline">\(R\)</span> the first two descent coordinates are <span class="math inline">\(t,t+1\)</span> and for <span class="math inline">\(U\)</span> they are <span class="math inline">\(-1,1-t^2\)</span>. Both points satisfy (1), since <span class="math display">\[t N(1+t)=m^2(t+3)^2,\qquad
+ -N(1-t^2)=(s+6)^2m^2n^2.\]</span> It follows that <span class="math inline">\(M=B\)</span>, so <span class="math inline">\(\#J(\mathbb Q)_{\mathrm{tors}}=16\)</span> and <span class="math inline">\(2J(\mathbb Q)_{\mathrm{tors}}\simeq[2,2]\)</span>. This gives the claimed group.</p>
+<p>Finally <span class="math inline">\(j(E_t)=256(1-t^2+t^4)^3/(t^4(1-t^2)^2)\)</span> is nonconstant and is not identically equal to <span class="math inline">\(j(E_{9/t})\)</span>, as is seen from the leading terms at <span class="math inline">\(t=0\)</span>. We therefore have infinitely many values of <span class="math inline">\(j(E_t)\)</span> after omitting the finitely many parameters where <span class="math inline">\(j(E_t)\in\mathbb Q\)</span>. Each curve has only finitely many elliptic quotients of degree <span class="math inline">\(2\)</span> up to geometric isomorphism, since they correspond to involutions. The two elliptic factors of the gluing are such quotients, proving the assertion. ◻</p>
+</div>
+<h3 id="a-model-for-the-family">A model for the family</h3>
+<p>Write <span class="math inline">\(f(X)=X(X+1)(X+t^2)\)</span> and put <span class="math display">\[\mu=\frac{N(t)^2-t^2}{1-N(t)^2},\quad
+ \eta=\frac{\overline{f(\mu)}}{\mu^3},\quad
+ \lambda=\mu\eta,\quad \beta=1+1/\eta\]</span> with <span class="math inline">\(\beta=1\)</span> if <span class="math inline">\(\eta=-1\)</span>. We have <span class="math inline">\(N(\mu)=(1+\mu)(\bar t^2+\bar\mu)\)</span> and <span class="math inline">\(N(\eta)=1\)</span>. It follows by substitution that <span class="math display">\[Y^2=\beta^2(X-\bar t)^6 f\left(\mu+\lambda
+             \left(\frac{X-t}{X-\bar t}\right)^2\right)\]</span> has rational coefficients. The argument of <span class="math inline">\(f\)</span> and <span class="math inline">\(Y/(\beta(X-\bar t)^3)\)</span> give a degree <span class="math inline">\(2\)</span> map to <span class="math inline">\(E\)</span>. Conjugation inverts <span class="math inline">\((X-t)/(X-\bar t)\)</span>, so the two maps pair the roots <span class="math inline">\(0,-1,-t^2\)</span> with <span class="math inline">\(0,-\bar t^2,-1\)</span>, respectively. This is the identification on <span class="math inline">\(2\)</span>-torsion in Section 1.</p>
+<p>For <span class="math inline">\((m,n)=(1/2,2)\)</span> one can take <span class="math inline">\(t=(-17+4\sqrt{13})/3\)</span>. A model is <span class="math display">\[y^2=3060x^6+16680x^5+15235x^4-22330x^3-22265x^2+1680x+3060.\]</span></p>
+<p>The accompanying Magma file checks the reductions, constructs the model above, and checks its torsion and the Frobenius polynomial at <span class="math inline">\(11\)</span>.</p>
+</main>
+<footer class="site">
+  <div class="links">
+    <a href="../index.html">groups</a><span class="sep">·</span>
+    <a href="../about.html">about &amp; sources</a><span class="sep">·</span>
+    <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/main/proofs/gsplit-4-4.html">proof source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

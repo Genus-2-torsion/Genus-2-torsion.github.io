@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24 07:02 UTC",
+  "generated": "2026-12-24 08:00 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -50,6 +50,14 @@
       "cite": "Infinitely many geometrically simple genus-two Jacobians with rational torsion Z/2Z × Z/18Z, census proof of 16 November 2026. An explicit rational relation-lattice family, exact torsion and geometric simplicity on k ≡ 0 (mod 85), and infinitely many geometric isomorphism classes.",
       "url": "proofs/simple-2-18.html",
       "used_for": "exact infinitude of simple [2,18]; downloadable PDF/LaTeX, pipeline/magma/family_2_18_simple_certificate.m and its log, and independent Sage checks in data/knowledge/sources/family_2_18_independent_check.py/.log"
+    },
+    "Gsplit442026": {
+      "short": "[4,4] infinitude for Jacobians simple over ℚ and geometrically split",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Infinitely many genus 2 Jacobians simple over ℚ with geometric splitting and exact torsion [4,4]. Census proof with a conic parametrization and Magma verification.",
+      "url": "proofs/gsplit-4-4.html",
+      "used_for": "Infinitely many geometric isomorphism classes with exact torsion [4,4] in the class simple over ℚ and split over ℚ̄."
     },
     "Split4162026": {
       "short": "split [4,16] infinitude proof (2026)",

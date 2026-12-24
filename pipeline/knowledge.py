@@ -74,6 +74,13 @@ SOURCES = {
         "url": "proofs/simple-2-18.html",
         "used_for": "exact infinitude of simple [2,18]; downloadable PDF/LaTeX, pipeline/magma/family_2_18_simple_certificate.m and its log, and independent Sage checks in data/knowledge/sources/family_2_18_independent_check.py/.log",
     },
+    "Gsplit442026": {
+        "short": "[4,4] infinitude for Jacobians simple over ℚ and geometrically split", "year": 2026,
+        "kind": "proof",
+        "cite": "Infinitely many genus 2 Jacobians simple over ℚ with geometric splitting and exact torsion [4,4]. Census proof with a conic parametrization and Magma verification.",
+        "url": "proofs/gsplit-4-4.html",
+        "used_for": "Infinitely many geometric isomorphism classes with exact torsion [4,4] in the class simple over ℚ and split over ℚ̄.",
+    },
     "Split4162026": {
         "short": "split [4,16] infinitude proof (2026)", "year": 2026,
         "kind": "proof",
@@ -1098,6 +1105,20 @@ def is_subgroup(g, h) -> bool:
     return True
 
 
+# Separate refinements of the combined geometrically split column.
+_SPLIT_BY_CLASS = {
+    "4.4": {
+        "gsplit": {
+            "grade": "exact",
+            "note": "Infinitely many geometrically distinct genus-2 curves have exact torsion [4,4] in this class. "
+                    "The construction glues an elliptic curve over a quadratic field to its conjugate using the conic 4m² + n² = 5.",
+            "sources": ["Gsplit442026"],
+            "proof_url": SOURCES["Gsplit442026"]["url"],
+        },
+    },
+}
+
+
 def _direct_record(side: str, key: str):
     if side == "simple":
         if key in _SIMPLE_EXACT:
@@ -1154,6 +1175,8 @@ def infinite_record(side: str, key: str) -> dict:
         return {"grade": "finite", "count": len(ids), "curves": list(ids), "sources": sources,
                 "note": note, "proof_url": proof_url, "inherited_from": None}
     if rec:
+        if side == "split" and key in _SPLIT_BY_CLASS:
+            rec["by_class"] = _SPLIT_BY_CLASS[key]
         rec["inherited_from"] = None
         return rec
     if parents:

@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tor}{\mathrm{tors}}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{prop}{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Infinitely many genus $2$ Jacobians simple over $\Q$\\
+with geometric splitting and exact torsion $[4,4]$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+We write $[n_1,\ldots,n_k]$ for $\prod_i\Z/n_i\Z$. The census already
+gives an infinite family with torsion $[4,4]$ whose Jacobians split over $\Q$.
+Here we require simplicity over $\Q$.
+\begin{theorem}
+There are infinitely many geometrically nonisomorphic curves $C/\Q$ of
+genus $2$ such that $J=\Jac C$ is simple over $\Q$, is geometrically split
+and satisfies $J(\Q)_{\tor}\simeq [4,4]$.
+\end{theorem}
+\section{Gluing an elliptic curve to its conjugate}
+Let $K$ be a quadratic field and write $x\mapsto\bar x$ for conjugation and
+$N$ for the norm to $\Q$. Let $t\in K$, $t\ne 0,\pm1$, and put
+\[
+ E=E_t\colon y^2=x(x+1)(x+t^2),\qquad
+ T=(0,0),\quad U=(-1,0),\quad R=(t,t(t+1)).
+\]
+Note that $2R=T$. Identify the three nonzero points of $E[2]$ with the
+indices $1,2,3$ in the order $T,U,T+U$. Let $\psi\colon E[2]\to\bar E[2]$
+be given by conjugating the points and interchanging the last two indices.
+The graph $\Gamma$ is defined over $\Q$ in $A=\Res_{K/\Q}E$ since
+$\bar\psi\psi=1$. Let $\phi\colon A\to J=A/\Gamma$ be the quotient and
+$\rho\colon J\to A$ the isogeny satisfying $\rho\phi=[2]$.
+
+Suppose that $j(E)\notin\Q$. Then $E$ and $\bar E$ are not isomorphic over
+$\overline{\Q}$. The graph is maximal isotropic, so the quotient has a principal
+polarization over $\Q$ and is geometrically a Jacobian by
+\href{https://math.mit.edu/~poonen/papers/large.pdf#page=7}{Howe, Lepr\'evost and Poonen, Proposition 3},
+applied over $K$. The curve descends to $\Q$ by Torelli, since in genus $2$
+the automorphisms of the curve and of its polarized Jacobian agree.
+
+\begin{lemma}
+Write $B=E(K)_{\tor}=A(\Q)_{\tor}$ and $M=\rho(J(\Q)_{\tor})\subset B$.
+Then
+\[
+ \#J(\Q)_{\tor}=2\#M,\qquad 2J(\Q)_{\tor}\simeq M/\langle T\rangle .
+\]
+If $k_1,k_2,k_3$ denote the usual $2$-descent coordinates of $P\in B$
+for the ordered roots above, then
+\[
+ P\in M\quad\Longleftrightarrow\quad k_1(P)N(k_2(P))\in K^{\times 2}.
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Over $K$, $\ker\rho=A[2]/\Gamma$ is a constant group of order $4$.
+Conjugation interchanges two of its nonzero elements, so its fixed subgroup
+has order $2$. Also $\ker\phi(\Q)=\langle T\rangle$ under the identification
+with $E(K)$, and $T=2R\in M$. This proves both formulas.
+
+A lift of $(P,\bar P)$ exists over $K$ precisely when the Kummer classes
+of $P$ and $\bar P$ agree under $\psi$. Indeed, take halves in both factors
+and require their Galois differences to belong to $\Gamma$. In descent
+coordinates this gives $k_i(P)=\overline{k_{\pi(i)}(P)}$ modulo squares,
+where $\pi=(23)$. The product of the three coordinates is a square, so the condition for $i=2$
+implies the other two by conjugation and multiplication, and gives (1).
+Finally $H^1(\operatorname{Gal}(K/\Q),\ker\rho)=0$, since the kernel and
+image of $1+\pi$ agree. Thus a $K$-rational lift gives a rational lift.
+\end{proof}
+
+\newpage\section{Proof of the theorem}
+
+\begin{proof}
+Take rational points $(m,n)$ on the conic
+\[
+ 4m^2+n^2=5,\qquad
+ s=\frac{4}{m^2-1}-6,\qquad t^2-st+9=0.
+\]
+We take $(m,n)$ congruent to $(1/2,2)$ at $5,11$ and $17$ and omit
+the finitely many degenerate parameters. Such points are infinite in number
+by parametrizing the conic by lines through $(1/2,2)$ and taking slopes
+sufficiently close to the tangent slope $-1$ at these primes.
+
+Here $s\equiv -34/3$ at the three primes. The polynomial for $t$ is
+irreducible modulo $5$ and $11$ and splits with distinct roots modulo $17$.
+Let $K=\Q(t)$. The elliptic curve $E_t$ has good reduction at these primes.
+Counting points gives the following table, with either prime over $17$.
+\[
+ \begin{array}{c|ccc}
+ p&5&11&17\\ \hline
+ \#k_{\mathfrak p}&25&121&17\\
+ \#E_t(k_{\mathfrak p})&16&112&24
+ \end{array}
+\]
+The prime-to-$5$ part of $B$ has order dividing $16$, and the prime-to-$17$ part has order dividing $24$. Hence $\#B\mid 8$. Thus $B=\langle R,U\rangle\simeq [2,4]$.
+At the inert prime $11$ the trace over $\F_{121}$ is $10$, so the
+Frobenius polynomial of $A$ over $\F_{11}$ is $X^4-10X^2+121$. Indeed Frobenius exchanges the two factors, and its square on one factor has characteristic polynomial $X^2-10X+121$.
+This is irreducible over $\Q$, proving simplicity over $\Q$.
+
+Now $N(1+t)=s+10$, $N(1-t)=10-s$ and
+\[
+ \frac{s+10}{s+6}=m^2,\qquad \frac{s-10}{s+6}=n^2.
+\]
+For $R$ the first two descent coordinates are $t,t+1$ and for $U$ they
+are $-1,1-t^2$. Both points satisfy (1), since
+\[
+ t N(1+t)=m^2(t+3)^2,\qquad
+ -N(1-t^2)=(s+6)^2m^2n^2.
+\]
+It follows that $M=B$, so $\#J(\Q)_{\tor}=16$ and $2J(\Q)_{\tor}\simeq[2,2]$.
+This gives the claimed group.
+
+Finally $j(E_t)=256(1-t^2+t^4)^3/(t^4(1-t^2)^2)$ is nonconstant
+and is not identically equal to $j(E_{9/t})$, as is seen from the leading
+terms at $t=0$. We therefore have infinitely many values of $j(E_t)$
+after omitting the finitely many parameters where $j(E_t)\in\Q$.
+Each curve has only finitely many elliptic quotients of degree $2$ up to
+geometric isomorphism, since they correspond to involutions. The two
+elliptic factors of the gluing are such quotients, proving the assertion.
+\end{proof}
+
+\newpage
+\section{A model for the family}
+Write $f(X)=X(X+1)(X+t^2)$
+and put
+\[
+ \mu=\frac{N(t)^2-t^2}{1-N(t)^2},\quad
+ \eta=\frac{\overline{f(\mu)}}{\mu^3},\quad
+ \lambda=\mu\eta,\quad \beta=1+1/\eta
+\]
+with $\beta=1$ if $\eta=-1$. We have
+$N(\mu)=(1+\mu)(\bar t^2+\bar\mu)$ and $N(\eta)=1$.
+It follows by substitution that
+\[
+ Y^2=\beta^2(X-\bar t)^6 f\left(\mu+\lambda
+             \left(\frac{X-t}{X-\bar t}\right)^2\right)
+\]
+has rational coefficients. The argument of $f$ and $Y/(\beta(X-\bar t)^3)$
+give a degree $2$ map to $E$. Conjugation inverts $(X-t)/(X-\bar t)$,
+so the two maps pair the roots $0,-1,-t^2$ with $0,-\bar t^2,-1$,
+respectively. This is the identification on $2$-torsion in Section 1.
+
+
+For $(m,n)=(1/2,2)$ one can take $t=(-17+4\sqrt{13})/3$. A model is
+\[
+ y^2=3060x^6+16680x^5+15235x^4-22330x^3-22265x^2+1680x+3060.
+\]
+
+
+The accompanying Magma file checks the reductions, constructs the model
+above, and checks its torsion and the Frobenius polynomial at $11$.
+\end{document}

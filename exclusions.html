@@ -4,18 +4,148 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exclusions beyond the census — Torsion of genus 2 Jacobians over ℚ</title>
-  <meta name="description" content="Torsion exclusions beyond the genus-2 census: the exact rational torsion primes of geometrically split genus-2 Jacobians, the 19-torsion and 11-torsion theorems, the [3,15] obstruction and seven exclusions at orders 80, 160 and 192 and seven at orders 128, 192 and 256 for all geometrically split Jacobians, the exponent bound 64 for their 2-primary torsion, the torsion groups of order divisible by 56 for Jacobians split over Q, six order-256 groups for Jacobians split over Q, the 7-torsion/2-primary bounds, the (ℤ/3)²/2-primary bound, the 3-torsion/2-primary bound, the 5-torsion/2-rank bound, the 5-torsion/2-primary bound and the 45-torsion obstruction for geometrically split Jacobians simple over Q.">
+  <meta name="description" content="Possible rational torsion groups for genus-2 Jacobians split over ℚ, with known examples, open cases and proofs of exclusions for both geometrically split classes.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2748'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23eef0f8' text-anchor='middle'%3EJ%3Ctspan font-size='10' dy='4'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css?v=6">
+  <style>
+    #qsplit-candidates { max-width: 68rem; }
+    #qsplit-candidates details { margin: 0.6rem 0; }
+    #qsplit-candidates summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    #qsplit-candidates td.m { font-size: 1.03rem; line-height: 1.7; word-spacing: 0.2em; }
+    #qsplit-candidates td.m a { white-space: nowrap; }
+    #qsplit-candidates tbody th { text-align: center; }
+    #qsplit-candidates .table-wrap { margin-bottom: 1rem; }
+    @media (max-width: 32rem) {
+      #qsplit-candidates table :is(th, td) { padding-inline: 0.25rem; }
+      #qsplit-candidates thead th { white-space: normal; }
+    }
+  </style>
 </head>
 <body data-page="exclusions">
 <main>
   <div class="page-nav"><a href="index.html">groups</a><span class="sep">›</span>exclusions beyond the census</div>
   <h2>Exclusions beyond the census</h2>
-  <p class="src">14 December 2026</p>
+  <p class="src">24 December 2026</p>
   <p>The census lists groups with recorded curves. This page collects restrictions on rational torsion
     that also apply to groups beyond the census.</p>
-  <h3 id="qsimple-432-obstruction">Exclusion of exact [4,32]</h3>
+  <section id="qsplit-candidates" aria-labelledby="qsplit-title">
+    <h3 id="qsplit-title">Possible torsion groups for Jacobians split over ℚ</h3>
+    <p>Let <i>J</i> be a genus-2 Jacobian over ℚ that is isogenous over ℚ to a product of two
+      elliptic curves over ℚ. Allowing all splitting degrees, the results below leave
+      <strong>136 candidates</strong> for the full group <span class="m"><i>J</i>(ℚ)<sub>tors</sub></span>.
+      The census gives examples for <strong>75</strong> of them in this class.
+      The remaining <strong>61</strong> are open.</p>
+    <p>Brackets give the invariant factors. Of the 61 open groups, the seven linked below
+      occur for Jacobians in other classes. The other 54 have no recorded example in any class.</p>
+    <div class="table-wrap">
+      <table class="data" id="qsplit-open" aria-label="Open groups for Jacobians split over ℚ">
+        <thead><tr><th scope="col">Rank</th><th scope="col" class="num">Count</th><th scope="col">Open groups</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th><td class="num">18</td>
+            <td class="m"><a href="group.html?g=25">[25]</a>, <a href="group.html?g=32">[32]</a>, [42], [49], [50], <a href="group.html?g=54">[54]</a>, [56],
+              [64], [72], [80], [81], [84], [90], [96],
+              [100], [108], [120], [144]</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th><td class="num">25</td>
+            <td class="m"><a href="group.html?g=2.28">[2,28]</a>, [2,32], [2,36], [2,40], [2,42], [2,50], [2,54],
+              [2,56], [2,60], [2,64], [2,72], [3,18], [3,27], [3,36],
+              [3,48], [4,24], [4,32], [4,36], [5,20], [6,18], [6,24],
+              [8,16], [9,9], [10,10], [12,12]</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th><td class="num">11</td>
+            <td class="m"><a href="group.html?g=2.2.18">[2,2,18]</a>, <a href="group.html?g=2.2.20">[2,2,20]</a>, [2,2,30], [2,2,32], [2,2,36], [2,2,40], [2,4,12],
+              [2,4,16], [2,4,24], [2,6,12], [2,8,8]</td>
+          </tr>
+          <tr>
+            <th scope="row">4</th><td class="num">7</td>
+            <td class="m"><a href="group.html?g=2.2.2.12">[2,2,2,12]</a>, [2,2,2,18], [2,2,2,24], [2,2,2,32], [2,2,4,16], [2,2,6,6], [2,2,8,8]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>75 groups realized by Jacobians split over ℚ</summary>
+      <p>Each link leads to the census entry with a split example. The symbol [] denotes the trivial group.</p>
+      <div class="table-wrap">
+        <table class="data" id="qsplit-realized" aria-label="Realized groups for Jacobians split over ℚ">
+          <thead><tr><th scope="col">Rank</th><th scope="col" class="num">Count</th><th scope="col">Realized groups</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">0</th><td class="num">1</td>
+              <td class="m"><a href="group.html?g=1">[]</a></td>
+            </tr>
+            <tr>
+              <th scope="row">1</th><td class="num">28</td>
+              <td class="m"><a href="group.html?g=2">[2]</a>, <a href="group.html?g=3">[3]</a>, <a href="group.html?g=4">[4]</a>,
+                <a href="group.html?g=5">[5]</a>, <a href="group.html?g=6">[6]</a>, <a href="group.html?g=7">[7]</a>,
+                <a href="group.html?g=8">[8]</a>, <a href="group.html?g=9">[9]</a>, <a href="group.html?g=10">[10]</a>,
+                <a href="group.html?g=12">[12]</a>, <a href="group.html?g=14">[14]</a>, <a href="group.html?g=15">[15]</a>,
+                <a href="group.html?g=16">[16]</a>, <a href="group.html?g=18">[18]</a>, <a href="group.html?g=20">[20]</a>,
+                <a href="group.html?g=21">[21]</a>, <a href="group.html?g=24">[24]</a>, <a href="group.html?g=27">[27]</a>,
+                <a href="group.html?g=28">[28]</a>, <a href="group.html?g=30">[30]</a>, <a href="group.html?g=35">[35]</a>,
+                <a href="group.html?g=36">[36]</a>, <a href="group.html?g=40">[40]</a>, <a href="group.html?g=45">[45]</a>,
+                <a href="group.html?g=48">[48]</a>, <a href="group.html?g=60">[60]</a>, <a href="group.html?g=63">[63]</a>,
+                <a href="group.html?g=70">[70]</a></td>
+            </tr>
+            <tr>
+              <th scope="row">2</th><td class="num">28</td>
+              <td class="m"><a href="group.html?g=2.2">[2,2]</a>, <a href="group.html?g=2.4">[2,4]</a>, <a href="group.html?g=2.6">[2,6]</a>,
+                <a href="group.html?g=2.8">[2,8]</a>, <a href="group.html?g=2.10">[2,10]</a>, <a href="group.html?g=2.12">[2,12]</a>,
+                <a href="group.html?g=2.14">[2,14]</a>, <a href="group.html?g=2.16">[2,16]</a>, <a href="group.html?g=2.18">[2,18]</a>,
+                <a href="group.html?g=2.20">[2,20]</a>, <a href="group.html?g=2.24">[2,24]</a>, <a href="group.html?g=2.30">[2,30]</a>,
+                <a href="group.html?g=2.48">[2,48]</a>, <a href="group.html?g=3.3">[3,3]</a>, <a href="group.html?g=3.6">[3,6]</a>,
+                <a href="group.html?g=3.9">[3,9]</a>, <a href="group.html?g=3.12">[3,12]</a>, <a href="group.html?g=3.24">[3,24]</a>,
+                <a href="group.html?g=4.4">[4,4]</a>, <a href="group.html?g=4.8">[4,8]</a>, <a href="group.html?g=4.12">[4,12]</a>,
+                <a href="group.html?g=4.16">[4,16]</a>, <a href="group.html?g=5.5">[5,5]</a>, <a href="group.html?g=5.10">[5,10]</a>,
+                <a href="group.html?g=6.6">[6,6]</a>, <a href="group.html?g=6.12">[6,12]</a>, <a href="group.html?g=7.7">[7,7]</a>,
+                <a href="group.html?g=8.8">[8,8]</a></td>
+            </tr>
+            <tr>
+              <th scope="row">3</th><td class="num">11</td>
+              <td class="m"><a href="group.html?g=2.2.2">[2,2,2]</a>, <a href="group.html?g=2.2.4">[2,2,4]</a>, <a href="group.html?g=2.2.6">[2,2,6]</a>,
+                <a href="group.html?g=2.2.8">[2,2,8]</a>, <a href="group.html?g=2.2.10">[2,2,10]</a>, <a href="group.html?g=2.2.12">[2,2,12]</a>,
+                <a href="group.html?g=2.2.16">[2,2,16]</a>, <a href="group.html?g=2.2.24">[2,2,24]</a>, <a href="group.html?g=2.4.4">[2,4,4]</a>,
+                <a href="group.html?g=2.4.8">[2,4,8]</a>, <a href="group.html?g=2.6.6">[2,6,6]</a></td>
+            </tr>
+            <tr>
+              <th scope="row">4</th><td class="num">7</td>
+              <td class="m"><a href="group.html?g=2.2.2.2">[2,2,2,2]</a>, <a href="group.html?g=2.2.2.4">[2,2,2,4]</a>, <a href="group.html?g=2.2.2.6">[2,2,2,6]</a>,
+                <a href="group.html?g=2.2.2.8">[2,2,2,8]</a>, <a href="group.html?g=2.2.2.16">[2,2,2,16]</a>, <a href="group.html?g=2.2.4.4">[2,2,4,4]</a>,
+                <a href="group.html?g=2.2.4.8">[2,2,4,8]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>How the list is obtained</summary>
+      <p>Choose an elliptic subvariety <i>E</i> over ℚ and put <i>F</i> = <i>J</i>/<i>E</i>.
+        The kernel of the map from <i>J</i>(ℚ)<sub>tors</sub> to <i>F</i>(ℚ)<sub>tors</sub>
+        is <i>E</i>(ℚ)<sub>tors</sub>. Both the kernel and the image belong to
+        <a href="proofs/qsplit-two-rank-obstruction.html#proof">Mazur’s list</a>, which is closed
+        under taking subgroups. In particular, the torsion order is at most 16² = 256.</p>
+      <p>Enumerating the abelian extensions of each possible image by each possible kernel gives
+        153 groups. For each cyclic summand of the image of order <i>b</i>, choose a lift <i>y</i>
+        of its generator. It suffices to vary <i>by</i> in the kernel modulo <i>b</i> times the kernel,
+        since changing the lift adds a multiple of <i>b</i>. The Smith normal form of the resulting
+        relations gives the invariant factors.</p>
+      <p>The Weil pairing leaves 149 groups. Indeed, for rational 4-torsion points <i>P</i> and <i>Q</i>,
+        <span class="m"><i>e</i>₂(2<i>P</i>, 2<i>Q</i>) = <i>e</i>₄(<i>P</i>, <i>Q</i>)² = 1</span>,
+        since the only rational fourth roots of unity are ±1. The doubles form an isotropic subspace
+        of <i>J</i>[2], of dimension at most two. This removes [4,4,4], [4,4,8], [4,4,16] and [4,8,8].</p>
+      <p>The <a href="proofs/geometric-80-160-192-obstruction.html">seven exclusions at orders 80, 160 and 192</a>
+        and the <a href="proofs/qsplit-order-256-obstruction.html">six exclusions at order 256</a>
+        remove 13 further groups. This gives 136, including the groups already realized.
+        A proof that assumes simplicity over ℚ does not apply here. For instance,
+        <a href="#qsimple-432-obstruction">the exclusion of [4,32]</a> leaves [4,32] open for Jacobians split over ℚ.</p>
+    </details>
+    <p class="src"><a href="data/qsplit.csv" download>All 136 groups and example IDs (CSV)</a> ·
+      <a href="https://github.com/Genus-2-torsion/Genus-2-torsion.github.io/blob/main/pipeline/qsplit.py">Reproduce the enumeration (Python)</a></p>
+  </section>
+  <h3 id="qsimple-432-obstruction">Exclusion of exact [4,32] for Jacobians simple over ℚ and split over ℚ̄</h3>
   <p>Let J be a genus-2 Jacobian over ℚ, simple over ℚ and split over ℚ̄.
     If its rational torsion contains [4,32], then its full rational torsion group is [2,4,32].
     This excludes exact [4,32] at every elliptic covering degree.
@@ -166,8 +296,8 @@
     for Jacobians split over ℚ and for those simple over ℚ that split over ℚ̄.</p>
   <p>Consequently, for every prime ℓ ≥ 5, any genus-2 Jacobian over ℚ whose rational torsion
     contains <span class="m">[3,3ℓ]</span> must be <strong>geometrically simple</strong>.
-    The first case is <span class="m">[3,15]</span>. Whether a genus-2 Jacobian over ℚ realizes
-    this exact group remains open.</p>
+    The geometrically simple curve <a href="curve.html?id=3.15.a">3.15.a</a>
+    realizes the first case, <a href="group.html?g=3.15">[3,15]</a>.</p>
   <p><a href="proofs/geometric-3-15-obstruction.html">Read the complete proof</a>, or download the
     <a href="data/knowledge/sources/geometric_315_obstruction.pdf">PDF</a> and
     <a href="data/knowledge/sources/geometric_315_obstruction.tex">LaTeX source</a>.</p>

@@ -71,6 +71,15 @@ Mazur's theorem excludes the 15 census groups whose order has a prime divisor gr
 from the **split over ℚ** class; the proof is in `proofs/qsplit-prime-obstruction.html`.
 The same argument excludes [2,2,14] and [2,2,2,10] from that class
 (`proofs/qsplit-two-rank-obstruction.html`).
+The [list for Jacobians split over ℚ](https://genus-2-torsion.github.io/exclusions.html#qsplit-candidates)
+includes groups outside the census. The build regenerates [the CSV](data/qsplit.csv)
+using `pipeline/qsplit.py`. It enumerates abelian extensions of two groups from Mazur’s list,
+applies the Weil pairing and the published exclusions, and records an example ID for each
+realized group. The resulting 136 candidates include 75 realized and 61 open groups as of
+24 December 2026. A group can have a census entry and still be open in this class.
+The [rational 3-torsion theorem](proofs/geometric-3-15-obstruction.html) excludes [3,15] in
+both geometrically split classes. The example 3.15.a is geometrically simple.
+
 The page `exclusions.html` lists six further exact groups of order 256 excluded in the
 **split over ℚ** class, with a full proof at `proofs/qsplit-order-256-obstruction.html`.
 They have no census rows. `QSPLIT_ORDER256_EXCLUSIONS` records them in `pipeline/knowledge.py`

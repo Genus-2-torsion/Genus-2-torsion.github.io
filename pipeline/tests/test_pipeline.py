@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import csv
 import sys
 import unittest
 import zipfile
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import knowledge  # noqa: E402
+import qsplit  # noqa: E402
 import verify  # noqa: E402
 from common import (CLASSES, CURVES_DIR, KNOWLEDGE_DIR, coeffs_to_strings, group_key, group_sort_key, is_invariant_factors,  # noqa: E402
                     key_to_group, parse_poly, poly_to_string, read_json)
@@ -244,8 +246,10 @@ class KnowledgeTests(unittest.TestCase):
                     self.assertIn(s, knowledge.SOURCES, (key, cls, s))
         mazur = ["11", "13", "17", "19", "22", "23", "26", "29", "31", "33", "34", "39", "55", "2.22", "2.26"]
         self.assertEqual(found["qsplit"], {**{k: "QSplitPrimeObstruction" for k in mazur},
+                                           "3.15": "Geometric315Obstruction",
                                            "2.2.14": "QSplitTwoRankObstruction", "2.2.2.10": "QSplitTwoRankObstruction"})
         self.assertEqual(found["gsplit"], {
+            "3.15": "Geometric315Obstruction",
             "22": "Geometric22Obstruction", "2.22": "Geometric22Obstruction",
             "23": "Geometric2329Obstruction", "29": "Geometric2329Obstruction",
             "26": "Geometric2639Obstruction", "2.26": "Geometric2639Obstruction", "39": "Geometric2639Obstruction",
@@ -270,12 +274,39 @@ class KnowledgeTests(unittest.TestCase):
             "5.5": "QSimpleRankTwoObstruction", "5.10": "QSimpleRankTwoObstruction", "7.7": "QSimpleRankTwoObstruction"})
         impossible = sorted(k for k in keys if knowledge.infinite_record("split", k)["grade"] == "impossible")
         self.assertEqual(impossible, sorted(["13", "17", "22", "23", "26", "29", "31", "33", "34", "39", "55", "2.22", "2.26", "2.2.14",
-                                             "2.2.2.10"]))
+                                             "2.2.2.10", "3.15"]))
         # [17] has its own proof; [34] keeps the earlier proof for orders 33 and 34
         self.assertEqual(knowledge.infinite_record("split", "17")["proof_url"], "proofs/geometric-17-obstruction.html")
         rec = knowledge.infinite_record("split", "13")
         self.assertIn("Mazur1977", rec["sources"])
         self.assertTrue(rec["note"].startswith(knowledge.exclusions_record("13")["qsplit"]["reason"]))
+
+    def test_qsplit_candidates(self):
+        self.assertEqual(set(qsplit.extensions((2,), (2,))), {(2, 2), (4,)})
+        possible = {group_key(t) for t in qsplit.candidates()}
+        self.assertEqual(len(possible), 149)
+        excluded = {k for k in possible if "qsplit" in knowledge.exclusions_record(k)}
+        seven = {"4.20", "2.80", "4.40", "2.96", "4.48", "8.24", "2.2.48"}
+        self.assertEqual(excluded, seven | knowledge.QSPLIT_ORDER256_EXCLUSIONS)
+        for key in seven:
+            rec = knowledge.exclusions_record(key)
+            self.assertEqual(set(rec), {"qsplit", "gsplit"})
+            self.assertEqual(rec["qsplit"]["sources"][0], "GeometricSevenExclusions")
+            self.assertTrue((ROOT / rec["qsplit"]["proof_url"]).is_file())
+        groups = {g["bracket"]: g for g in read_json(ROOT / "data/groups.json")["groups"]}
+        with (ROOT / "data/qsplit.csv").open(encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 136)
+        self.assertEqual({row["group"] for row in rows},
+                         {qsplit.group_bracket(key_to_group(k)) for k in possible - excluded})
+        for row in rows:
+            g = groups.get(row["group"])
+            self.assertEqual(row["census_key"], g["key"] if g else "")
+            ids = [c["id"] for c in g["classes"]["qsplit"]] if g else []
+            self.assertEqual(row["split_over_Q"], "realized" if ids else "open")
+            self.assertEqual(row["example_split_over_Q"], ids[0] if ids else "")
+        self.assertEqual({g["bracket"] for g in groups.values() if "qsplit" not in g["exclusions"]},
+                         {row["group"] for row in rows if row["census_key"]})
 
     def test_order_98_and_cuboid_criteria(self):
         proof = "Geometric98Obstruction"
@@ -626,7 +657,7 @@ class KnowledgeTests(unittest.TestCase):
         for key in ("40", "2.20", "80", "2.40", "4.20"):
             with self.subTest(key=key):
                 rec = knowledge.exclusions_record(key)
-                self.assertEqual(set(rec), {"gsplit"})
+                self.assertEqual(set(rec), {"gsplit", "qsplit"} if key == "4.20" else {"gsplit"})
                 self.assertEqual(rec["gsplit"]["sources"][0], "QSimple40Obstruction")
                 self.assertTrue((ROOT / rec["gsplit"]["proof_url"]).exists())
                 self.assertNotIn("principal", rec["gsplit"]["reason"])
@@ -653,13 +684,18 @@ class KnowledgeTests(unittest.TestCase):
         for key in ("45", "3.45"):
             with self.subTest(key=key):
                 rec = knowledge.exclusions_record(key)
-                self.assertEqual(set(rec), {"gsplit"})
+                self.assertEqual(set(rec), {"gsplit", "qsplit"} if key == "3.45" else {"gsplit"})
                 self.assertEqual(rec["gsplit"]["sources"][0], "QSimple45Obstruction")
                 self.assertTrue((ROOT / rec["gsplit"]["proof_url"]).exists())
                 self.assertIn("principal", rec["gsplit"]["reason"])
         self.assertIn("QSimple45Obstruction", knowledge.QSIMPLE_ONLY)
-        for key in ("9", "15", "3.9", "3.15"):
+        for key in ("9", "15", "3.9"):
             self.assertNotIn("gsplit", knowledge.exclusions_record(key), key)
+        for key in ("3.15", "3.21"):
+            for cls in ("qsplit", "gsplit"):
+                self.assertEqual(knowledge.exclusions_record(key)[cls]["sources"][0], "Geometric315Obstruction")
+        self.assertEqual(knowledge.exclusions_record("6.30")["qsplit"]["sources"][0], "Geometric315Obstruction")
+        self.assertEqual(knowledge.exclusions_record("6.30")["gsplit"]["sources"][0], "QSimple30Obstruction")
         # keep the older proof for groups that already had an exclusion
         self.assertEqual(knowledge.exclusions_record("90")["gsplit"]["sources"][0], "QSimple30Obstruction")
         group = next(g for g in read_json(ROOT / "data" / "groups.json")["groups"] if g["key"] == "45")

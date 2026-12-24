@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16 17:25 UTC",
+  "generated": "2026-12-24 07:02 UTC",
   "conventions": {
     "group": "J(Q)_tors as a list of invariant factors [n1, ..., nr], n1 | ... | nr; [] is the trivial group; key = factors joined by '.', '1' for the trivial group",
     "classes": {
@@ -52,9 +52,9 @@
     "split": {
       "exact": 70,
       "family": 0,
-      "open": 14,
+      "open": 13,
       "finite": 1,
-      "impossible": 15
+      "impossible": 16
     }
   },
   "n_rejected": 0,
@@ -11515,7 +11515,30 @@
         "gsplit": false,
         "undecided": false
       },
-      "exclusions": {},
+      "exclusions": {
+        "qsplit": {
+          "reason": "If a geometrically split genus-2 Jacobian has two independent rational points of order 3, its rational torsion order has no prime divisor other than 2 or 3.",
+          "sources": [
+            "Geometric315Obstruction",
+            "Mazur1977",
+            "QSimple612Obstruction",
+            "QSimple45Obstruction",
+            "Najman2010"
+          ],
+          "proof_url": "proofs/geometric-3-15-obstruction.html"
+        },
+        "gsplit": {
+          "reason": "If a geometrically split genus-2 Jacobian has two independent rational points of order 3, its rational torsion order has no prime divisor other than 2 or 3.",
+          "sources": [
+            "Geometric315Obstruction",
+            "Mazur1977",
+            "QSimple612Obstruction",
+            "QSimple45Obstruction",
+            "Najman2010"
+          ],
+          "proof_url": "proofs/geometric-3-15-obstruction.html"
+        }
+      },
       "n_curves": 1,
       "infinite": {
         "simple": {
@@ -11525,9 +11548,16 @@
           "inherited_from": null
         },
         "split": {
-          "grade": "open",
-          "sources": [],
-          "note": "",
+          "grade": "impossible",
+          "sources": [
+            "Geometric315Obstruction",
+            "Mazur1977",
+            "QSimple612Obstruction",
+            "QSimple45Obstruction",
+            "Najman2010"
+          ],
+          "note": "If a geometrically split genus-2 Jacobian has two independent rational points of order 3, its rational torsion order has no prime divisor other than 2 or 3.",
+          "proof_url": "proofs/geometric-3-15-obstruction.html",
           "inherited_from": null
         }
       }

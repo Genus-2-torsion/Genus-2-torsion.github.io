@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 17:08 UTC",
+  "generated": "2026-12-24 07:02 UTC",
   "sources": {
     "BNSS2026": {
       "short": "Balakrishnan–Najman–Shnidman–Sutherland 2026",
@@ -82,6 +82,22 @@
       "cite": "Six exclusions at rational torsion order 256, census proof of 11 November 2026. A principally polarized abelian surface split over Q with rational torsion of order 256 has full rational 2-torsion, at every splitting degree.",
       "url": "proofs/qsplit-order-256-obstruction.html",
       "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks"
+    },
+    "GeometricSevenExclusions": {
+      "short": "seven exclusions at orders 80, 160 and 192 (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Seven exclusions for exact rational torsion on geometrically split genus-two Jacobians, census proof of 18 November 2026.",
+      "url": "proofs/geometric-80-160-192-obstruction.html",
+      "used_for": "The exact groups [4,20], [2,80], [4,40], [2,96], [4,48], [8,24] and [2,2,48] are impossible for geometrically split Jacobians."
+    },
+    "Geometric315Obstruction": {
+      "short": "geometric splitting and rational [3,15] (2026)",
+      "year": 2026,
+      "kind": "proof",
+      "cite": "Prime divisors of rational torsion on geometrically split abelian surfaces with rational (ℤ/3)², census proof of 18 November 2026.",
+      "url": "proofs/geometric-3-15-obstruction.html",
+      "used_for": "Two independent rational points of order 3 on a geometrically split genus-2 Jacobian preclude rational torsion of prime order at least 5."
     },
     "QSimple432Obstruction": {
       "short": "Exclusion of exact [4,32] (2026)",

@@ -102,6 +102,20 @@ SOURCES = {
         "url": "proofs/qsplit-order-256-obstruction.html",
         "used_for": "excludes the exact groups [4,64], [8,32], [16,16], [2,2,64], [2,4,32], and [2,8,16] in the split-over-ℚ class, including groups not represented in the census; complete PDF/LaTeX and supplementary exact matrix checks",
     },
+    "GeometricSevenExclusions": {
+        "short": "seven exclusions at orders 80, 160 and 192 (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Seven exclusions for exact rational torsion on geometrically split genus-two Jacobians, census proof of 18 November 2026.",
+        "url": "proofs/geometric-80-160-192-obstruction.html",
+        "used_for": "The exact groups [4,20], [2,80], [4,40], [2,96], [4,48], [8,24] and [2,2,48] are impossible for geometrically split Jacobians.",
+    },
+    "Geometric315Obstruction": {
+        "short": "geometric splitting and rational [3,15] (2026)", "year": 2026,
+        "kind": "proof",
+        "cite": "Prime divisors of rational torsion on geometrically split abelian surfaces with rational (ℤ/3)², census proof of 18 November 2026.",
+        "url": "proofs/geometric-3-15-obstruction.html",
+        "used_for": "Two independent rational points of order 3 on a geometrically split genus-2 Jacobian preclude rational torsion of prime order at least 5.",
+    },
     "QSimple432Obstruction": {
         "short": "Exclusion of exact [4,32] (2026)", "year": 2026,
         "kind": "proof",
@@ -605,6 +619,9 @@ QSPLIT_CONDITION_KEYS = frozenset({"25", "32", "2.28", "2.2.20", "2.2.2.12"})
 QSPLIT_ORDER256_EXCLUSIONS = frozenset({
     "4.64", "8.32", "16.16", "2.2.64", "2.4.32", "2.8.16",
 })
+GEOMETRIC_SEVEN_EXCLUSIONS = frozenset({
+    "4.20", "2.80", "4.40", "2.96", "4.48", "8.24", "2.2.48",
+})
 
 # Geometric results of 12 December 2026 (no census rows): these exact groups are impossible in the
 # geometrically split, simple-over-ℚ class too, and [2,2,4,12] in the split-over-ℚ class too.
@@ -730,6 +747,19 @@ def exclusions_record(key: str) -> dict:
         exclusions["gsplit"] = record("Geometric256Obstruction", GSPLIT_REASON["16.16"], GSPLIT_SOURCES["16.16"])
     elif exponent % 64 == 0 and key not in EXPONENT64_ALLOWED:
         exclusions["gsplit"] = record("GeometricExponent64Obstruction", GSPLIT_REASON["2.2.64"], GSPLIT_SOURCES["2.2.64"])
+    # Preserve the older class-specific references where the proofs overlap.
+    if key in GEOMETRIC_SEVEN_EXCLUSIONS:
+        for cls in ("qsplit", "gsplit"):
+            exclusions.setdefault(cls, record(
+                "GeometricSevenExclusions",
+                "The theorem on orders 80, 160 and 192 rules out this exact rational torsion group for every geometrically split genus-2 Jacobian.",
+                ["Mazur1977", "QSimple40Obstruction", "QSimple96Obstruction"]))
+    if rank(3) >= 2 and (remaining > 1 or exponent % 5 == 0 or exponent % 7 == 0):
+        for cls in ("qsplit", "gsplit"):
+            exclusions.setdefault(cls, record(
+                "Geometric315Obstruction",
+                "If a geometrically split genus-2 Jacobian has two independent rational points of order 3, its rational torsion order has no prime divisor other than 2 or 3.",
+                ["Mazur1977", "QSimple612Obstruction", "QSimple45Obstruction", "Najman2010"]))
     # Keep earlier proofs for overlapping exclusions. The combined split side is
     # still open for [54], even though the simple-over-Q case is impossible.
     if ((order % 81 == 0 and key not in SPLIT_81_ORDER_ALLOWED) or

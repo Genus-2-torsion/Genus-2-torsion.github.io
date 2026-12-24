@@ -6,6 +6,11 @@
   const REPO = "https://github.com/Genus-2-torsion/Genus-2-torsion.github.io";
   const ISSUE_FORM = REPO + "/issues/new?template=submit-curve.yml";
   const pageName = document.body.dataset.page || "";
+  // Keep bookmarks to the candidate tables from before they had their own page.
+  if (pageName === "exclusions" && /^#(qsplit|gsplit)-(candidates|title|open|realized)$/.test(location.hash)) {
+    location.replace("candidates.html" + location.hash);
+    return;
+  }
   const CLASSES = [["simple", "geometrically simple"], ["qsplit", "split over ℚ"], ["gsplit", "geometrically split, simple over ℚ"]];
   const CLASS_TEXT = Object.fromEntries(CLASSES);
   const GRADE = { exact: "∞", family: "∞ ⊇", open: "?", finite: "= n", impossible: "∅" };
@@ -92,7 +97,8 @@
 
   // ---------------------------------------------------------------- header / footer
   function chrome() {
-    const nav = [["index.html", "groups", "index"], ["discoveries.html", "discoveries", "discoveries"], ["exclusions.html", "exclusions", "exclusions"],
+    const nav = [["index.html", "groups", "index"], ["candidates.html", "possible groups", "candidates"],
+                 ["discoveries.html", "discoveries", "discoveries"], ["exclusions.html", "exclusions", "exclusions"],
                  ["submit.html", "submit a curve", "submit"],
                  ["about.html", "about & sources", "about"], [REPO, "github", ""]];
     const header = el("header", { class: "site" },

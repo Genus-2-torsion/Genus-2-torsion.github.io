@@ -10,6 +10,7 @@
   data/sources.json  the bibliography.
   data/discoveries.json and .csv  discoveries since the paper's tables.
   data/qsplit.csv    full candidate list for Jacobians split over Q, including open groups.
+  data/gsplit.csv    candidates for Jacobians simple over Q and split over Qbar.
 
 Usage:  python3 pipeline/build.py [--check]     (--check: fail if the outputs would change)
 """
@@ -24,8 +25,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gsplit  # noqa: E402
 import knowledge  # noqa: E402
-from qsplit import candidates_csv  # noqa: E402
+import qsplit  # noqa: E402
 from discoveries import build_discoveries, discoveries_csv  # noqa: E402
 from common import (CLASSES, CURVES_DIR, DATA, REJECTED_DIR, UNDECIDED, group_bracket, group_label,  # noqa: E402
                     group_order, group_sort_key, key_to_group, poly_to_string, read_json, write_json)
@@ -185,7 +187,8 @@ def main():
     timeline = build_discoveries(curves_out["curves"])
     targets.append((DATA / "discoveries.json", timeline))
     tables = {DATA / "discoveries.csv": discoveries_csv(timeline),
-              DATA / "qsplit.csv": candidates_csv(groups_out["groups"])}
+              DATA / "qsplit.csv": qsplit.candidates_csv(groups_out["groups"]),
+              DATA / "gsplit.csv": gsplit.candidates_csv(groups_out["groups"])}
     if args.check:
         changed = [str(p) for p, o in targets if not p.exists() or stable(read_json(p)) != stable(o)]
         changed.extend(str(p) for p, content in tables.items()
@@ -199,7 +202,8 @@ def main():
     for path, content in tables.items():
         path.write_text(content, encoding="utf-8")
     print(f"wrote data/groups.json ({groups_out['n_groups']} groups), data/curves.json ({groups_out['n_curves']} curves: "
-          f"{groups_out['n_certified']} certified, {groups_out['n_verified']} verified), data/sources.json, data/qsplit.csv and the discovery timeline")
+          f"{groups_out['n_certified']} certified, {groups_out['n_verified']} verified), data/sources.json, "
+          "data/qsplit.csv, data/gsplit.csv and the discovery timeline")
 
 
 if __name__ == "__main__":

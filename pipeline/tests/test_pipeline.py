@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import sys
 import unittest
 import zipfile
@@ -15,10 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import gsplit  # noqa: E402
 import knowledge  # noqa: E402
 import qsplit  # noqa: E402
 import verify  # noqa: E402
-from common import (CLASSES, CURVES_DIR, KNOWLEDGE_DIR, coeffs_to_strings, group_key, group_sort_key, is_invariant_factors,  # noqa: E402
+from common import (CLASSES, CURVES_DIR, KNOWLEDGE_DIR, coeffs_to_strings, group_bracket, group_key, group_sort_key, is_invariant_factors,  # noqa: E402
                     key_to_group, parse_poly, poly_to_string, read_json)
 
 
@@ -293,19 +295,53 @@ class KnowledgeTests(unittest.TestCase):
             self.assertEqual(set(rec), {"qsplit", "gsplit"})
             self.assertEqual(rec["qsplit"]["sources"][0], "GeometricSevenExclusions")
             self.assertTrue((ROOT / rec["qsplit"]["proof_url"]).is_file())
+        self.assertEqual(len(possible - excluded), 136)
+        self.check_candidates_csv("qsplit", "split_over_Q", [key_to_group(k) for k in possible - excluded])
+
+    def test_gsplit_candidates(self):
+        # Independently enumerate invariant factors up to the proved order bound.
+        def types(bound=256, multiple=1, rank=4):
+            yield ()
+            if rank:
+                for d in range(max(2, multiple), bound + 1, multiple):
+                    for rest in types(bound // d, d, rank - 1):
+                        yield (d,) + rest
+
+        def allowed(t):
+            # Apply the prime list, Weil pairing, 5-primary bound, order-75
+            # theorem and order-19 rigidity alongside the recorded exclusions.
+            order = math.prod(t)
+            for p in (2, 3, 5, 7, 11, 19):
+                while order % p == 0:
+                    order //= p
+            if order != 1 or any(sum(d % m == 0 for d in t) > 2 for m in (4, 3, 5, 7, 11, 19)):
+                return False
+            if math.prod(t) % 125 == 0 or (t and t[-1] % 75 == 0):
+                return False
+            if t and t[-1] % 19 == 0 and t != (19,):
+                return False
+            return "gsplit" not in knowledge.exclusions_record(group_key(t))
+
+        possible = gsplit.candidates()
+        self.assertEqual(possible, {t for t in types() if allowed(t)})
+        self.assertEqual(len(possible), 82)
+        self.assertEqual(max(map(math.prod, possible)), 256)
+        self.assertEqual({t for t in possible if math.prod(t) == 256}, {(2, 4, 32), (2, 2, 2, 32)})
+        self.check_candidates_csv("gsplit", "simple_over_Q_geometrically_split", possible)
+
+    def check_candidates_csv(self, cls, column, possible):
         groups = {g["bracket"]: g for g in read_json(ROOT / "data/groups.json")["groups"]}
-        with (ROOT / "data/qsplit.csv").open(encoding="utf-8") as f:
+        with (ROOT / f"data/{cls}.csv").open(encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 136)
-        self.assertEqual({row["group"] for row in rows},
-                         {qsplit.group_bracket(key_to_group(k)) for k in possible - excluded})
+        self.assertEqual([row["group"] for row in rows],
+                         [group_bracket(t) for t in sorted(possible, key=group_sort_key)])
         for row in rows:
             g = groups.get(row["group"])
             self.assertEqual(row["census_key"], g["key"] if g else "")
-            ids = [c["id"] for c in g["classes"]["qsplit"]] if g else []
-            self.assertEqual(row["split_over_Q"], "realized" if ids else "open")
-            self.assertEqual(row["example_split_over_Q"], ids[0] if ids else "")
-        self.assertEqual({g["bracket"] for g in groups.values() if "qsplit" not in g["exclusions"]},
+            ids = [c["id"] for c in g["classes"][cls]] if g else []
+            self.assertEqual(row[column], "realized" if ids else "open")
+            self.assertEqual(row["example_" + column], ids[0] if ids else "")
+        self.assertEqual({g["bracket"] for g in groups.values() if cls not in g["exclusions"]},
                          {row["group"] for row in rows if row["census_key"]})
 
     def test_order_98_and_cuboid_criteria(self):

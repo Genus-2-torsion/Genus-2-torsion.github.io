@@ -15,7 +15,7 @@ group whether infinitely many such Jacobians are known.  It is seeded with Table
 taken from the machine-readable tables of its certification repository
 [AndrewVSutherland/Genus2Torsion](https://github.com/AndrewVSutherland/Genus2Torsion).  This repository holds
 
-* the static web site (`index.html`, `group.html`, `curve.html`, `submit.html`, `about.html`, `assets/`);
+* the static web site (`index.html`, `candidates.html`, `exclusions.html`, `group.html`, `curve.html`, `submit.html`, `about.html`, `assets/`);
 * the data: one certificate per accepted curve in `data/curves/`, its Magma logs in `data/logs/`,
   rejected submissions in `data/rejected/`, the curated knowledge in `data/knowledge/` (copied source
   tables with provenance) and `pipeline/knowledge.py` (bibliography, "infinitely many?" records), and
@@ -71,7 +71,7 @@ Mazur's theorem excludes the 15 census groups whose order has a prime divisor gr
 from the **split over ℚ** class; the proof is in `proofs/qsplit-prime-obstruction.html`.
 The same argument excludes [2,2,14] and [2,2,2,10] from that class
 (`proofs/qsplit-two-rank-obstruction.html`).
-The [list for Jacobians split over ℚ](https://genus-2-torsion.github.io/exclusions.html#qsplit-candidates)
+The [list for Jacobians split over ℚ](https://genus-2-torsion.github.io/candidates.html#qsplit-candidates)
 includes groups outside the census. The build regenerates [the CSV](data/qsplit.csv)
 using `pipeline/qsplit.py`. It enumerates abelian extensions of two groups from Mazur’s list,
 applies the Weil pairing and the published exclusions, and records an example ID for each
@@ -79,6 +79,12 @@ realized group. The resulting 136 candidates include 75 realized and 61 open gro
 24 December 2026. A group can have a census entry and still be open in this class.
 The [rational 3-torsion theorem](proofs/geometric-3-15-obstruction.html) excludes [3,15] in
 both geometrically split classes. The example 3.15.a is geometrically simple.
+
+The [list for Jacobians simple over ℚ and split over ℚ̄](https://genus-2-torsion.github.io/candidates.html#gsplit-candidates)
+combines the primary bounds and restrictions on mixed torsion. As of 24 December 2026,
+38 of its 82 groups have examples in this class and 44 remain open. The build regenerates
+[the CSV](data/gsplit.csv) using `pipeline/gsplit.py`. The tests independently enumerate
+invariant factors through order 256 and compare the groups left by the published exclusions.
 
 The page `exclusions.html` lists six further exact groups of order 256 excluded in the
 **split over ℚ** class, with a full proof at `proofs/qsplit-order-256-obstruction.html`.

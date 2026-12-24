@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 import re
@@ -110,6 +112,26 @@ def group_sort_key(inv):
 def is_invariant_factors(inv) -> bool:
     inv = [int(n) for n in inv]
     return all(n >= 2 for n in inv) and all(inv[i + 1] % inv[i] == 0 for i in range(len(inv) - 1)) and len(inv) <= 4
+
+
+def split_candidates_csv(groups, candidates, cls):
+    """Attach examples only from the indicated class, and link any existing census row."""
+    column = {"qsplit": "split_over_Q", "gsplit": "simple_over_Q_geometrically_split"}[cls]
+    census = {tuple(g["group"]): g for g in groups}
+    for t, g in census.items():
+        if g["known"][cls] and t not in candidates:
+            raise ValueError(f"{t}: {cls} example outside the candidate list")
+        if cls in g["exclusions"] and t in candidates:
+            raise ValueError(f"{t}: excluded group in the {cls} candidate list")
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["group", "order", "rank", column, "example_" + column, "census_key"])
+    for t in sorted(candidates, key=group_sort_key):
+        g = census.get(t)
+        examples = g["classes"][cls] if g else []
+        writer.writerow([group_bracket(t), group_order(t), len(t), "realized" if examples else "open",
+                         examples[0]["id"] if examples else "", group_key(t) if g else ""])
+    return out.getvalue()
 
 
 # --------------------------------------------------------------------------- polynomials

@@ -5,13 +5,11 @@ Run python3 pipeline/qsplit.py from the census checkout. Only the standard
 library and the census data and proofs are needed. No curves are searched.
 """
 
-import csv
-import io
 from itertools import combinations, product
 from math import gcd
 
 import knowledge
-from common import DATA, group_bracket, group_key, group_order, group_sort_key, read_json
+from common import DATA, group_key, read_json, split_candidates_csv
 
 
 # The list in Mazur's theorem is closed under taking subgroups, so it
@@ -67,20 +65,8 @@ def candidates():
 
 
 def candidates_csv(groups):
-    census = {tuple(g["group"]): g for g in groups}
     remaining = {t for t in candidates() if "qsplit" not in knowledge.exclusions_record(group_key(t))}
-    for t, g in census.items():
-        if g["known"]["qsplit"] and t not in remaining:
-            raise ValueError(f"{t}: split example outside the candidate list")
-    out = io.StringIO()
-    writer = csv.writer(out, lineterminator="\n")
-    writer.writerow(["group", "order", "rank", "split_over_Q", "example_split_over_Q", "census_key"])
-    for t in sorted(remaining, key=group_sort_key):
-        g = census.get(t)
-        examples = g["classes"]["qsplit"] if g else []
-        writer.writerow([group_bracket(t), group_order(t), len(t), "realized" if examples else "open",
-                         examples[0]["id"] if examples else "", group_key(t) if g else ""])
-    return out.getvalue()
+    return split_candidates_csv(groups, remaining, "qsplit")
 
 
 if __name__ == "__main__":
